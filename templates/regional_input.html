@@ -6,37 +6,50 @@
 <title>{{ region_name }}旅行プランナー | 準備中</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;font-family:"Yu Gothic","Hiragino Kaku Gothic ProN",Meiryo,sans-serif;background:#f4f1e9;color:#20352d}
+body{margin:0;font-family:"Yu Gothic","Hiragino Kaku Gothic ProN",Meiryo,sans-serif;background:#f5f6f7;color:#333333}
 a{color:inherit;text-decoration:none}
-.topbar{height:76px;display:flex;align-items:center;justify-content:space-between;padding:0 7vw;background:#fff;border-bottom:1px solid #e0dbd0}
-.brand{font-family:Georgia,serif;font-size:18px;letter-spacing:.08em;color:#173c31}
-.back{font-size:12px;color:#7d725f}
-.hero{padding:78px 7vw 58px;background:#fff;border-bottom:1px solid #e0dbd0}
-.eyebrow{margin:0 0 14px;color:#a27e47;font-size:11px;letter-spacing:.24em}
-.hero h1{margin:0;font-family:Georgia,"Yu Mincho",serif;font-size:clamp(38px,5vw,62px);font-weight:400;color:#173c31}
-.hero p{max-width:760px;margin:22px 0 0;color:#6f7773;line-height:1.9;font-size:14px}
-.status{display:inline-block;margin-top:22px;padding:8px 11px;border:1px solid #d8cfbf;background:#faf8f3;color:#8d7651;font-size:10px;letter-spacing:.12em}
+.topbar{height:76px;display:flex;align-items:center;justify-content:space-between;padding:0 7vw;background:#fff;border-bottom:1px solid #d9dfe0}
+.brand{font-family:"Noto Sans JP", Meiryo, "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;font-size:18px;letter-spacing:0.03em;color:#2e7059}
+.back{font-size:14px;color:#7d725f}
+.hero{padding:78px 7vw 58px;background:#fff;border-bottom:1px solid #d9dfe0}
+.eyebrow{margin:0 0 14px;color:#52665b;font-size:14px;letter-spacing:0.03em}
+.hero h1{margin:0;font-family:"Noto Sans JP", Meiryo, "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;font-size:clamp(38px,5vw,62px);font-weight:400;color:#2e7059}
+.hero p{max-width:760px;margin:22px 0 0;color:#505a55;line-height:1.9;font-size:14px}
+.status{display:inline-block;margin-top:22px;padding:8px 11px;border:1px solid #d8cfbf;background:#f5f7f6;color:#8d7651;font-size:14px;letter-spacing:0.03em}
 .content{width:min(1050px,calc(100% - 48px));margin:0 auto;padding:58px 0 100px}
-.section{margin-bottom:48px;padding-bottom:42px;border-bottom:1px solid #ddd7cb}
+.section{margin-bottom:48px;padding-bottom:42px;border-bottom:1px solid #d9dfe0}
 .section-title{display:flex;align-items:center;gap:18px;margin-bottom:24px}
-.number{width:46px;height:46px;display:grid;place-items:center;border-radius:50%;background:#173c31;color:#fff;font-size:12px}
-.section-title small{display:block;margin-bottom:5px;color:#a27e47;font-size:10px;letter-spacing:.18em}
-.section-title h2{margin:0;font-family:Georgia,"Yu Mincho",serif;font-weight:400;font-size:28px;color:#173c31}
+.number{width:46px;height:46px;display:grid;place-items:center;border-radius:50%;background:#2e7059;color:#fff;font-size:14px}
+.section-title small{display:block;margin-bottom:5px;color:#52665b;font-size:14px;letter-spacing:0.03em}
+.section-title h2{margin:0;font-family:"Noto Sans JP", Meiryo, "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;font-weight:400;font-size:28px;color:#2e7059}
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
-.field{padding:18px;background:#fff;border:1px solid #ddd7cb}
-.field label{display:block;margin-bottom:9px;color:#6e756f;font-size:11px;letter-spacing:.06em}
-.field input,.field select{width:100%;min-height:46px;padding:0 12px;border:1px solid #d6d0c5;background:#faf9f5;color:#6f746f;font-size:13px}
+.field{padding:18px;background:#fff;border:1px solid #d9dfe0}
+.field label{display:block;margin-bottom:9px;color:#6e756f;font-size:14px;letter-spacing:.06em}
+.field input,.field select{width:100%;min-height:46px;padding:0 12px;border:1px solid #d6d0c5;background:#faf9f5;color:#6f746f;font-size:14px}
 .field input:disabled,.field select:disabled{opacity:.72;cursor:not-allowed}
 .tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
-.tag{padding:7px 10px;border:1px solid #ddd7cb;background:#fff;color:#796d58;font-size:10px}
-.coming{padding:26px;background:#fff;border:1px solid #ddd7cb}
-.coming strong{display:block;margin-bottom:10px;color:#173c31}
-.coming p{margin:0;color:#737b77;line-height:1.9;font-size:13px}
+.tag{padding:7px 10px;border:1px solid #d9dfe0;background:#fff;color:#796d58;font-size:14px}
+.coming{padding:26px;background:#fff;border:1px solid #d9dfe0}
+.coming strong{display:block;margin-bottom:10px;color:#2e7059}
+.coming p{margin:0;color:#737b77;line-height:1.9;font-size:14px}
 .footer-action{display:flex;justify-content:space-between;gap:14px;margin-top:36px}
-.button{min-height:50px;display:inline-flex;align-items:center;justify-content:center;padding:0 20px;border:1px solid #173c31;background:#173c31;color:#fff;font-size:12px}
-.button.secondary{background:#fff;color:#173c31}
+.button{min-height:50px;display:inline-flex;align-items:center;justify-content:center;padding:0 20px;border:1px solid #2e7059;background:#2e7059;color:#fff;font-size:14px}
+.button.secondary{background:#fff;color:#2e7059}
 @media(max-width:720px){.grid{grid-template-columns:1fr}.footer-action{flex-direction:column}}
 </style>
+
+
+<!-- UNIFIED_DESIGN_START -->
+<link rel="stylesheet" href="{{ url_for('static', filename='design_unified.css') }}">
+<!-- UNIFIED_DESIGN_END -->
+
+<!-- FACILITY_INFO_UNIFIED_START -->
+<link rel="stylesheet"
+      href="{{ url_for('static', filename='facility_info_unified.css', v='1') }}">
+<script defer
+        src="{{ url_for('static', filename='facility_info_unified.js', v='1') }}"></script>
+<!-- FACILITY_INFO_UNIFIED_END -->
+
 </head>
 <body>
 

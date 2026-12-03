@@ -1,0 +1,220 @@
+
+/* FACILITY INFORMATION UNIFIED V1 */
+
+@media screen {
+
+    .fiu-grid {
+        display: grid !important;
+        grid-template-columns:
+            repeat(2,minmax(0,1fr)) !important;
+
+        gap: 10px !important;
+
+        width: 100%;
+        min-width: 0;
+
+        margin: 14px 0 16px;
+        padding: 0;
+
+        align-items: stretch;
+    }
+
+    .fiu-item {
+        display: flex !important;
+        flex-direction: column !important;
+
+        align-items: flex-start !important;
+        justify-content: flex-start !important;
+
+        gap: 5px !important;
+
+        min-width: 0 !important;
+
+        padding: 12px 14px !important;
+        margin: 0 !important;
+
+        background: #f2f4f5 !important;
+
+        border: 0 !important;
+        border-radius: 7px !important;
+
+        box-shadow: none !important;
+
+        text-align: left !important;
+
+        white-space: normal !important;
+        overflow-wrap: anywhere;
+
+        color: #444444 !important;
+
+        box-sizing: border-box;
+    }
+
+    .fiu-item .fiu-label {
+        display: block !important;
+
+        width: 100%;
+
+        color: #40574c !important;
+
+        font-family:
+            "Noto Sans JP",
+            Meiryo,
+            sans-serif !important;
+
+        font-size: 15px !important;
+
+        font-weight: 700 !important;
+
+        letter-spacing: normal !important;
+
+        line-height: 1.6 !important;
+
+        margin: 0 !important;
+        padding: 0 !important;
+    }
+
+    .fiu-item .fiu-value {
+        display: block !important;
+
+        width: 100%;
+
+        min-width: 0;
+
+        font-family:
+            "Noto Sans JP",
+            Meiryo,
+            sans-serif !important;
+
+        font-size: 15.5px !important;
+
+        font-weight: 400 !important;
+
+        color: #444444 !important;
+
+        line-height: 1.8 !important;
+
+        letter-spacing: normal !important;
+
+        overflow-wrap: anywhere;
+
+        margin: 0 !important;
+        padding: 0 !important;
+    }
+
+    .fiu-item .fiu-value small {
+        display: inline;
+
+        font-size: 12px !important;
+
+        line-height: 1.7 !important;
+
+        color: #626e65 !important;
+
+        letter-spacing: normal !important;
+    }
+
+    .fiu-item a {
+        color: #2e7059 !important;
+
+        text-decoration: underline;
+
+        text-underline-offset: 2px;
+    }
+
+    .fiu-item.fiu-price .fiu-value {
+        font-size: 18px !important;
+
+        font-weight: 700 !important;
+
+        color: #2e7059 !important;
+    }
+
+    /* Existing facility detail cards */
+
+    .detail-item,
+    .detail-box,
+    .hotel-detail-item,
+    .restaurant-detail-item {
+        min-width: 0;
+
+        background-color: #f2f4f5 !important;
+
+        border-radius: 7px !important;
+
+        overflow-wrap: anywhere;
+
+        box-sizing: border-box;
+    }
+
+    .detail-item > strong,
+    .detail-box > strong,
+    .hotel-detail-item > strong,
+    .restaurant-detail-item > strong {
+
+        display: block;
+
+        font-size: 15px !important;
+        font-weight: 700 !important;
+
+        color: #40574c !important;
+
+        line-height: 1.6 !important;
+
+        margin-bottom: 5px;
+    }
+
+    .detail-item > span,
+    .detail-box > span,
+    .hotel-detail-item > span,
+    .restaurant-detail-item > span {
+
+        display: block;
+
+        color: #444444 !important;
+
+        font-size: 15.5px !important;
+
+        line-height: 1.8 !important;
+
+        overflow-wrap: anywhere;
+    }
+
+    .detail-item small,
+    .detail-box small {
+        font-size: 12px !important;
+    }
+
+    /* Small screens */
+
+    @media(max-width: 480px) {
+
+        .fiu-grid {
+            gap: 8px !important;
+        }
+
+        .fiu-item {
+            padding: 10px !important;
+        }
+
+        .fiu-item .fiu-label {
+            font-size: 14px !important;
+        }
+
+        .fiu-item .fiu-value {
+            font-size: 14px !important;
+        }
+
+        .detail-item > span,
+        .detail-box > span {
+            font-size: 14px !important;
+        }
+    }
+
+    @media(max-width: 340px) {
+
+        .fiu-grid {
+            grid-template-columns: 1fr !important;
+        }
+    }
+}

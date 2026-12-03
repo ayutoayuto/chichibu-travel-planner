@@ -1,0 +1,817 @@
+
+/* RESULT COMPACT LAYOUT */
+
+@media screen {
+
+    /* =====================================
+       Main facility layout
+       ===================================== */
+
+    .day-spot-card,
+    .hotel-layout {
+
+        display: grid !important;
+
+        grid-template-columns:
+            minmax(0, 1.25fr)
+            minmax(0, 1fr) !important;
+
+        align-items: start !important;
+
+        gap: 20px !important;
+
+        height: auto !important;
+
+        overflow: hidden;
+    }
+
+    /* Expand the information area into the
+       parent grid without changing HTML. */
+
+    .day-spot-card > .day-spot-info,
+    .hotel-layout > .hotel-info {
+
+        display: contents !important;
+    }
+
+    /* All information uses the full width
+       unless explicitly placed beside map. */
+
+    .day-spot-card > .day-spot-info > *,
+    .hotel-layout > .hotel-info > * {
+
+        grid-column: 1 / -1;
+
+        min-width: 0;
+    }
+
+    /* Keep facility name and description
+       beside the map. */
+
+    .day-spot-card > .day-spot-info > .day-spot-number,
+    .day-spot-card > .day-spot-info > h3,
+    .day-spot-card > .day-spot-info > .day-spot-area,
+    .day-spot-card > .day-spot-info > .day-spot-description,
+    .hotel-layout > .hotel-info > h3 {
+
+        grid-column: 1;
+    }
+
+    /* =====================================
+       Fixed map size
+       ===================================== */
+
+    .day-spot-card > .day-spot-map,
+    .hotel-layout > .google-map {
+
+        grid-column: 2;
+
+        grid-row: 1 / span 4;
+
+        position: relative !important;
+
+        align-self: start !important;
+
+        width: 100% !important;
+
+        height: 300px !important;
+
+        min-height: 300px !important;
+        max-height: 300px !important;
+
+        margin: 0 !important;
+
+        overflow: hidden !important;
+
+        border-radius: 8px !important;
+
+        background: #edf1ee;
+    }
+
+    .day-spot-map iframe,
+    .google-map iframe {
+
+        display: block !important;
+
+        width: 100% !important;
+
+        height: 100% !important;
+
+        min-height: 0 !important;
+
+        max-height: 100% !important;
+
+        border: 0 !important;
+    }
+
+    .day-spot-map > div:not([class]),
+    .google-map > div:not([class]) {
+
+        min-height: 0 !important;
+
+        max-height: 300px !important;
+    }
+
+    /* =====================================
+       Card spacing
+       ===================================== */
+
+    .day-spot-card,
+    .hotel-layout {
+
+        padding: 24px !important;
+
+        position: relative;
+    }
+
+    .day-spot-number {
+
+        font-size: 14px !important;
+
+        margin: 0 !important;
+
+        align-self: start;
+    }
+
+    .day-spot-info > h3,
+    .hotel-info > h3 {
+
+        font-size: 25px !important;
+
+        margin: 0 !important;
+
+        padding-right: 0 !important;
+
+        line-height: 1.5 !important;
+    }
+
+    .day-spot-area {
+
+        font-size: 14px !important;
+
+        margin: 0 !important;
+    }
+
+    .day-spot-description {
+
+        font-size: 16px !important;
+
+        line-height: 1.8 !important;
+
+        margin: 0 !important;
+    }
+
+    .day-spot-card > .day-spot-info >
+    .favorite-button,
+
+    .hotel-layout > .hotel-info >
+    .favorite-button {
+
+        position: static !important;
+
+        grid-column: 1 !important;
+
+        justify-self: start;
+
+        align-self: start;
+
+        width: auto !important;
+
+        margin: 0 !important;
+    }
+
+    /* =====================================
+       Recommendation score
+       ===================================== */
+
+    .day-spot-card .recommend-score-box,
+    .hotel-layout .recommend-score-box {
+
+        grid-column: 1 / -1 !important;
+
+        margin: 0 !important;
+
+        padding: 18px !important;
+
+        border-radius: 7px !important;
+    }
+
+    .recommend-score-list {
+
+        display: grid !important;
+
+        grid-template-columns:
+            repeat(2, minmax(0,1fr)) !important;
+
+        gap: 10px !important;
+
+        margin: 12px 0 !important;
+    }
+
+    .recommend-score-item {
+
+        display: grid !important;
+
+        grid-template-columns:
+            minmax(0,1fr) auto !important;
+
+        gap: 6px 12px !important;
+
+        padding: 12px !important;
+
+        margin: 0 !important;
+
+        background: rgba(255,255,255,.65);
+
+        border: 1px solid #e0e3db !important;
+
+        border-radius: 5px;
+    }
+
+    .recommend-score-name {
+
+        font-size: 14px !important;
+
+        line-height: 1.6 !important;
+
+        overflow-wrap: anywhere;
+    }
+
+    .recommend-score-point {
+
+        font-size: 16px !important;
+
+        font-weight: 700;
+
+        white-space: nowrap;
+    }
+
+    .recommend-score-reason {
+
+        grid-column: 1 / -1 !important;
+
+        font-size: 14px !important;
+
+        line-height: 1.7 !important;
+
+        overflow-wrap: anywhere;
+    }
+
+    .recommend-score-note {
+
+        font-size: 13px !important;
+
+        line-height: 1.7 !important;
+    }
+
+    /* =====================================
+       Recommendation description
+       ===================================== */
+
+    .day-spot-recommendation {
+
+        grid-column: 1 / -1 !important;
+
+        padding: 16px 18px !important;
+
+        margin: 0 !important;
+    }
+
+    .day-spot-recommendation p {
+
+        font-size: 16px !important;
+
+        line-height: 1.8 !important;
+
+        margin: 6px 0 0 !important;
+    }
+
+    /* =====================================
+       Facility information cards
+       ===================================== */
+
+    .day-spot-details,
+    .hotel-detail-grid {
+
+        display: grid !important;
+
+        grid-column: 1 / -1 !important;
+
+        grid-template-columns:
+            repeat(3,minmax(0,1fr)) !important;
+
+        gap: 10px !important;
+
+        margin: 0 !important;
+    }
+
+    .day-spot-details > .detail-item,
+    .hotel-detail-grid > .detail-item {
+
+        padding: 12px 14px !important;
+
+        min-height: 0 !important;
+
+        min-width: 0 !important;
+
+        height: auto !important;
+
+        margin: 0 !important;
+
+        border-radius: 6px !important;
+    }
+
+    .day-spot-details .detail-item strong,
+    .hotel-detail-grid .detail-item strong {
+
+        font-size: 15px !important;
+
+        margin-bottom: 5px !important;
+    }
+
+    .day-spot-details .detail-item span,
+    .hotel-detail-grid .detail-item span {
+
+        font-size: 15px !important;
+
+        line-height: 1.7 !important;
+
+        overflow-wrap: anywhere;
+    }
+
+    .day-spot-buttons {
+
+        grid-column: 1 / -1 !important;
+
+        display: flex;
+
+        flex-wrap: wrap;
+
+        gap: 10px;
+
+        margin: 0 !important;
+    }
+
+    .day-spot-notes {
+
+        grid-column: 1 / -1 !important;
+
+        font-size: 14px !important;
+    }
+
+    /* =====================================
+       Tablet
+       ===================================== */
+
+    @media(max-width:850px) {
+
+        .day-spot-card,
+        .hotel-layout {
+
+            grid-template-columns:
+                minmax(0,1fr)
+                minmax(0,1fr) !important;
+
+            padding: 18px !important;
+
+            gap: 14px !important;
+        }
+
+        .day-spot-card > .day-spot-map,
+        .hotel-layout > .google-map {
+
+            height: 260px !important;
+
+            min-height: 260px !important;
+
+            max-height: 260px !important;
+        }
+
+        .day-spot-details,
+        .hotel-detail-grid {
+
+            grid-template-columns:
+                repeat(2,minmax(0,1fr)) !important;
+        }
+    }
+
+    /* =====================================
+       Smartphone
+       ===================================== */
+
+    @media(max-width:600px) {
+
+        .day-spot-card,
+        .hotel-layout {
+
+            display: flex !important;
+
+            flex-direction: column !important;
+
+            align-items: stretch !important;
+
+            padding: 16px !important;
+
+            gap: 14px !important;
+        }
+
+        .day-spot-card > .day-spot-info,
+        .hotel-layout > .hotel-info {
+
+            display: block !important;
+
+            padding: 0 !important;
+
+            width: 100%;
+        }
+
+        .day-spot-card > .day-spot-map,
+        .hotel-layout > .google-map {
+
+            width: 100% !important;
+
+            height: 240px !important;
+
+            min-height: 240px !important;
+
+            max-height: 240px !important;
+        }
+
+        .recommend-score-list {
+
+            grid-template-columns:
+                1fr !important;
+        }
+
+        .day-spot-details,
+        .hotel-detail-grid {
+
+            grid-template-columns:
+                repeat(2,minmax(0,1fr)) !important;
+        }
+
+        .day-spot-card .recommend-score-box,
+        .hotel-layout .recommend-score-box,
+        .day-spot-recommendation,
+        .day-spot-details,
+        .hotel-detail-grid,
+        .day-spot-buttons {
+
+            margin-top: 14px !important;
+        }
+
+        .day-spot-info > h3,
+        .hotel-info > h3 {
+
+            font-size: 22px !important;
+        }
+
+        .day-spot-info > .favorite-button,
+        .hotel-info > .favorite-button {
+
+            margin: 8px 0 !important;
+        }
+    }
+}
+
+
+/* LARGE_MAP_V2_START */
+
+@media screen {
+
+    /* Full-width facility layout */
+
+    body .day-spot-card,
+    body .hotel-layout {
+
+        display: flex !important;
+
+        flex-direction: column !important;
+
+        align-items: stretch !important;
+
+        gap: 18px !important;
+
+        padding: 28px !important;
+
+        height: auto !important;
+
+        min-height: 0 !important;
+
+        width: 100%;
+
+        box-sizing: border-box;
+    }
+
+    /* Keep the original information containers */
+
+    body .day-spot-card > .day-spot-info,
+    body .hotel-layout > .hotel-info {
+
+        display: contents !important;
+    }
+
+    /* Facility number */
+
+    body .day-spot-info > .day-spot-number {
+
+        order: 0;
+
+        margin: 0 !important;
+
+        padding: 0 !important;
+
+        font-size: 14px !important;
+
+        line-height: 1.5 !important;
+    }
+
+    /* Facility name */
+
+    body .day-spot-info > h3,
+    body .hotel-info > h3 {
+
+        order: 1;
+
+        margin: 0 !important;
+
+        padding: 0 130px 0 0 !important;
+
+        font-size: 26px !important;
+
+        line-height: 1.5 !important;
+
+        overflow-wrap: anywhere;
+    }
+
+    /* Favorite button */
+
+    body .day-spot-card > .day-spot-info >
+    .favorite-button,
+
+    body .hotel-layout > .hotel-info >
+    .favorite-button {
+
+        position: absolute !important;
+
+        top: 25px !important;
+
+        right: 25px !important;
+
+        left: auto !important;
+
+        bottom: auto !important;
+
+        width: auto !important;
+
+        margin: 0 !important;
+
+        z-index: 2;
+    }
+
+    /* Location and stay time */
+
+    body .day-spot-area {
+
+        order: 2;
+
+        margin: 0 !important;
+
+        padding: 0 !important;
+
+        line-height: 1.6 !important;
+    }
+
+    /* Facility description */
+
+    body .day-spot-description,
+    body .hotel-description {
+
+        order: 3;
+
+        margin: 0 !important;
+
+        padding: 0 !important;
+
+        font-size: 16px !important;
+
+        line-height: 1.8 !important;
+    }
+
+    /* =====================================
+       LARGE LANDSCAPE MAP
+       ===================================== */
+
+    body .day-spot-card > .day-spot-map,
+    body .hotel-layout > .google-map {
+
+        order: 4;
+
+        display: block !important;
+
+        position: relative !important;
+
+        align-self: stretch !important;
+
+        width: 100% !important;
+
+        height: 440px !important;
+
+        min-height: 440px !important;
+
+        max-height: 440px !important;
+
+        margin: 0 !important;
+
+        padding: 0 !important;
+
+        flex: 0 0 auto !important;
+
+        border-radius: 8px !important;
+
+        overflow: hidden !important;
+
+        background: #edf1ee;
+    }
+
+    body .day-spot-map iframe,
+    body .hotel-layout .google-map iframe {
+
+        display: block !important;
+
+        width: 100% !important;
+
+        height: 100% !important;
+
+        min-height: 0 !important;
+
+        max-height: 100% !important;
+
+        border: 0 !important;
+    }
+
+    body .day-spot-map > div:not([class]),
+    body .hotel-layout .google-map > div:not([class]) {
+
+        min-height: 0 !important;
+
+        max-height: 100% !important;
+    }
+
+    /* Recommendation score */
+
+    body .day-spot-card .recommend-score-box,
+    body .hotel-layout .recommend-score-box {
+
+        order: 5;
+
+        width: 100%;
+
+        margin: 0 !important;
+
+        box-sizing: border-box;
+    }
+
+    body .day-spot-card .recommend-score-list,
+    body .hotel-layout .recommend-score-list {
+
+        grid-template-columns:
+            repeat(2, minmax(0,1fr)) !important;
+    }
+
+    /* Recommendation reason */
+
+    body .day-spot-recommendation {
+
+        order: 6;
+
+        margin: 0 !important;
+
+        width: 100%;
+
+        box-sizing: border-box;
+    }
+
+    /* Facility information */
+
+    body .day-spot-details,
+    body .hotel-detail-grid {
+
+        order: 7;
+
+        width: 100%;
+
+        display: grid !important;
+
+        grid-template-columns:
+            repeat(3,minmax(0,1fr)) !important;
+
+        gap: 10px !important;
+
+        margin: 0 !important;
+
+        box-sizing: border-box;
+    }
+
+    /* Additional notes */
+
+    body .day-spot-notes,
+    body .hotel-reference,
+    body .hotel-price {
+
+        order: 8;
+    }
+
+    /* Facility action buttons */
+
+    body .day-spot-buttons,
+    body .hotel-buttons {
+
+        order: 9;
+
+        margin: 0 !important;
+    }
+
+    /* Tablet */
+
+    @media (max-width: 850px) {
+
+        body .day-spot-card,
+        body .hotel-layout {
+
+            padding: 20px !important;
+
+            gap: 15px !important;
+        }
+
+        body .day-spot-card > .day-spot-map,
+        body .hotel-layout > .google-map {
+
+            height: 360px !important;
+
+            min-height: 360px !important;
+
+            max-height: 360px !important;
+        }
+
+        body .day-spot-details,
+        body .hotel-detail-grid {
+
+            grid-template-columns:
+                repeat(2,minmax(0,1fr)) !important;
+        }
+    }
+
+    /* Smartphone */
+
+    @media (max-width: 600px) {
+
+        body .day-spot-card,
+        body .hotel-layout {
+
+            padding: 16px !important;
+
+            gap: 14px !important;
+        }
+
+        body .day-spot-card > .day-spot-map,
+        body .hotel-layout > .google-map {
+
+            height: 300px !important;
+
+            min-height: 300px !important;
+
+            max-height: 300px !important;
+        }
+
+        body .day-spot-info > h3,
+        body .hotel-info > h3 {
+
+            font-size: 22px !important;
+
+            padding: 0 !important;
+        }
+
+        body .day-spot-card > .day-spot-info >
+        .favorite-button,
+
+        body .hotel-layout > .hotel-info >
+        .favorite-button {
+
+            position: static !important;
+
+            order: 0;
+
+            align-self: flex-end !important;
+        }
+
+        body .day-spot-card .recommend-score-list,
+        body .hotel-layout .recommend-score-list {
+
+            grid-template-columns: 1fr !important;
+        }
+    }
+}
+
+/* LARGE_MAP_V2_END */
+

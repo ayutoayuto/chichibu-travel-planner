@@ -11,14 +11,33 @@
     >
 
     <title>
-        マイプラン作成 | 秩父旅行プランナー
+        マイプラン作成 | 埼玉県南西部旅行プランナー
     </title>
 
 
     <link
         rel="stylesheet"
-        href="{{ url_for('static', filename='manual_plan.css') }}"
+        href="{{ url_for('static', filename='manual_plan.css', v='region1') }}"
     >
+
+
+
+<!-- UNIFIED_DESIGN_START -->
+<link rel="stylesheet" href="{{ url_for('static', filename='design_unified.css') }}">
+<!-- UNIFIED_DESIGN_END -->
+
+<!-- FACILITY_INFO_UNIFIED_START -->
+<link rel="stylesheet"
+      href="{{ url_for('static', filename='facility_info_unified.css', v='1') }}">
+<script defer
+        src="{{ url_for('static', filename='facility_info_unified.js', v='1') }}"></script>
+<!-- FACILITY_INFO_UNIFIED_END -->
+
+
+<!-- FACILITY_NAME_DESIGN_START -->
+<link rel="stylesheet"
+      href="{{ url_for('static', filename='facility_name_design.css', v='1') }}">
+<!-- FACILITY_NAME_DESIGN_END -->
 
 </head>
 
@@ -67,7 +86,7 @@
             自分だけの、<br>
 
             <span>
-                秩父旅行をつくる。
+                埼玉県南西部の旅をつくる。
             </span>
 
         </h1>
@@ -153,7 +172,7 @@
                     id="planTitle"
                     type="text"
                     maxlength="60"
-                    placeholder="例：友達3人で秩父グルメ旅"
+                    placeholder="例：友達3人で埼玉観光の旅"
                 >
 
             </label>
@@ -372,7 +391,7 @@
                     <input
                         id="facilitySearch"
                         type="search"
-                        placeholder="施設名・エリア・ジャンルを検索"
+                        placeholder="施設名・地域・ジャンルを検索"
                     >
 
                 </div>
@@ -381,7 +400,56 @@
 
                 <!-- フィルター -->
 
-                <div
+                
+<!-- MANUAL_REGION_FILTER_START -->
+
+<div class="manual-region-filter">
+
+    <div class="manual-region-heading">
+        地域で絞り込む
+    </div>
+
+    <div class="manual-region-tabs"
+         id="manualRegionTabs"
+         role="group"
+         aria-label="施設の地域">
+
+        <button type="button"
+                class="active"
+                data-region-filter="all"
+                aria-pressed="true">
+            すべて
+            <span data-region-count="all"></span>
+        </button>
+
+        <button type="button"
+                data-region-filter="chichibu"
+                aria-pressed="false">
+            秩父
+            <span data-region-count="chichibu"></span>
+        </button>
+
+        <button type="button"
+                data-region-filter="kawagoe"
+                aria-pressed="false">
+            川越
+            <span data-region-count="kawagoe"></span>
+        </button>
+
+        <button type="button"
+                data-region-filter="hanno"
+                aria-pressed="false">
+            飯能
+            <span data-region-count="hanno"></span>
+        </button>
+
+    </div>
+
+</div>
+
+<!-- MANUAL_REGION_FILTER_END -->
+
+<div
                     class="filter-tabs"
                     id="filterTabs"
                 >
@@ -690,7 +758,7 @@
 ====================================================== -->
 
 <script
-    src="{{ url_for('static', filename='manual_plan.js') }}"
+    src="{{ url_for('static', filename='manual_plan.js', v='region1') }}"
 ></script>
 
 

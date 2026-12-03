@@ -1,0 +1,68 @@
+
+#region-map-tooltip[hidden] {
+    display: none !important;
+}
+
+#region-map-tooltip {
+    position: fixed;
+    z-index: 99999;
+
+    width: 210px;
+    padding: 15px 18px;
+
+    background: #ffffff;
+    color: #333333;
+
+    border: 1px solid #d5dfd7;
+    border-radius: 7px;
+
+    box-shadow: 0 4px 16px rgba(30,60,42,.10);
+
+    font-family: "Noto Sans JP",
+                 Meiryo, sans-serif;
+
+    text-align: left;
+    pointer-events: none;
+    box-sizing: border-box;
+}
+
+#region-map-tooltip .rmt-name {
+    display: block;
+    font-size: 21px;
+    font-weight: 600;
+    line-height: 1.5;
+    color: #263b32;
+    margin: 0 0 5px;
+}
+
+#region-map-tooltip .rmt-description {
+    display: block;
+    font-size: 13px;
+    line-height: 1.7;
+    color: #59635e;
+}
+
+#region-map-tooltip .rmt-action {
+    display: block;
+    margin-top: 11px;
+    padding-top: 10px;
+
+    border-top: 1px solid #e1e7e2;
+
+    font-size: 14px;
+    font-weight: 600;
+    color: #2e7059;
+}
+
+.destination-map .map-region {
+    cursor: pointer !important;
+    pointer-events: visiblePainted !important;
+}
+
+.region-map-guide {
+    margin: 10px 0 0;
+    font-size: 13px;
+    line-height: 1.6;
+    color: #59635e;
+    text-align: center;
+}

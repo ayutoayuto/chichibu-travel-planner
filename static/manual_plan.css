@@ -5,17 +5,17 @@
 
 :root{
 
-    --green:#18392f;
+    --green:#2e7059;
 
-    --green2:#21483c;
+    --green2:#28634f;
 
-    --gold:#9a8252;
+    --gold:#52665b;
 
-    --paper:#fffdf8;
+    --paper:#ffffff;
 
-    --bg:#f4f1e9;
+    --bg:#f5f6f7;
 
-    --ink:#20352d;
+    --ink:#333333;
 
     --muted:#6f7a74;
 
@@ -150,7 +150,7 @@ a{
     color:#fff;
 
 
-    font-size:10px;
+    font-size:14px;
 
     font-weight:700;
 
@@ -188,13 +188,13 @@ a{
     border-radius:999px;
 
 
-    background:#dcc98e;
+    background:#ffffff;
 
     color:
         var(--green);
 
 
-    font-size:8px;
+    font-size:14px;
 }
 
 
@@ -220,15 +220,15 @@ a{
 .eyebrow,
 .section-kicker{
 
-    color:#d9c58b;
+    color:#e8f2ed;
 
 
-    font-size:9px;
+    font-size:14px;
 
     font-weight:800;
 
 
-    letter-spacing:3px;
+    letter-spacing:0.03em;
 }
 
 
@@ -241,8 +241,7 @@ a{
 
 
     font-family:
-        Georgia,
-        serif;
+        "Noto Sans JP", Meiryo, "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
 
 
     font-size:
@@ -262,7 +261,7 @@ a{
 
 .manual-hero h1 span{
 
-    color:#dcc98e;
+    color:#ffffff;
 }
 
 
@@ -278,7 +277,7 @@ a{
         rgba(255,255,255,.8);
 
 
-    font-size:13px;
+    font-size:14px;
 
 
     line-height:2;
@@ -366,9 +365,7 @@ a{
 
 
     font-family:
-        Georgia,
-        "Yu Mincho",
-        serif;
+        "Noto Sans JP", Meiryo, "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
 
 
     font-weight:400;
@@ -388,7 +385,7 @@ a{
         var(--muted);
 
 
-    font-size:11px;
+    font-size:14px;
 
 
     line-height:1.8;
@@ -412,7 +409,7 @@ a{
         var(--gold);
 
 
-    font-size:9px;
+    font-size:14px;
 
     font-weight:700;
 }
@@ -462,12 +459,12 @@ a{
         var(--gold);
 
 
-    font-size:8px;
+    font-size:14px;
 
     font-weight:800;
 
 
-    letter-spacing:1.5px;
+    letter-spacing:0.03em;
 }
 
 
@@ -687,7 +684,7 @@ a{
     color:#53615a;
 
 
-    font-size:9px;
+    font-size:14px;
 
     font-weight:700;
 }
@@ -730,7 +727,7 @@ a{
     color:#7a817d;
 
 
-    font-size:9px;
+    font-size:14px;
 }
 
 
@@ -842,12 +839,12 @@ a{
         var(--gold);
 
 
-    font-size:8px;
+    font-size:14px;
 
     font-weight:800;
 
 
-    letter-spacing:1.4px;
+    letter-spacing:0.03em;
 }
 
 
@@ -860,9 +857,7 @@ a{
 
 
     font-family:
-        Georgia,
-        "Yu Mincho",
-        serif;
+        "Noto Sans JP", Meiryo, "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
 
 
     font-size:19px;
@@ -880,7 +875,7 @@ a{
     color:#9b8761;
 
 
-    font-size:9px;
+    font-size:14px;
 }
 
 
@@ -897,7 +892,7 @@ a{
     color:#6b756f;
 
 
-    font-size:10px;
+    font-size:14px;
 
 
     line-height:1.8;
@@ -931,7 +926,7 @@ a{
     color:#b58e65;
 
 
-    font-size:10px;
+    font-size:14px;
 
     font-weight:700;
 }
@@ -964,7 +959,7 @@ a{
     border-radius:10px;
 
 
-    font-size:9px;
+    font-size:14px;
 
     font-weight:800;
 }
@@ -1027,7 +1022,7 @@ a{
     color:#78817d;
 
 
-    font-size:11px;
+    font-size:14px;
 }
 
 
@@ -1127,12 +1122,12 @@ a{
         var(--gold);
 
 
-    font-size:9px;
+    font-size:14px;
 
     font-weight:800;
 
 
-    letter-spacing:2px;
+    letter-spacing:0.03em;
 }
 
 
@@ -1145,8 +1140,7 @@ a{
 
 
     font-family:
-        Georgia,
-        serif;
+        "Noto Sans JP", Meiryo, "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
 
 
     font-size:25px;
@@ -1161,7 +1155,7 @@ a{
     color:#8a928e;
 
 
-    font-size:10px;
+    font-size:14px;
 }
 
 
@@ -1184,7 +1178,7 @@ a{
     color:#858c88;
 
 
-    font-size:10px;
+    font-size:14px;
 }
 
 
@@ -1252,7 +1246,7 @@ a{
         var(--green);
 
 
-    font-size:10px;
+    font-size:14px;
 }
 
 
@@ -1262,7 +1256,7 @@ a{
         var(--gold);
 
 
-    font-size:8px;
+    font-size:14px;
 
     font-weight:800;
 
@@ -1280,9 +1274,7 @@ a{
 
 
     font-family:
-        Georgia,
-        "Yu Mincho",
-        serif;
+        "Noto Sans JP", Meiryo, "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
 
 
     font-size:17px;
@@ -1325,7 +1317,7 @@ a{
     color:#536159;
 
 
-    font-size:11px;
+    font-size:14px;
 }
 
 
@@ -1378,7 +1370,7 @@ a{
     color:#536159;
 
 
-    font-size:9px;
+    font-size:14px;
 }
 
 
@@ -1419,7 +1411,7 @@ a{
     color:#97524d;
 
 
-    font-size:9px;
+    font-size:14px;
 
     font-weight:700;
 }
@@ -1437,7 +1429,7 @@ a{
         28px;
 
 
-    background:#faf8f3;
+    background:#f5f7f6;
 }
 
 
@@ -1455,7 +1447,7 @@ a{
     color:#728078;
 
 
-    font-size:9px;
+    font-size:14px;
 }
 
 
@@ -1485,7 +1477,7 @@ a{
     border-radius:12px;
 
 
-    font-size:11px;
+    font-size:14px;
 
     font-weight:800;
 }
@@ -1649,9 +1641,7 @@ a{
 
 
     font-family:
-        Georgia,
-        "Yu Mincho",
-        serif;
+        "Noto Sans JP", Meiryo, "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
 
 
     font-size:31px;
@@ -1666,7 +1656,7 @@ a{
     color:#6e7973;
 
 
-    font-size:11px;
+    font-size:14px;
 
 
     line-height:1.9;
@@ -1704,7 +1694,7 @@ a{
     border-radius:10px;
 
 
-    background:#f7f5ef;
+    background:#f5f6f7;
 }
 
 
@@ -1720,10 +1710,10 @@ a{
         var(--gold);
 
 
-    font-size:8px;
+    font-size:14px;
 
 
-    letter-spacing:1.3px;
+    letter-spacing:0.03em;
 }
 
 
@@ -1732,7 +1722,7 @@ a{
     color:#59655f;
 
 
-    font-size:10px;
+    font-size:14px;
 
 
     line-height:1.7;
@@ -1965,3 +1955,92 @@ a{
     }
 
 }
+
+/* MANUAL_REGION_FILTER_V1 */
+
+.manual-region-filter {
+    width: 100%;
+    margin: 16px 0 14px;
+}
+
+.manual-region-heading {
+    color: #40574c;
+    font-size: 15px;
+    font-weight: 700;
+    margin-bottom: 9px;
+    line-height: 1.6;
+}
+
+.manual-region-tabs {
+    display: grid;
+    grid-template-columns: repeat(4,minmax(0,1fr));
+    gap: 8px;
+}
+
+.manual-region-tabs button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 7px;
+
+    min-width: 0;
+    min-height: 44px;
+    padding: 9px 8px;
+
+    background: #ffffff;
+    color: #40574c;
+
+    border: 1px solid #d3ddd5;
+    border-radius: 7px;
+
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 1.5;
+
+    cursor: pointer;
+    transition: background .15s ease;
+}
+
+.manual-region-tabs button:hover {
+    background: #e8f0eb;
+}
+
+.manual-region-tabs button.active {
+    background: #2e7059 !important;
+    border-color: #2e7059 !important;
+    color: #ffffff !important;
+}
+
+.manual-region-tabs button span {
+    font-size: 12px;
+    font-weight: 600;
+    color: inherit;
+    opacity: .85;
+}
+
+.manual-region-tabs button:focus-visible {
+    outline: 2px solid #2e7059;
+    outline-offset: 3px;
+}
+
+.facility-card .facility-area {
+    display: block !important;
+    color: #526c5e !important;
+    font-size: 14px !important;
+    font-weight: 500;
+    line-height: 1.6;
+    margin: 7px 0 10px;
+}
+
+@media(max-width:600px) {
+
+    .manual-region-tabs {
+        grid-template-columns: repeat(2,minmax(0,1fr));
+    }
+
+    .manual-region-tabs button {
+        font-size: 14px;
+    }
+}
+

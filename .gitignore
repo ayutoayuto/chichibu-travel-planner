@@ -8,3 +8,32 @@ __pycache__/
 .env.*
 .DS_Store
 .vscode/
+# Local development files
+/_backups/
+/_map_source/
+/fix_*.py
+/build_hanno_*.py
+/check_hanno_ic.py
+/finalize_hanno_route_locations.py
+/install_demo_reviews.py
+/*.zip
+/*.txt
+!/requirements.txt
+
+# Local database and caches
+/data/reviews.sqlite3*
+/cache/weather_*.json
+/cache/hanno_routes/
+
+# Development data
+/data/*backup*/
+/data/*before_*
+/data/*review.json
+/data/*audit.json
+/data/*candidate.json
+!/data/cross_region_route_matrix_candidate.json
+/data/hanno_drive_verified_v1.graphml
+/data/hanno_drive_verified_v1_meta.json
+/data/hanno_geocode_cache.json
+/data/hanno_manual_coordinates.csv
+/data/official_boundary/*.zip

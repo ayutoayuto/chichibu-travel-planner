@@ -1,0 +1,235 @@
+
+/* ==========================================
+   READABILITY TUNE
+   index.html / result.html only
+   形は崩さず文字だけ少し見やすくする
+========================================== */
+
+@media screen {
+
+    /* --------------------------------------
+       共通
+    -------------------------------------- */
+
+    body {
+        -webkit-text-size-adjust: 100%;
+    }
+
+    p,
+    li,
+    dd,
+    dt,
+    small,
+    span,
+    label,
+    button,
+    select,
+    input,
+    textarea {
+        line-height: 1.75;
+    }
+
+    /* --------------------------------------
+       条件入力画面
+    -------------------------------------- */
+
+    .section-title small,
+    .section-head small,
+    .setup-card small,
+    .field small {
+        font-size: 14px !important;
+        line-height: 1.6 !important;
+    }
+
+    .section-title h2,
+    .section-head h2,
+    .setup-card h2 {
+        font-size: 29px !important;
+        line-height: 1.35 !important;
+    }
+
+    .section-title h3,
+    .section-head h3,
+    .setup-card h3 {
+        font-size: 22px !important;
+        line-height: 1.4 !important;
+    }
+
+    .section-title .number,
+    .section-head .number {
+        font-size: 18px !important;
+    }
+
+    .field label,
+    .setup-grid label,
+    .form-grid label {
+        font-size: 18px !important;
+        font-weight: 700 !important;
+        line-height: 1.5 !important;
+    }
+
+    .field p,
+    .field small,
+    .field-note,
+    .helper-text,
+    .support-text,
+    .coming p,
+    .coming small {
+        font-size: 15.5px !important;
+        line-height: 1.85 !important;
+    }
+
+    .field select,
+    .field input,
+    .field textarea,
+    .setup-grid select,
+    .setup-grid input,
+    .form-grid select,
+    .form-grid input,
+    select,
+    input[type="date"],
+    input[type="text"],
+    input[type="number"],
+    textarea {
+        font-size: 17px !important;
+        line-height: 1.5 !important;
+    }
+
+    select,
+    input[type="date"],
+    input[type="text"],
+    input[type="number"] {
+        min-height: 48px !important;
+    }
+
+    /* --------------------------------------
+       結果画面
+    -------------------------------------- */
+
+    .result-summary h2,
+    .result-section h2,
+    .section-title h2,
+    .result-card h2,
+    .recommendation h2,
+    .plan-title,
+    .facility-title {
+        font-size: 28px !important;
+        line-height: 1.35 !important;
+    }
+
+    .result-summary h3,
+    .result-section h3,
+    .result-card h3,
+    .detail-box h3,
+    .facility-card h3,
+    .spot-card h3 {
+        font-size: 19px !important;
+        line-height: 1.45 !important;
+    }
+
+    .detail-box,
+    .detail-box p,
+    .detail-box li,
+    .detail-notes,
+    .result-card p,
+    .result-card li,
+    .result-meta,
+    .facility-card p,
+    .facility-card li,
+    .spot-card p,
+    .spot-card li,
+    .recommendation-reason,
+    .recommendation-reason p,
+    .reason-card,
+    .reason-card p,
+    .summary-card,
+    .summary-card p,
+    .access-card,
+    .access-card p {
+        font-size: 16px !important;
+        line-height: 1.85 !important;
+    }
+
+    .detail-box strong,
+    .detail-box b,
+    .result-card strong,
+    .result-card b,
+    .facility-card strong,
+    .spot-card strong,
+    .summary-card strong,
+    .access-card strong,
+    .reason-card strong {
+        font-size: 17px !important;
+        line-height: 1.5 !important;
+    }
+
+    .tag,
+    .badge,
+    .chip,
+    .category,
+    .meta-label,
+    .spot-type {
+        font-size: 14px !important;
+    }
+
+    /* --------------------------------------
+       ボタン
+    -------------------------------------- */
+
+    button,
+    .button,
+    .primary,
+    .secondary,
+    a.button {
+        font-size: 16px !important;
+        line-height: 1.4 !important;
+    }
+
+    /* --------------------------------------
+       スマホ
+    -------------------------------------- */
+
+    @media (max-width: 700px) {
+
+        .section-title h2,
+        .section-head h2,
+        .setup-card h2,
+        .result-summary h2,
+        .result-section h2,
+        .result-card h2,
+        .recommendation h2,
+        .plan-title,
+        .facility-title {
+            font-size: 25px !important;
+        }
+
+        .field label,
+        .setup-grid label,
+        .form-grid label {
+            font-size: 17px !important;
+        }
+
+        .field select,
+        .field input,
+        .field textarea,
+        select,
+        input[type="date"],
+        input[type="text"],
+        input[type="number"],
+        textarea {
+            font-size: 16px !important;
+        }
+
+        .detail-box,
+        .detail-box p,
+        .detail-notes,
+        .result-card p,
+        .facility-card p,
+        .spot-card p,
+        .recommendation-reason p,
+        .summary-card p,
+        .access-card p {
+            font-size: 15.5px !important;
+        }
+    }
+}

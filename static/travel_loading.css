@@ -1,0 +1,429 @@
+
+/* SAITAMA TRAVEL LOADING V3 */
+
+#planLoadingOverlay[hidden] {
+    display: none !important;
+}
+
+#planLoadingOverlay:not([hidden]) {
+    display: flex !important;
+}
+
+#planLoadingOverlay {
+    position: fixed !important;
+    inset: 0 !important;
+    z-index: 99999 !important;
+
+    align-items: center;
+    justify-content: center;
+
+    padding: 16px !important;
+
+    background: rgba(235, 242, 235, .96) !important;
+
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+
+    overflow: auto;
+
+    font-family:
+        "Noto Sans JP",
+        Meiryo,
+        "Yu Gothic",
+        sans-serif;
+}
+
+#planLoadingOverlay * {
+    box-sizing: border-box;
+}
+
+#planLoadingOverlay .tl-ticket {
+    width: min(520px, 100%);
+    flex: 0 0 auto;
+
+    background: #ffffff;
+
+    border: 1px solid #c8d5c9;
+    border-radius: 14px;
+
+    overflow: hidden;
+
+    box-shadow:
+        0 16px 55px rgba(31, 65, 44, .12);
+
+    text-align: center;
+
+    animation: tlEnter .3s ease-out;
+}
+
+.tl-ticket-top {
+    min-height: 52px;
+    padding: 12px 22px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 12px;
+
+    background: #315747;
+    color: #ffffff;
+
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.tl-ticket-code {
+    font-size: 11px;
+    letter-spacing: .12em;
+    color: #dce9df;
+}
+
+.tl-artwork {
+    position: relative;
+    overflow: hidden;
+    background: #edf3e9;
+}
+
+.tl-scene {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.tl-map-stamp {
+    position: absolute;
+
+    top: 10px;
+    left: 50%;
+    transform: translateX(-50%);
+
+    width: 110px;
+    padding: 5px 7px;
+
+    background: rgba(255,255,255,.88);
+    border: 1px solid #d1ddd1;
+    border-radius: 8px;
+
+    pointer-events: none;
+}
+
+.tl-official-map {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.tl-map-stamp span {
+    display: block;
+    font-size: 8px;
+    letter-spacing: .08em;
+    color: #52685a;
+    line-height: 1.5;
+}
+
+.tl-content {
+    padding: 24px 20px 22px;
+}
+
+#planLoadingOverlay .tl-title {
+    margin: 14px 0 10px !important;
+
+    color: #29483a !important;
+
+    font-size: clamp(20px, 5.5vw, 29px) !important;
+
+    font-weight: 700 !important;
+
+    letter-spacing: normal !important;
+    line-height: 1.4 !important;
+
+    white-space: nowrap;
+
+    padding: 0 !important;
+
+    border: none !important;
+}
+
+#planLoadingOverlay .tl-title::before,
+#planLoadingOverlay .tl-title::after {
+    content: none !important;
+    display: none !important;
+}
+
+#planLoadingOverlay .tl-description {
+    margin: 0 !important;
+
+    color: #52635a !important;
+
+    font-size: 15px !important;
+    line-height: 1.8 !important;
+
+    min-height: 54px;
+
+    letter-spacing: normal !important;
+}
+
+/* Fixed-size dots: no text insertion */
+
+.tl-dots {
+    width: 46px;
+    height: 14px;
+
+    margin: 0 auto;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 7px;
+}
+
+.tl-dots i {
+    display: block;
+
+    width: 8px;
+    height: 8px;
+    flex: 0 0 8px;
+
+    border-radius: 50%;
+    background: #659174;
+
+    animation: tlDot 1.4s ease-in-out infinite;
+}
+
+.tl-dots i:nth-child(2) {
+    animation-delay: .18s;
+}
+
+.tl-dots i:nth-child(3) {
+    animation-delay: .36s;
+}
+
+/* Indeterminate progress */
+
+.tl-progress {
+    height: 6px;
+    margin: 23px 12px 14px;
+
+    background: #e5ece3;
+    border-radius: 6px;
+
+    overflow: hidden;
+}
+
+.tl-progress span {
+    display: block;
+
+    height: 100%;
+    width: 35%;
+
+    border-radius: 6px;
+    background: #578269;
+
+    animation:
+        tlProgress 2.1s ease-in-out infinite;
+}
+
+.tl-caption {
+    min-height: 24px;
+
+    font-size: 13px;
+    line-height: 24px;
+    color: #68786c;
+}
+
+/* Ticket footer */
+
+.tl-ticket-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 13px;
+
+    padding: 17px 20px;
+
+    background: #f7f9f4;
+    border-top: 1px dashed #bdcbbb;
+}
+
+.tl-region {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+
+    font-size: 15px;
+    font-weight: 600;
+    color: #405449;
+}
+
+.tl-region i {
+    display: block;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+}
+
+.tl-chichibu {
+    background: #2e7059;
+}
+
+.tl-hanno {
+    background: #607e70;
+}
+
+.tl-kawagoe {
+    background: #8b765d;
+}
+
+.tl-route-line {
+    width: 22px;
+    height: 1px;
+    background: #b1c2b3;
+}
+
+/* Animation */
+
+.tl-car {
+    offset-path:
+        path("M-45 222 Q110 181 260 221 T570 218");
+
+    offset-rotate: 0deg;
+
+    animation:
+        tlDrive 5.2s linear infinite;
+}
+
+.tl-car-body {
+    animation:
+        tlBounce .45s ease-in-out infinite alternate;
+}
+
+.tl-cloud {
+    animation:
+        tlCloud 6s ease-in-out infinite alternate;
+}
+
+@keyframes tlDrive {
+    from {
+        offset-distance: 0%;
+    }
+    to {
+        offset-distance: 100%;
+    }
+}
+
+@keyframes tlBounce {
+    from {
+        transform: translateY(0);
+    }
+    to {
+        transform: translateY(-2px);
+    }
+}
+
+@keyframes tlCloud {
+    from {
+        transform: translateX(0);
+    }
+    to {
+        transform: translateX(18px);
+    }
+}
+
+@keyframes tlDot {
+    0%, 80%, 100% {
+        transform: translateY(0);
+        opacity: .35;
+    }
+    40% {
+        transform: translateY(-4px);
+        opacity: 1;
+    }
+}
+
+@keyframes tlProgress {
+    from {
+        transform: translateX(-100%);
+    }
+    to {
+        transform: translateX(300%);
+    }
+}
+
+@keyframes tlEnter {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Mobile */
+
+@media (max-width: 480px) {
+
+    .tl-ticket-top {
+        padding: 12px 15px;
+        font-size: 13px;
+    }
+
+    .tl-content {
+        padding: 20px 12px;
+    }
+
+    .tl-map-stamp {
+        width: 82px;
+        top: 6px;
+    }
+
+    .tl-ticket-bottom {
+        gap: 8px;
+        padding: 14px 10px;
+    }
+
+    .tl-region {
+        font-size: 13px;
+    }
+
+    .tl-route-line {
+        width: 14px;
+    }
+}
+
+@media (max-height: 650px) {
+
+    #planLoadingOverlay {
+        align-items: flex-start;
+    }
+
+    .tl-artwork {
+        max-height: 210px;
+    }
+}
+
+/* Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+
+    #planLoadingOverlay *,
+    #planLoadingOverlay .tl-ticket {
+        animation: none !important;
+    }
+
+    .tl-car {
+        offset-distance: 50%;
+    }
+
+    .tl-progress span {
+        margin: 0 auto;
+    }
+
+    .tl-dots i {
+        opacity: 1;
+    }
+}

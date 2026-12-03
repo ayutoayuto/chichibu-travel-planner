@@ -3,3 +3,5 @@ gunicorn==26.2.0
 psycopg[binary]
 requests
 certifi
+shapely
+pyproj

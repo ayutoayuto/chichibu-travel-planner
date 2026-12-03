@@ -346,7 +346,7 @@ document.addEventListener(
 
             ||
 
-            "自分で作った秩父旅行";
+            "自分で作った埼玉県南西部の旅";
 
 
 

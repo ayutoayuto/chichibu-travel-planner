@@ -1,0 +1,388 @@
+
+/* Shared design V2 */
+
+@media screen {
+
+    :root {
+        --ui-primary: #2e7059;
+        --ui-hover: #245b48;
+        --ui-bg: #f5f6f7;
+        --ui-surface: #ffffff;
+        --ui-text: #333333;
+        --ui-muted: #505a55;
+        --ui-border: #d9dfe0;
+        --ui-selected: #e8f2ed;
+
+        --ui-font: "Noto Sans JP", Meiryo,
+            "Hiragino Kaku Gothic ProN",
+            "Yu Gothic", sans-serif;
+    }
+
+    html, body {
+        font-family: var(--ui-font) !important;
+    }
+
+    body {
+        background-color: var(--ui-bg) !important;
+        color: var(--ui-text);
+        font-size: 16px;
+        line-height: 1.7;
+    }
+
+    h1, h2, h3, h4, h5, h6 {
+        font-family: var(--ui-font) !important;
+        font-weight: 600 !important;
+        letter-spacing: normal !important;
+        line-height: 1.4;
+    }
+
+    h1 {
+        font-size: clamp(
+            30px, 4vw, 42px
+        ) !important;
+    }
+
+    h2 {
+        font-size: clamp(
+            22px, 2.5vw, 28px
+        ) !important;
+    }
+
+    h3 {
+        font-size: 21px !important;
+    }
+
+    p {
+        font-size: 16px;
+        line-height: 1.8;
+    }
+
+    small {
+        font-size: 14px;
+    }
+
+    button, input, select, textarea {
+        font-family: var(--ui-font) !important;
+        letter-spacing: normal !important;
+    }
+
+    input[type="text"],
+    input[type="number"],
+    input[type="date"],
+    input[type="time"],
+    input[type="search"],
+    select, textarea {
+        font-size: 16px !important;
+    }
+
+    input[type="radio"],
+    input[type="checkbox"],
+    input[type="range"] {
+        accent-color: var(--ui-primary);
+    }
+
+    button:focus-visible,
+    a:focus-visible,
+    input:focus-visible,
+    select:focus-visible,
+    textarea:focus-visible {
+        outline: 3px solid #65a68d;
+        outline-offset: 3px;
+    }
+
+    /* Hero sections */
+
+    body .hero,
+    body.region-kawagoe .hero,
+    body.region-hanno .hero,
+    body.region-chichibu .hero,
+    .favorite-page-hero,
+    .history-page-hero {
+        background: #ffffff !important;
+        color: #333333 !important;
+        border-bottom: 1px solid #d9dfe0;
+    }
+
+    body .hero h1,
+    body .hero h1 span,
+    .favorite-page-hero h1,
+    .favorite-page-hero h1 span,
+    .history-page-hero h1,
+    .history-page-hero h1 span {
+        color: #263b32 !important;
+        font-family: var(--ui-font) !important;
+        font-weight: 600 !important;
+        text-shadow: none !important;
+    }
+
+    body .hero p,
+    .favorite-page-hero p,
+    .history-page-hero p {
+        color: #505a55 !important;
+        font-size: 16px !important;
+        line-height: 1.8 !important;
+    }
+
+    body .hero .eyebrow,
+    .favorite-page-label,
+    .history-page-label,
+    .topbar-note {
+        color: #52665b !important;
+        font-size: 13px !important;
+        letter-spacing: .03em !important;
+        font-weight: 500 !important;
+    }
+
+    /* Region selection */
+
+    .area-visual.chichibu {
+        background: #2e7059 !important;
+    }
+
+    .area-visual.kawagoe {
+        background: #8b765d !important;
+    }
+
+    .area-visual.hanno {
+        background: #607e70 !important;
+    }
+
+    .area-symbol {
+        font-family: var(--ui-font) !important;
+        font-size: clamp(
+            27px, 3vw, 40px
+        ) !important;
+        font-weight: 600 !important;
+        letter-spacing: normal !important;
+        color: #ffffff !important;
+    }
+
+    .area-number {
+        font-size: 12px !important;
+        letter-spacing: normal !important;
+        color: #ffffff !important;
+    }
+
+    .area-body h3,
+    .section-head h2 {
+        color: #333333 !important;
+    }
+
+    .area-body p,
+    .note p,
+    .region-selection-footer p,
+    .section-head p {
+        color: #505a55 !important;
+        font-size: 15px !important;
+        line-height: 1.8 !important;
+    }
+
+    .area-card,
+    .favorite-card,
+    .region-selection-footer,
+    .note,
+    .empty-favorite {
+        background: #ffffff !important;
+        border: 1px solid #d9dfe0 !important;
+        border-radius: 6px !important;
+        box-shadow: none !important;
+    }
+
+    .area-card:hover,
+    .favorite-card:hover,
+    .area-card.is-map-active {
+        border-color: #2e7059 !important;
+        box-shadow: 0 3px 8px
+            rgba(0,0,0,.07) !important;
+    }
+
+    .area-card:has(input:checked) {
+        border-color: #2e7059 !important;
+        box-shadow: 0 0 0 2px
+            #2e7059 !important;
+    }
+
+    .region-choice {
+        background: #ffffff !important;
+        color: #333333 !important;
+        border: 1px solid #d9dfe0 !important;
+        border-radius: 6px !important;
+        min-height: 48px;
+        font-size: 16px !important;
+    }
+
+    .region-choice:has(input:checked) {
+        background: #e8f2ed !important;
+        border-color: #2e7059 !important;
+    }
+
+    .tag {
+        background: #f1f4f2 !important;
+        color: #505a55 !important;
+        border-color: #d9dfe0 !important;
+        font-size: 13px !important;
+    }
+
+    /* SVG map */
+
+    .map-prefecture {
+        fill: #e4e8e5 !important;
+        stroke: #c9d0cb !important;
+    }
+
+    .map-region[data-region="chichibu"] {
+        fill: #2e7059 !important;
+    }
+
+    .map-region[data-region="kawagoe"] {
+        fill: #8b765d !important;
+    }
+
+    .map-region[data-region="hanno"] {
+        fill: #607e70 !important;
+    }
+
+    .map-region:hover,
+    .map-region.is-active {
+        filter: drop-shadow(
+            0 3px 4px rgba(0,0,0,.18)
+        ) !important;
+    }
+
+    /* Buttons */
+
+    .area-button,
+    .favorite-action.primary,
+    .facility-review-submit {
+        background: #2e7059 !important;
+        color: #ffffff !important;
+        border-color: #2e7059 !important;
+        border-radius: 6px !important;
+        font-size: 16px !important;
+        font-weight: 600 !important;
+        letter-spacing: normal !important;
+        min-height: 48px;
+    }
+
+    .area-button.secondary {
+        background: #ffffff !important;
+        color: #2e7059 !important;
+    }
+
+    .area-button:not(:disabled):hover,
+    .favorite-action.primary:hover {
+        background: #245b48 !important;
+    }
+
+    .back-plan-link,
+    .favorite-history-link {
+        background: #ffffff !important;
+        border: 1px solid #2e7059 !important;
+        color: #2e7059 !important;
+        border-radius: 6px !important;
+        font-size: 14px !important;
+    }
+
+    .hero-copy a[style*="min-height"] {
+        font-size: 16px !important;
+        border-radius: 6px !important;
+        font-weight: 500 !important;
+    }
+
+    .favorite-action {
+        font-size: 14px !important;
+        min-height: 44px;
+    }
+
+    /* Detail and review */
+
+    .detail-modal-panel,
+    .facility-review-dialog {
+        background: #ffffff !important;
+        color: #333333 !important;
+        border-radius: 8px !important;
+    }
+
+    .detail-modal-title,
+    .favorite-card h3 {
+        color: #333333 !important;
+        font-size: 22px !important;
+    }
+
+    .detail-modal-description,
+    .detail-notes,
+    .detail-box span,
+    .favorite-card-description,
+    .favorite-review-intro {
+        color: #505a55 !important;
+        font-size: 16px !important;
+        line-height: 1.8 !important;
+    }
+
+    .detail-box {
+        background: #f5f6f7 !important;
+        border-radius: 5px !important;
+    }
+
+    .detail-box strong {
+        color: #333333 !important;
+        font-size: 14px !important;
+    }
+
+    .facility-review-dialog label,
+    .facility-review-dialog p,
+    .facility-review-list {
+        font-size: 16px !important;
+    }
+
+    /* Shared typography */
+
+    .brand,
+    footer strong,
+    [class$="-title"],
+    [class$="-heading"] {
+        font-family: var(--ui-font) !important;
+        letter-spacing: normal !important;
+    }
+
+    [class$="-description"] {
+        font-family: var(--ui-font) !important;
+        font-size: 16px;
+        line-height: 1.8;
+    }
+
+    [class$="-eyebrow"],
+    [class$="-label"] {
+        letter-spacing: normal !important;
+    }
+
+    footer {
+        font-family: var(--ui-font) !important;
+        letter-spacing: normal !important;
+        font-size: 14px !important;
+    }
+
+    footer p {
+        font-size: 14px !important;
+        letter-spacing: normal !important;
+    }
+
+    @media (max-width: 600px) {
+
+        h1 {
+            font-size: 28px !important;
+        }
+
+        h2 {
+            font-size: 22px !important;
+        }
+
+        h3 {
+            font-size: 19px !important;
+        }
+
+        body {
+            font-size: 16px;
+        }
+    }
+}

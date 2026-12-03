@@ -1,0 +1,316 @@
+
+.region-detail-page {
+    margin: 0;
+    background: #f5f6f7 !important;
+    color: #333333;
+    font-family: "Noto Sans JP", Meiryo,
+        "Hiragino Kaku Gothic ProN",
+        "Yu Gothic", sans-serif;
+    font-size: 16px;
+    line-height: 1.85;
+}
+
+.region-detail-page * {
+    box-sizing: border-box;
+}
+
+.region-detail-page a {
+    color: #2e7059;
+}
+
+.rd-header {
+    background: #ffffff;
+    border-bottom: 1px solid #d9dfe0;
+    padding: 20px 6%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.rd-brand {
+    font-size: 17px;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.rd-back {
+    font-size: 15px;
+    text-decoration: none;
+}
+
+.rd-container {
+    width: min(1080px, calc(100% - 48px));
+    margin: 0 auto;
+    padding: 28px 0 70px;
+}
+
+.rd-breadcrumb {
+    font-size: 14px;
+    color: #59635e;
+    margin-bottom: 24px;
+}
+
+.rd-hero {
+    padding: 36px;
+    background: #ffffff;
+    border: 1px solid #d9dfe0;
+    border-top: 4px solid #2e7059;
+    border-radius: 6px;
+}
+
+.rd-region-label {
+    font-size: 15px;
+    color: #2e7059;
+    font-weight: 600;
+}
+
+.region-detail-page .rd-hero h1 {
+    font-size: clamp(26px, 4vw, 38px) !important;
+    margin: 12px 0;
+    color: #333333;
+}
+
+.region-detail-page .rd-hero h2 {
+    font-size: 21px !important;
+    font-weight: 500 !important;
+    color: #52665b;
+    margin: 12px 0 20px;
+}
+
+.region-detail-page p {
+    font-size: 16px;
+    line-height: 1.9;
+    color: #444444;
+}
+
+.rd-primary,
+.rd-secondary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 48px;
+    padding: 12px 24px;
+    margin: 12px 8px 0 0;
+    border: 1px solid #2e7059;
+    border-radius: 6px;
+    font-size: 16px;
+    font-weight: 600;
+    text-decoration: none;
+    text-align: center;
+}
+
+.region-detail-page .rd-primary {
+    background: #2e7059;
+    color: #ffffff;
+}
+
+.region-detail-page .rd-primary:hover {
+    background: #245b48;
+}
+
+.region-detail-page .rd-secondary {
+    background: #ffffff;
+    color: #2e7059;
+}
+
+.rd-section-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 24px 0;
+    padding: 18px;
+    background: #ffffff;
+    border: 1px solid #d9dfe0;
+    border-radius: 6px;
+}
+
+.rd-section-nav a {
+    flex: 1;
+    min-width: 100px;
+    padding: 10px;
+    text-align: center;
+    text-decoration: none;
+    font-size: 15px;
+    font-weight: 600;
+    border-radius: 4px;
+}
+
+.rd-section-nav a:hover {
+    background: #e8f2ed;
+}
+
+.rd-section {
+    background: #ffffff;
+    border: 1px solid #d9dfe0;
+    border-radius: 6px;
+    padding: 32px;
+    margin-bottom: 24px;
+    scroll-margin-top: 24px;
+}
+
+.region-detail-page .rd-section > h2 {
+    margin: 0 0 24px;
+    padding: 0 0 12px;
+    border-bottom: 2px solid #2e7059;
+    color: #333333;
+    font-size: 25px !important;
+}
+
+.rd-article {
+    padding: 0 0 20px;
+    margin: 0 0 20px;
+    border-bottom: 1px solid #e4e7e5;
+}
+
+.rd-article:last-child {
+    padding-bottom: 0;
+    margin-bottom: 0;
+    border-bottom: 0;
+}
+
+.region-detail-page h3 {
+    margin: 0 0 10px;
+    color: #333333;
+    font-size: 20px !important;
+}
+
+.rd-article p {
+    margin: 0;
+}
+
+.rd-spot-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.rd-spot {
+    border: 1px solid #d9dfe0;
+    border-radius: 6px;
+    padding: 22px;
+}
+
+.rd-category {
+    display: inline-block;
+    background: #e8f2ed;
+    color: #2e7059;
+    font-size: 13px;
+    padding: 4px 10px;
+    border-radius: 4px;
+    margin-bottom: 12px;
+}
+
+.rd-spot p {
+    margin-bottom: 0;
+}
+
+.rd-season-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 14px;
+}
+
+.rd-season {
+    padding: 18px;
+    border: 1px solid #d9dfe0;
+    background: #f5f7f6;
+    border-radius: 6px;
+}
+
+.rd-season p {
+    margin: 0;
+    font-size: 15px;
+}
+
+.rd-access-list,
+.rd-sources ul {
+    padding-left: 24px;
+}
+
+.rd-access-list li,
+.rd-sources li {
+    margin: 10px 0;
+    font-size: 16px;
+}
+
+.region-detail-page .rd-notice {
+    font-size: 14px;
+    color: #59635e;
+}
+
+.rd-bottom {
+    padding: 32px;
+    background: #e8f2ed;
+    border: 1px solid #cddfd4;
+    border-radius: 6px;
+    text-align: center;
+}
+
+.rd-other {
+    margin-top: 36px;
+}
+
+.rd-other-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.rd-other-grid a {
+    padding: 22px;
+    border: 1px solid #d9dfe0;
+    border-radius: 6px;
+    background: #ffffff;
+    text-decoration: none;
+}
+
+.rd-other-grid strong {
+    display: block;
+    font-size: 22px;
+    margin-bottom: 6px;
+}
+
+.rd-other-grid span {
+    display: block;
+    font-size: 15px;
+    color: #444444;
+}
+
+.rd-footer {
+    padding: 30px 20px;
+    text-align: center;
+    background: #ffffff;
+    border-top: 1px solid #d9dfe0;
+    color: #59635e;
+    font-size: 14px;
+}
+
+@media (max-width: 700px) {
+
+    .rd-container {
+        width: calc(100% - 28px);
+    }
+
+    .rd-hero,
+    .rd-section,
+    .rd-bottom {
+        padding: 22px;
+    }
+
+    .rd-spot-grid,
+    .rd-other-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .rd-season-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .rd-primary,
+    .rd-secondary {
+        width: 100%;
+        margin-right: 0;
+    }
+}

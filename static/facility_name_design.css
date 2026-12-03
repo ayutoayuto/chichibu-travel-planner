@@ -1,0 +1,108 @@
+
+/* FACILITY NAME DESIGN */
+
+@media screen {
+
+    /* Hotel and restaurant names */
+
+    html body .hotel-card > h4,
+    html body .hotel-card > h3,
+    html body .gourmet-card > h3,
+    html body .gourmet-card > h4,
+    html body .restaurant-card > h3,
+    html body .restaurant-card > h4,
+    html body .favorite-card > h3,
+    html body .facility-card > h3,
+    html body .facility-card > h4,
+    html body .hotel-card-name,
+    html body .hotel-card-title,
+    html body .restaurant-name,
+    html body .facility-name {
+
+        font-size: 24px !important;
+        font-weight: 700 !important;
+
+        line-height: 1.5 !important;
+        letter-spacing: normal !important;
+
+        color: #2e7059 !important;
+
+        overflow-wrap: anywhere;
+    }
+
+    /* Main sightseeing and hotel names */
+
+    html body .day-spot-info > h3,
+    html body .hotel-info > h3 {
+
+        font-size: 26px !important;
+        font-weight: 700 !important;
+
+        line-height: 1.5 !important;
+
+        color: #2e7059 !important;
+    }
+
+    /* Prevent overlap with favorite buttons */
+
+    html body .hotel-card:has(.favorite-button) > h4,
+    html body .hotel-card:has(.favorite-button) > h3,
+    html body .gourmet-card:has(.favorite-button) > h3,
+    html body .restaurant-card:has(.favorite-button) > h3 {
+
+        padding-right: 135px !important;
+
+        min-height: 36px;
+
+        box-sizing: border-box;
+    }
+
+    /* Facility detail modal */
+
+    html body .detail-modal-title,
+    html body .facility-detail-title {
+
+        font-size: 27px !important;
+        font-weight: 700 !important;
+
+        line-height: 1.5 !important;
+        color: #2e7059 !important;
+    }
+
+    /* Smartphone */
+
+    @media(max-width:600px) {
+
+        html body .hotel-card > h4,
+        html body .hotel-card > h3,
+        html body .gourmet-card > h3,
+        html body .gourmet-card > h4,
+        html body .restaurant-card > h3,
+        html body .restaurant-card > h4,
+        html body .favorite-card > h3,
+        html body .facility-card > h3,
+        html body .facility-card > h4,
+        html body .hotel-card-name,
+        html body .hotel-card-title,
+        html body .restaurant-name,
+        html body .facility-name {
+
+            font-size: 21px !important;
+        }
+
+        html body .day-spot-info > h3,
+        html body .hotel-info > h3,
+        html body .detail-modal-title {
+
+            font-size: 22px !important;
+        }
+
+        html body .hotel-card:has(.favorite-button) > h4,
+        html body .hotel-card:has(.favorite-button) > h3,
+        html body .gourmet-card:has(.favorite-button) > h3,
+        html body .restaurant-card:has(.favorite-button) > h3 {
+
+            padding-right: 120px !important;
+        }
+    }
+}

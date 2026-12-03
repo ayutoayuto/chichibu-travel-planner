@@ -1,2327 +1,4917 @@
 <!DOCTYPE html>
+
 <html lang="ja">
+
 <head>
+
     <meta charset="UTF-8">
+
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>TRIP BOOK | ${planRegionName(plan)}旅行プランナー</title>
+
+    <title>TRIP BOOK | 埼玉県南西部旅行プランナー</title>
+
+
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
+
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
     <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Noto+Sans+JP:wght@400;500;600;700&family=Noto+Serif+JP:wght@500;600;700&display=swap" rel="stylesheet">
 
+
+
     <style>
+
         :root{
-            --bg:#efe9dd;
-            --paper:#fffdf8;
-            --ink:#20352d;
+
+            --bg:#f5f6f7;
+
+            --paper:#ffffff;
+
+            --ink:#333333;
+
             --muted:#727b76;
+
             --line:#ded5c4;
-            --gold:#9b8353;
+
+            --gold:#52665b;
+
             --deep:#18352e;
+
             --panel:#f7f3ea;
+
             --shadow:0 24px 70px rgba(39,46,39,.13);
+
             --radius:26px;
+
         }
+
+
 
         *{box-sizing:border-box;}
+
         html{scroll-behavior:smooth;}
 
+
+
         body{
+
             margin:0;
+
             color:var(--ink);
+
             background:
+
                 radial-gradient(circle at 10% 0%, rgba(255,255,255,.92), transparent 31rem),
+
                 linear-gradient(180deg,#eee8db 0%,#f6f2ea 48%,#ece5d8 100%);
+
             font-family:"Noto Sans JP",sans-serif;
+
         }
+
+
 
         button,input,textarea{font:inherit;}
+
         button{cursor:pointer;}
+
         a{color:inherit;text-decoration:none;}
 
+
+
         .topbar{
+
             position:sticky;
+
             top:0;
+
             z-index:50;
+
             display:flex;
+
             justify-content:space-between;
+
             align-items:center;
+
             gap:24px;
+
             min-height:74px;
+
             padding:14px 34px;
+
             color:#fff;
+
             background:rgba(21,47,40,.94);
+
             backdrop-filter:blur(16px);
+
             border-bottom:1px solid rgba(255,255,255,.12);
+
         }
+
+
 
         .brand{
+
             display:flex;
+
             align-items:center;
+
             gap:13px;
+
             font-weight:800;
-            letter-spacing:.08em;
+
+            letter-spacing:0.03em;
+
         }
+
+
 
         .brand-mark{
+
             width:39px;
+
             height:39px;
+
             border:1px solid rgba(255,255,255,.35);
+
             border-radius:50%;
+
             display:grid;
+
             place-items:center;
-            font-family:"DM Serif Display",serif;
+
+            font-family:"Noto Sans JP", Meiryo, "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+
             font-size:20px;
+
         }
+
+
 
         .brand small{
+
             display:block;
+
             margin-top:2px;
+
             color:rgba(255,255,255,.58);
-            font-size:9px;
-            letter-spacing:.22em;
+
+            font-size:14px;
+
+            letter-spacing:0.03em;
+
         }
+
+
 
         .topnav{
+
             display:flex;
+
             align-items:center;
+
             justify-content:flex-end;
+
             gap:8px;
+
             flex-wrap:wrap;
+
         }
+
+
 
         .topnav a{
+
             padding:10px 13px;
+
             border-radius:999px;
+
             color:rgba(255,255,255,.82);
-            font-size:12px;
+
+            font-size:14px;
+
             font-weight:700;
+
             transition:.2s ease;
+
         }
+
+
 
         .topnav a:hover,
+
         .topnav a.active{
+
             color:#fff;
+
             background:rgba(255,255,255,.11);
+
         }
+
+
 
         .hero{
+
             max-width:1440px;
+
             margin:0 auto;
+
             padding:58px 34px 30px;
+
             display:grid;
+
             grid-template-columns:minmax(0,1fr) auto;
+
             gap:30px;
+
             align-items:end;
+
         }
+
+
 
         .eyebrow{
+
             margin-bottom:14px;
+
             color:var(--gold);
-            font-size:10px;
+
+            font-size:14px;
+
             font-weight:800;
-            letter-spacing:.26em;
+
+            letter-spacing:0.03em;
+
         }
+
+
 
         .hero h1{
+
             margin:0;
-            font-family:"DM Serif Display","Noto Serif JP",serif;
+
+            font-family:"Noto Sans JP", Meiryo, "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+
             font-size:clamp(44px,7vw,86px);
+
             line-height:.92;
+
             font-weight:400;
+
             letter-spacing:-.035em;
+
         }
+
+
 
         .hero h1 span{
+
             color:var(--gold);
+
         }
+
+
 
         .hero p{
+
             max-width:680px;
+
             margin:20px 0 0;
+
             color:#657069;
+
             font-size:14px;
+
             line-height:2;
+
         }
+
+
 
         .hero-badge{
+
             min-width:210px;
+
             padding:20px 23px;
+
             border:1px solid rgba(155,131,83,.28);
+
             border-radius:22px;
+
             background:rgba(255,253,248,.7);
+
             box-shadow:0 15px 40px rgba(60,55,42,.06);
+
         }
+
+
 
         .hero-badge small{
+
             display:block;
+
             color:#8d7f65;
-            font-size:9px;
+
+            font-size:14px;
+
             font-weight:800;
-            letter-spacing:.2em;
+
+            letter-spacing:0.03em;
+
         }
+
+
 
         .hero-badge strong{
+
             display:block;
+
             margin-top:5px;
-            font-family:"DM Serif Display","Noto Serif JP",serif;
+
+            font-family:"Noto Sans JP", Meiryo, "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+
             font-size:28px;
+
             font-weight:400;
+
         }
+
+
 
         .app-shell{
+
             max-width:1440px;
+
             margin:0 auto;
+
             padding:14px 34px 80px;
+
         }
+
+
 
         .empty-start,
+
         .library-section{
+
             border:1px solid rgba(137,118,78,.18);
+
             border-radius:30px;
+
             background:rgba(255,253,248,.82);
+
             box-shadow:var(--shadow);
+
             overflow:hidden;
+
         }
+
+
 
         .section-head{
+
             display:flex;
+
             justify-content:space-between;
+
             align-items:end;
+
             gap:20px;
+
             padding:28px 30px 22px;
+
             border-bottom:1px solid #e9e0d2;
+
         }
+
+
 
         .section-head small{
+
             display:block;
+
             margin-bottom:8px;
+
             color:var(--gold);
-            font-size:9px;
+
+            font-size:14px;
+
             font-weight:800;
-            letter-spacing:.22em;
+
+            letter-spacing:0.03em;
+
         }
+
+
 
         .section-head h2{
+
             margin:0;
-            font-family:"Noto Serif JP",serif;
+
+            font-family:"Noto Sans JP", Meiryo, "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+
             font-size:26px;
+
             font-weight:600;
+
         }
+
+
 
         .section-head p{
+
             margin:8px 0 0;
+
             color:#7a817d;
-            font-size:12px;
+
+            font-size:14px;
+
             line-height:1.8;
+
         }
+
+
 
         .history-pick-grid,
+
         .book-library-grid{
+
             display:grid;
+
             grid-template-columns:repeat(3,minmax(0,1fr));
+
             gap:18px;
+
             padding:26px 30px 30px;
+
         }
+
+
 
         .source-card,
+
         .book-card{
+
             min-width:0;
+
             padding:22px;
+
             border:1px solid #e4dac8;
+
             border-radius:22px;
+
             background:#fff;
+
             box-shadow:0 10px 28px rgba(54,57,48,.05);
+
             transition:.25s ease;
+
         }
+
+
 
         .source-card:hover,
+
         .book-card:hover{
+
             transform:translateY(-3px);
+
             box-shadow:0 18px 38px rgba(54,57,48,.09);
+
         }
+
+
 
         .card-kicker{
+
             color:var(--gold);
-            font-size:9px;
+
+            font-size:14px;
+
             font-weight:800;
-            letter-spacing:.18em;
+
+            letter-spacing:0.03em;
+
         }
+
+
 
         .source-card h3,
+
         .book-card h3{
+
             margin:10px 0 8px;
-            font-family:"Noto Serif JP",serif;
+
+            font-family:"Noto Sans JP", Meiryo, "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+
             font-size:19px;
+
         }
+
+
 
         .card-meta{
+
             color:#727a75;
-            font-size:11px;
+
+            font-size:14px;
+
             line-height:1.8;
+
         }
+
+
 
         .card-actions{
+
             display:flex;
+
             gap:8px;
+
             flex-wrap:wrap;
+
             margin-top:17px;
+
         }
+
+
 
         .small-btn{
+
             border:1px solid #d8cdb9;
+
             border-radius:999px;
+
             padding:9px 13px;
+
             background:#fff;
+
             color:#42534c;
-            font-size:11px;
+
+            font-size:14px;
+
             font-weight:800;
+
         }
+
+
 
         .small-btn.primary{
+
             border-color:var(--deep);
+
             background:var(--deep);
+
             color:#fff;
+
         }
+
+
 
         .small-btn.danger{
+
             color:#98504e;
+
         }
+
+
 
         .empty-message{
+
             grid-column:1/-1;
+
             padding:42px 24px;
+
             border:1px dashed #d8cbb4;
+
             border-radius:20px;
+
             text-align:center;
-            color:#7b817e;
-            font-size:12px;
+
+            color:#59635e;
+
+            font-size:14px;
+
             line-height:1.9;
+
         }
+
+
 
         .studio{
+
             display:grid;
+
             grid-template-columns:310px minmax(0,1fr);
+
             gap:22px;
+
             align-items:start;
+
         }
+
+
 
         .control-panel{
+
             position:sticky;
+
             top:92px;
+
             max-height:calc(100vh - 112px);
+
             overflow:auto;
+
             border:1px solid rgba(137,118,78,.18);
+
             border-radius:26px;
+
             background:rgba(255,253,248,.95);
+
             box-shadow:0 18px 55px rgba(43,50,44,.10);
+
         }
+
+
 
         .control-top{
+
             padding:23px 22px 19px;
+
             color:#fff;
+
             background:linear-gradient(145deg,#173a31,#244c40);
+
             border-radius:25px 25px 0 0;
+
         }
+
+
 
         .control-top small{
+
             display:block;
+
             color:rgba(255,255,255,.58);
-            font-size:8px;
+
+            font-size:14px;
+
             font-weight:800;
-            letter-spacing:.2em;
+
+            letter-spacing:0.03em;
+
         }
+
+
 
         .control-top h2{
+
             margin:8px 0 5px;
-            font-family:"DM Serif Display","Noto Serif JP",serif;
+
+            font-family:"Noto Sans JP", Meiryo, "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+
             font-size:27px;
+
             font-weight:400;
+
         }
+
+
 
         .control-top p{
+
             margin:0;
+
             color:rgba(255,255,255,.66);
-            font-size:10px;
+
+            font-size:14px;
+
             line-height:1.7;
+
         }
+
+
 
         .control-group{
+
             padding:19px 20px;
+
             border-bottom:1px solid #ece4d7;
+
         }
+
+
 
         .control-label{
+
             display:flex;
+
             justify-content:space-between;
+
             gap:10px;
+
             margin-bottom:12px;
-            font-size:10px;
+
+            font-size:14px;
+
             font-weight:800;
-            letter-spacing:.08em;
+
+            letter-spacing:0.03em;
+
         }
+
+
 
         .control-label span{
+
             color:#9a8b70;
+
             font-weight:600;
+
             letter-spacing:0;
+
         }
+
+
 
         .template-list{
+
             display:grid;
+
             gap:8px;
+
         }
+
+
 
         .template-button{
+
             width:100%;
+
             display:grid;
+
             grid-template-columns:47px 1fr auto;
+
             align-items:center;
+
             gap:11px;
+
             padding:9px;
+
             border:1px solid #dfd5c4;
+
             border-radius:14px;
+
             background:#fff;
+
             text-align:left;
+
             transition:.18s ease;
+
         }
+
+
 
         .template-button:hover,
+
         .template-button.active{
-            border-color:#9b8353;
+
+            border-color:#52665b;
+
             box-shadow:0 0 0 3px rgba(155,131,83,.11);
+
         }
+
+
 
         .template-thumb{
+
             width:47px;
+
             height:56px;
+
             border-radius:8px;
+
             overflow:hidden;
+
             position:relative;
+
             background:#e8e0d3;
+
         }
+
+
 
         .template-thumb::before,
+
         .template-thumb::after{
+
             content:"";
+
             position:absolute;
+
             left:7px;
+
             right:7px;
+
             height:3px;
+
             background:rgba(255,255,255,.88);
+
         }
+
+
 
         .template-thumb::before{top:10px;}
+
         .template-thumb::after{top:17px;width:20px;}
 
+
+
         .thumb-editorial{background:linear-gradient(145deg,#20362f 0 45%,#d0b277 45%);}
+
         .thumb-natural{background:linear-gradient(160deg,#779070,#c7b995);}
+
         .thumb-japanese{background:linear-gradient(160deg,#efe6d8,#a4453d);}
+
         .thumb-retro{background:linear-gradient(160deg,#e6b86f,#475d5a);}
+
         .thumb-minimal{background:linear-gradient(160deg,#f8f6f1,#d8d3ca);}
 
+
+
         .template-name strong{
+
             display:block;
-            font-size:11px;
+
+            font-size:14px;
+
         }
+
+
 
         .template-name small{
+
             display:block;
+
             margin-top:3px;
+
             color:#8a8f8c;
-            font-size:8px;
+
+            font-size:14px;
+
         }
 
+
+
         .template-check{
-            color:#9b8353;
-            font-size:13px;
+
+            color:#52665b;
+
+            font-size:14px;
+
             opacity:0;
+
         }
+
+
 
         .template-button.active .template-check{opacity:1;}
 
+
+
         .swatches{
+
             display:flex;
+
             gap:9px;
+
             flex-wrap:wrap;
+
         }
+
+
 
         .swatch{
+
             width:31px;
+
             height:31px;
+
             border:3px solid #fff;
+
             border-radius:50%;
+
             box-shadow:0 0 0 1px #d8cfbf;
+
             transition:.18s ease;
+
         }
+
+
 
         .swatch.active{
+
             box-shadow:0 0 0 2px #2b443a;
+
             transform:scale(1.05);
+
         }
+
+
 
         .swatch[data-palette="forest"]{background:#274d3f;}
-        .swatch[data-palette="gold"]{background:#9b8353;}
+
+        .swatch[data-palette="gold"]{background:#52665b;}
+
         .swatch[data-palette="wine"]{background:#8b3f3b;}
+
         .swatch[data-palette="navy"]{background:#31485d;}
+
         .swatch[data-palette="sand"]{background:#a67c57;}
 
+
+
         .field{
+
             display:grid;
+
             gap:6px;
+
             margin-top:10px;
+
         }
+
+
 
         .field:first-child{margin-top:0;}
 
+
+
         .field label{
+
             color:#7c847f;
-            font-size:9px;
+
+            font-size:14px;
+
             font-weight:700;
+
         }
+
+
 
         .field input,
-        .field textarea{
-            width:100%;
-            border:1px solid #ddd3c1;
-            border-radius:11px;
-            outline:none;
-            background:#fff;
-            color:#263b33;
-            padding:10px 11px;
-            font-size:11px;
-            transition:.18s ease;
-        }
 
         .field textarea{
-            min-height:74px;
-            resize:vertical;
-            line-height:1.7;
+
+            width:100%;
+
+            border:1px solid #ddd3c1;
+
+            border-radius:11px;
+
+            outline:none;
+
+            background:#fff;
+
+            color:#263b33;
+
+            padding:10px 11px;
+
+            font-size:14px;
+
+            transition:.18s ease;
+
         }
+
+
+
+        .field textarea{
+
+            min-height:74px;
+
+            resize:vertical;
+
+            line-height:1.7;
+
+        }
+
+
 
         .field input:focus,
+
         .field textarea:focus{
-            border-color:#9b8353;
+
+            border-color:#52665b;
+
             box-shadow:0 0 0 3px rgba(155,131,83,.10);
+
         }
+
+
 
         .toggle-row{
+
             display:flex;
+
             align-items:center;
+
             justify-content:space-between;
+
             gap:14px;
+
             padding:7px 0;
-            font-size:10px;
+
+            font-size:14px;
+
             font-weight:700;
+
         }
+
+
 
         .switch{
+
             position:relative;
+
             width:40px;
+
             height:23px;
+
             flex:0 0 auto;
+
         }
+
+
 
         .switch input{
+
             position:absolute;
+
             opacity:0;
+
             pointer-events:none;
+
         }
+
+
 
         .switch span{
+
             position:absolute;
+
             inset:0;
+
             border-radius:999px;
+
             background:#d7d3ca;
+
             transition:.2s ease;
+
         }
+
+
 
         .switch span::after{
+
             content:"";
+
             position:absolute;
+
             top:3px;
+
             left:3px;
+
             width:17px;
+
             height:17px;
+
             border-radius:50%;
+
             background:#fff;
+
             box-shadow:0 2px 5px rgba(0,0,0,.15);
+
             transition:.2s ease;
+
         }
+
+
 
         .switch input:checked + span{background:#264c3f;}
+
         .switch input:checked + span::after{transform:translateX(17px);}
 
+
+
         .control-actions{
+
             display:grid;
+
             gap:9px;
+
             padding:18px 20px 22px;
+
         }
+
+
 
         .main-action,
+
         .sub-action{
+
             width:100%;
+
             border-radius:13px;
+
             padding:12px 13px;
-            font-size:11px;
+
+            font-size:14px;
+
             font-weight:800;
+
         }
+
+
 
         .main-action{
+
             border:0;
+
             color:#fff;
-            background:linear-gradient(135deg,#21483c,#17372f);
+
+            background:linear-gradient(135deg,#28634f,#17372f);
+
             box-shadow:0 10px 24px rgba(25,61,51,.18);
+
         }
+
+
 
         .sub-action{
+
             border:1px solid #dacfbf;
+
             color:#40534b;
+
             background:#fff;
+
         }
+
+
 
         .action-row{
+
             display:grid;
+
             grid-template-columns:1fr 1fr;
+
             gap:8px;
+
         }
+
+
 
         .save-status{
+
             min-height:16px;
+
             margin:0;
-            color:#7b817e;
-            font-size:8px;
+
+            color:#59635e;
+
+            font-size:14px;
+
             line-height:1.5;
+
             text-align:center;
+
         }
+
+
 
         .preview-zone{
+
             min-width:0;
+
             padding:32px;
+
             border:1px solid rgba(137,118,78,.16);
+
             border-radius:28px;
+
             background:
+
                 linear-gradient(rgba(255,255,255,.25),rgba(255,255,255,.25)),
+
                 repeating-linear-gradient(0deg,transparent 0 31px,rgba(74,68,56,.025) 31px 32px),
+
                 #ded8cc;
+
             box-shadow:inset 0 1px 0 rgba(255,255,255,.5);
+
         }
+
+
 
         .preview-toolbar{
+
             display:flex;
+
             justify-content:space-between;
+
             align-items:center;
+
             gap:18px;
+
             margin-bottom:22px;
+
             color:#5f6a64;
-            font-size:10px;
+
+            font-size:14px;
+
         }
+
+
 
         .preview-toolbar strong{
+
             color:#263f36;
-            letter-spacing:.14em;
+
+            letter-spacing:0.03em;
+
         }
+
+
 
         .book{
+
             --accent:#274d3f;
+
             --accent-soft:#d9e0da;
+
             --book-ink:#24332e;
+
             --book-muted:#77807b;
-            --book-bg:#fffdf8;
+
+            --book-bg:#ffffff;
+
             width:min(100%,820px);
+
             margin:0 auto;
+
             color:var(--book-ink);
+
             font-family:"Noto Sans JP",sans-serif;
+
         }
+
+
 
         .book-page{
+
             position:relative;
+
             width:100%;
+
             min-height:1120px;
+
             padding:72px 66px;
+
             overflow:hidden;
+
             background:var(--book-bg);
+
             box-shadow:0 22px 62px rgba(46,48,41,.17);
+
             margin-bottom:28px;
+
         }
+
+
 
         .book-page::after{
+
             content:attr(data-page);
+
             position:absolute;
+
             right:36px;
+
             bottom:25px;
+
             color:rgba(40,50,45,.38);
-            font-size:9px;
-            letter-spacing:.12em;
+
+            font-size:14px;
+
+            letter-spacing:0.03em;
+
         }
+
+
 
         .cover-page{
+
             min-height:1120px;
+
             padding:0;
+
             color:#fff;
+
             background:#274d3f;
+
         }
+
+
 
         .cover-image{
+
             position:absolute;
+
             inset:0;
+
             background:
+
                 linear-gradient(180deg,rgba(15,34,28,.08),rgba(15,34,28,.74)),
+
                 linear-gradient(135deg,#557466,#1f3e34);
+
             background-size:cover;
+
             background-position:center;
+
         }
+
+
 
         .cover-grid{
+
             position:absolute;
+
             inset:0;
+
             background-image:
+
                 linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px),
+
                 linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px);
+
             background-size:34px 34px;
+
             mask-image:linear-gradient(to bottom,rgba(0,0,0,.55),transparent 70%);
+
         }
+
+
 
         .cover-content{
+
             position:relative;
+
             z-index:2;
+
             min-height:1120px;
+
             display:flex;
+
             flex-direction:column;
+
             justify-content:space-between;
+
             padding:64px 64px 68px;
+
         }
+
+
 
         .cover-top{
+
             display:flex;
+
             justify-content:space-between;
+
             align-items:flex-start;
+
             gap:20px;
+
         }
+
+
 
         .cover-wordmark{
-            font-family:"DM Serif Display",serif;
+
+            font-family:"Noto Sans JP", Meiryo, "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+
             font-size:17px;
+
             letter-spacing:.04em;
+
         }
+
+
 
         .cover-number{
+
             width:50px;
+
             height:50px;
+
             display:grid;
+
             place-items:center;
+
             border:1px solid rgba(255,255,255,.42);
+
             border-radius:50%;
-            font-family:"DM Serif Display",serif;
+
+            font-family:"Noto Sans JP", Meiryo, "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+
             font-size:15px;
+
         }
+
+
 
         .cover-main{
+
             max-width:620px;
+
         }
+
+
 
         .cover-kicker{
+
             margin-bottom:16px;
-            font-size:10px;
+
+            font-size:14px;
+
             font-weight:800;
-            letter-spacing:.28em;
+
+            letter-spacing:0.03em;
+
             text-transform:uppercase;
+
         }
+
+
 
         .cover-title{
+
             margin:0;
-            font-family:"DM Serif Display","Noto Serif JP",serif;
+
+            font-family:"Noto Sans JP", Meiryo, "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+
             font-size:clamp(54px,8vw,94px);
+
             line-height:.93;
+
             font-weight:400;
+
             letter-spacing:-.04em;
+
             white-space:pre-line;
+
         }
+
+
 
         .cover-subtitle{
+
             max-width:480px;
+
             margin:24px 0 0;
+
             color:rgba(255,255,255,.79);
-            font-family:"Noto Serif JP",serif;
+
+            font-family:"Noto Sans JP", Meiryo, "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+
             font-size:14px;
+
             line-height:1.9;
+
         }
+
+
 
         .cover-bottom{
+
             display:grid;
+
             grid-template-columns:1fr auto;
+
             gap:24px;
+
             align-items:end;
+
             padding-top:26px;
+
             border-top:1px solid rgba(255,255,255,.28);
+
         }
+
+
 
         .cover-date{
-            font-family:"DM Serif Display",serif;
+
+            font-family:"Noto Sans JP", Meiryo, "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+
             font-size:28px;
+
         }
+
+
 
         .cover-meta{
+
             text-align:right;
+
             color:rgba(255,255,255,.72);
-            font-size:10px;
+
+            font-size:14px;
+
             line-height:1.8;
-            letter-spacing:.08em;
+
+            letter-spacing:0.03em;
+
         }
+
+
 
         .page-label{
+
             margin-bottom:12px;
+
             color:var(--accent);
-            font-size:9px;
+
+            font-size:14px;
+
             font-weight:900;
-            letter-spacing:.24em;
+
+            letter-spacing:0.03em;
+
         }
+
+
 
         .page-title{
+
             margin:0;
-            font-family:"DM Serif Display","Noto Serif JP",serif;
+
+            font-family:"Noto Sans JP", Meiryo, "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+
             font-size:47px;
+
             font-weight:400;
+
             line-height:1.05;
+
             letter-spacing:-.025em;
+
         }
+
+
 
         .page-lead{
+
             max-width:600px;
+
             margin:18px 0 0;
+
             color:var(--book-muted);
-            font-family:"Noto Serif JP",serif;
-            font-size:13px;
+
+            font-family:"Noto Sans JP", Meiryo, "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+
+            font-size:14px;
+
             line-height:2;
+
         }
+
+
 
         .rule{
+
             height:1px;
+
             margin:35px 0;
+
             background:linear-gradient(90deg,var(--accent),rgba(0,0,0,0));
+
         }
+
+
 
         .summary-highlight{
+
             margin-top:38px;
+
             padding:30px 31px;
+
             border:1px solid color-mix(in srgb,var(--accent) 25%,#ddd);
+
             border-radius:3px;
+
             background:color-mix(in srgb,var(--accent) 7%,white);
+
         }
+
+
 
         .summary-highlight p{
+
             margin:0;
-            font-family:"Noto Serif JP",serif;
+
+            font-family:"Noto Sans JP", Meiryo, "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+
             font-size:14px;
+
             line-height:2.15;
+
         }
+
+
 
         .facts-grid{
+
             display:grid;
+
             grid-template-columns:repeat(3,1fr);
+
             gap:1px;
+
             margin-top:34px;
+
             overflow:hidden;
+
             border:1px solid #e4ded3;
+
             background:#e4ded3;
+
         }
+
+
 
         .fact{
+
             min-height:90px;
+
             padding:18px;
+
             background:var(--book-bg);
+
         }
+
+
 
         .fact small{
+
             display:block;
+
             color:var(--accent);
-            font-size:8px;
+
+            font-size:14px;
+
             font-weight:900;
-            letter-spacing:.16em;
+
+            letter-spacing:0.03em;
+
         }
+
+
 
         .fact strong{
+
             display:block;
+
             margin-top:8px;
-            font-family:"Noto Serif JP",serif;
+
+            font-family:"Noto Sans JP", Meiryo, "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+
             font-size:14px;
+
             line-height:1.6;
+
         }
+
+
 
         .timeline{
+
             position:relative;
+
             margin-top:42px;
+
         }
+
+
 
         .timeline::before{
+
             content:"";
+
             position:absolute;
+
             top:8px;
+
             bottom:8px;
+
             left:24px;
+
             width:1px;
+
             background:color-mix(in srgb,var(--accent) 35%,#ddd);
+
         }
 
+
+
         .timeline-item{
+
             position:relative;
+
             display:grid;
+
             grid-template-columns:49px 1fr;
+
             gap:20px;
+
             padding-bottom:34px;
+
         }
+
+
 
         .timeline-item:last-child{padding-bottom:0;}
 
+
+
         .timeline-number{
+
             position:relative;
+
             z-index:2;
+
             width:49px;
+
             height:49px;
+
             display:grid;
+
             place-items:center;
+
             border:1px solid color-mix(in srgb,var(--accent) 42%,#d5d0c6);
+
             border-radius:50%;
+
             background:var(--book-bg);
+
             color:var(--accent);
-            font-family:"DM Serif Display",serif;
+
+            font-family:"Noto Sans JP", Meiryo, "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+
             font-size:17px;
+
         }
+
+
 
         .spot-block{
+
             padding:0 0 3px;
+
         }
+
+
 
         .spot-type{
+
             color:var(--accent);
-            font-size:8px;
+
+            font-size:14px;
+
             font-weight:900;
-            letter-spacing:.17em;
+
+            letter-spacing:0.03em;
+
         }
+
+
 
         .spot-title{
+
             margin:5px 0 8px;
-            font-family:"Noto Serif JP",serif;
+
+            font-family:"Noto Sans JP", Meiryo, "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+
             font-size:22px;
+
             line-height:1.45;
+
         }
+
+
 
         .spot-description{
+
             margin:0;
+
             color:var(--book-muted);
-            font-size:11px;
+
+            font-size:14px;
+
             line-height:1.9;
+
         }
+
+
 
         .spot-meta{
+
             display:flex;
+
             gap:7px;
+
             flex-wrap:wrap;
+
             margin-top:12px;
+
         }
+
+
 
         .spot-meta span{
+
             padding:6px 9px;
+
             border:1px solid #e3ddd2;
+
             border-radius:999px;
+
             color:#66726c;
-            font-size:8px;
+
+            font-size:14px;
+
             font-weight:700;
+
         }
+
+
 
         .map-link{
+
             display:inline-flex;
+
             align-items:center;
+
             gap:8px;
+
             margin-top:14px;
+
             color:var(--accent);
-            font-size:9px;
+
+            font-size:14px;
+
             font-weight:900;
+
             letter-spacing:.04em;
+
         }
+
+
 
         .food-grid{
+
             display:grid;
+
             grid-template-columns:1fr 1fr;
+
             gap:14px;
+
             margin-top:38px;
+
         }
+
+
 
         .food-card{
+
             min-height:180px;
+
             padding:22px;
+
             border:1px solid #e1dbcf;
+
             background:color-mix(in srgb,var(--accent) 4%,white);
+
         }
+
+
 
         .food-card small{
+
             color:var(--accent);
-            font-size:8px;
+
+            font-size:14px;
+
             font-weight:900;
-            letter-spacing:.16em;
+
+            letter-spacing:0.03em;
+
         }
+
+
 
         .food-card h3{
+
             margin:9px 0 7px;
-            font-family:"Noto Serif JP",serif;
+
+            font-family:"Noto Sans JP", Meiryo, "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+
             font-size:18px;
+
             line-height:1.45;
+
         }
+
+
 
         .food-card p{
+
             margin:0;
+
             color:var(--book-muted);
-            font-size:10px;
+
+            font-size:14px;
+
             line-height:1.8;
+
         }
+
+
 
         .stay-card{
+
             margin-top:38px;
+
             padding:34px;
+
             color:#fff;
+
             background:linear-gradient(135deg,var(--accent),color-mix(in srgb,var(--accent) 65%,#111));
+
         }
+
+
 
         .stay-card small{
+
             display:block;
+
             color:rgba(255,255,255,.65);
-            font-size:8px;
+
+            font-size:14px;
+
             font-weight:900;
-            letter-spacing:.2em;
+
+            letter-spacing:0.03em;
+
         }
+
+
 
         .stay-card h3{
+
             margin:9px 0 13px;
-            font-family:"Noto Serif JP",serif;
+
+            font-family:"Noto Sans JP", Meiryo, "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+
             font-size:27px;
+
         }
+
+
 
         .stay-card p{
+
             margin:0;
+
             color:rgba(255,255,255,.76);
-            font-size:11px;
+
+            font-size:14px;
+
             line-height:1.9;
+
         }
+
+
 
         .checklist{
+
             display:grid;
+
             grid-template-columns:1fr 1fr;
+
             gap:10px 26px;
+
             margin-top:35px;
+
         }
+
+
 
         .check-item{
+
             display:flex;
+
             align-items:center;
+
             gap:11px;
+
             min-height:38px;
+
             padding-bottom:9px;
+
             border-bottom:1px solid #e7e1d7;
-            font-size:11px;
+
+            font-size:14px;
+
         }
+
+
 
         .check-box{
+
             width:17px;
+
             height:17px;
+
             flex:0 0 auto;
+
             border:1px solid var(--accent);
+
         }
+
+
 
         .memo-paper{
+
             min-height:300px;
+
             margin-top:32px;
+
             padding:30px;
+
             border:1px solid #e3ddd2;
+
             background:
+
                 repeating-linear-gradient(to bottom,transparent 0 31px,#e9e3d9 31px 32px),
+
                 #fffefa;
+
             color:#59635e;
-            font-family:"Noto Serif JP",serif;
-            font-size:12px;
+
+            font-family:"Noto Sans JP", Meiryo, "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+
+            font-size:14px;
+
             line-height:32px;
+
             white-space:pre-wrap;
+
         }
+
+
 
         .footer-sign{
+
             position:absolute;
+
             left:66px;
+
             bottom:26px;
+
             color:rgba(42,52,47,.35);
-            font-family:"DM Serif Display",serif;
-            font-size:10px;
-            letter-spacing:.12em;
+
+            font-family:"Noto Sans JP", Meiryo, "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+
+            font-size:14px;
+
+            letter-spacing:0.03em;
+
         }
+
+
 
         /* TEMPLATE VARIATIONS */
+
         .book.template-natural{
+
             --book-bg:#fbfaf4;
+
             --book-ink:#334238;
+
             --book-muted:#788178;
+
         }
+
+
 
         .book.template-natural .cover-image{
+
             background:
+
                 linear-gradient(180deg,rgba(33,63,47,.08),rgba(25,55,43,.72)),
+
                 radial-gradient(circle at 30% 20%,#a9b99b,transparent 34%),
+
                 linear-gradient(135deg,#7f967c,#2f5645);
+
         }
+
+
 
         .book.template-japanese{
+
             --book-bg:#fbf7f0;
+
             --book-ink:#312c29;
+
             --book-muted:#746d68;
-            font-family:"Noto Serif JP",serif;
+
+            font-family:"Noto Sans JP", Meiryo, "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+
         }
+
+
 
         .book.template-japanese .cover-image{
+
             background:
+
                 linear-gradient(90deg,rgba(255,255,255,.88) 0 61%,rgba(139,63,59,.84) 61%),
+
                 #efe4d4;
+
         }
+
+
 
         .book.template-japanese .cover-content{
+
             color:#2f2927;
+
         }
+
+
 
         .book.template-japanese .cover-subtitle,
+
         .book.template-japanese .cover-meta{
+
             color:rgba(47,41,39,.68);
+
         }
+
+
 
         .book.template-japanese .cover-bottom{
+
             border-color:rgba(47,41,39,.22);
+
         }
+
+
 
         .book.template-japanese .cover-number{
+
             border-color:rgba(47,41,39,.28);
+
         }
+
+
 
         .book.template-retro{
+
             --book-bg:#f8efd9;
+
             --book-ink:#334844;
+
             --book-muted:#6e7368;
+
         }
+
+
 
         .book.template-retro .cover-image{
+
             background:
+
                 linear-gradient(180deg,rgba(51,72,68,.05),rgba(51,72,68,.48)),
+
                 linear-gradient(145deg,#e3bb74 0 54%,#44605b 54%);
+
         }
+
+
 
         .book.template-retro .book-page:not(.cover-page){
+
             background:
+
                 radial-gradient(rgba(71,70,55,.05) .7px,transparent .7px),
+
                 var(--book-bg);
+
             background-size:5px 5px;
+
         }
+
+
 
         .book.template-minimal{
+
             --book-bg:#fff;
+
             --book-ink:#1d2622;
+
             --book-muted:#828784;
+
         }
+
+
 
         .book.template-minimal .cover-page{
+
             color:#202a25;
+
             background:#f9f8f5;
+
         }
+
+
 
         .book.template-minimal .cover-image{
+
             inset:42px 42px 330px;
+
             background:
+
                 linear-gradient(180deg,rgba(0,0,0,.05),rgba(0,0,0,.16)),
+
                 linear-gradient(135deg,#d7d7d1,#9aa59f);
+
         }
+
+
 
         .book.template-minimal .cover-grid{display:none;}
+
         .book.template-minimal .cover-content{color:#202a25;}
+
         .book.template-minimal .cover-main{margin-top:auto;}
+
         .book.template-minimal .cover-subtitle,
+
         .book.template-minimal .cover-meta{color:#747b77;}
+
         .book.template-minimal .cover-bottom{border-color:#d8dad7;}
+
         .book.template-minimal .cover-number{border-color:#c9ccc9;}
 
+
+
         /* PRINT */
+
         @media print{
+
             body{background:#fff;}
+
             .topbar,.hero,.control-panel,.preview-toolbar,.library-section,.empty-start{display:none!important;}
+
             .app-shell,.preview-zone{max-width:none;margin:0;padding:0;border:0;background:#fff;box-shadow:none;}
+
             .studio{display:block;}
+
             .book{width:100%;}
+
             .book-page{
+
                 width:210mm;
+
                 min-height:297mm;
+
                 height:297mm;
+
                 margin:0;
+
                 box-shadow:none;
+
                 page-break-after:always;
+
                 break-after:page;
+
             }
+
             .book-page:last-child{page-break-after:auto;}
+
         }
 
-        @media(max-width:1100px){
+
+
+        @media screen and (max-width:1100px){
+
             .studio{grid-template-columns:270px minmax(0,1fr);}
+
             .preview-zone{padding:20px;}
+
             .history-pick-grid,.book-library-grid{grid-template-columns:repeat(2,minmax(0,1fr));}
+
             .book-page{min-height:980px;padding:55px 48px;}
+
             .cover-content{min-height:980px;padding:50px;}
+
             .cover-page{min-height:980px;}
+
         }
 
-        @media(max-width:820px){
+
+
+        @media screen and (max-width:820px){
+
             .topbar{
+
                 position:relative;
+
                 padding:14px 18px;
+
                 align-items:flex-start;
+
                 flex-direction:column;
+
             }
+
+
 
             .topnav{justify-content:flex-start;}
 
+
+
             .hero{
+
                 padding:38px 18px 22px;
+
                 grid-template-columns:1fr;
+
             }
+
+
 
             .hero-badge{display:none;}
+
             .app-shell{padding:10px 14px 55px;}
+
             .studio{grid-template-columns:1fr;}
+
             .control-panel{
+
                 position:relative;
+
                 top:auto;
+
                 max-height:none;
+
             }
+
+
 
             .preview-zone{
+
                 padding:14px 8px;
+
                 border-radius:20px;
+
                 overflow-x:auto;
+
             }
+
+
 
             .book{
+
                 width:720px;
+
                 max-width:none;
+
             }
 
+
+
             .history-pick-grid,.book-library-grid{grid-template-columns:1fr;}
+
         }
 
-        @media(max-width:520px){
+
+
+        @media screen and (max-width:520px){
+
             .hero h1{font-size:48px;}
+
             .section-head{padding:22px 20px 18px;}
+
             .history-pick-grid,.book-library-grid{padding:20px;}
-            .topnav a{font-size:10px;padding:8px 9px;}
+
+            .topnav a{font-size:14px;padding:8px 9px;}
+
         }
+
     </style>
+
+
+
+
+
+<!-- UNIFIED_DESIGN_START -->
+
+<link rel="stylesheet" href="{{ url_for('static', filename='design_unified.css') }}">
+
+<!-- UNIFIED_DESIGN_END -->
+
+
+
+<!-- FACILITY_INFO_UNIFIED_START -->
+
+<link rel="stylesheet"
+
+      href="{{ url_for('static', filename='facility_info_unified.css', v='1') }}">
+
+<script defer
+
+        src="{{ url_for('static', filename='facility_info_unified.js', v='1') }}"></script>
+
+<!-- FACILITY_INFO_UNIFIED_END -->
+
+
+
+
+
+<!-- FACILITY_NAME_DESIGN_START -->
+
+<link rel="stylesheet"
+
+      href="{{ url_for('static', filename='facility_name_design.css', v='1') }}">
+
+<!-- FACILITY_NAME_DESIGN_END -->
+
+
+
+
+    <style id="TRIP_BOOK_SPACING_V1">
+    /* Only day / food / hotel pages. Preserve cover, theme and storage. */
+    .book .tb-day.tb-roomy .timeline { margin-top:42px; }
+    .book .tb-day.tb-roomy .timeline-item { gap:24px; padding-bottom:42px; }
+    .book .tb-day.tb-roomy .timeline-item:last-child { padding-bottom:0; }
+    .book .tb-day.tb-roomy .spot-title { font-size:26px !important; margin:8px 0 12px; }
+    .book .tb-day.tb-roomy .spot-description { font-size:17px !important; line-height:1.9; }
+    .book .tb-day.tb-roomy .spot-meta { margin-top:16px; }
+    .book .tb-day.tb-roomy .spot-meta span { font-size:15px !important; }
+    .book .tb-food.tb-roomy .food-grid { gap:18px; margin-top:34px; }
+    .book .tb-food.tb-roomy .food-card { min-height:260px; padding:26px; display:flex; flex-direction:column; align-items:flex-start; }
+    .book .tb-food.tb-roomy .food-card h3 { font-size:23px !important; margin:12px 0; }
+    .book .tb-food.tb-roomy .food-card p { font-size:16px !important; line-height:1.8; }
+    .book .tb-food .tb-food-desc { margin-top:10px; overflow-wrap:anywhere; }
+    .book .tb-food.tb-roomy .food-card .map-link { margin-top:auto; padding-top:15px; }
+    .book .tb-stay .stay-card { min-height:245px; padding:38px; }
+    .book .tb-stay .stay-card h3 { font-size:30px !important; line-height:1.45; }
+    .book .tb-stay .stay-card p { font-size:17px !important; line-height:1.85; }
+    .book .tb-stay .tb-hotel-area { margin-top:12px; }
+    .book .tb-stay .facts-grid { margin-top:28px; }
+    .book .tb-stay .fact { min-height:105px; padding:20px; }
+    .book .tb-stay .fact strong { font-size:19px !important; }
+    .book .tb-stay .tb-stay-memo { margin-top:38px; color:var(--book-ink); }
+    .book .tb-stay .tb-stay-memo h3 { font-size:20px; margin:0 0 8px; }
+    .book .tb-stay .tb-stay-memo p { font-size:14px; margin:0; color:var(--book-muted); }
+    .book .tb-stay .tb-memo-lines > div { height:36px; border-bottom:1px solid #dedbd4; }
+    /* Let previews grow if descriptions are long; leave room for footer. */
+    @media screen {
+     .book .tb-day,.book .tb-food,.book .tb-stay { padding-bottom:85px; }
+    }
+    /* Conservative dimensions for A4 printing. Avoid enlarging dense pages. */
+    @media print {
+     .book .tb-day.tb-roomy .timeline-item { padding-bottom:26px; }
+     .book .tb-day.tb-roomy .timeline-item:last-child { padding-bottom:0; }
+     .book .tb-day.tb-roomy .spot-description,.book .tb-food.tb-roomy .food-card p { font-size:14px !important; }
+     .book .tb-food.tb-roomy .food-card { min-height:210px; padding:20px; }
+     .book .tb-stay .stay-card { min-height:205px; padding:28px; }
+     .book .tb-stay .tb-stay-memo { margin-top:25px; }
+     .book .tb-stay .tb-memo-lines > div { height:30px; }
+    }
+    </style>
+    
+
+    
+
+
+
+    
+
+
+
+    
+
+
+
+    <style id="TRIP_BOOK_PRINT_V3">
+    /* Scoped to trip book; preserve palette, template and saved data. */
+    #tripBookPreview.book { --book-muted:#424b45; }
+    #tripBookPreview .book-page:not(.cover-page) { color:var(--book-ink); }
+    #tripBookPreview .page-lead, #tripBookPreview .spot-description,
+    #tripBookPreview .food-card p, #tripBookPreview .spot-meta span,
+    #tripBookPreview .tb-stay-memo p, #tripBookPreview .memo-paper { color:#414943 !important; }
+    #tripBookPreview .footer-sign, #tripBookPreview .book-page::after { color:#505852; }
+    #tripBookPreview .page-label, #tripBookPreview .spot-type,
+    #tripBookPreview .fact small, #tripBookPreview .food-card small,
+    #tripBookPreview .map-link, #tripBookPreview .timeline-number {
+        color:color-mix(in srgb,var(--accent) 72%,#17221d) !important;
+    }
+    #tripBookPreview .stay-card { color:#fff !important; }
+    #tripBookPreview .stay-card h3, #tripBookPreview .stay-card p,
+    #tripBookPreview .stay-card small, #tripBookPreview .stay-card .map-link { color:#fff !important; }
+    #tripBookPreview .cover-page .cover-content { color:#fff; }
+    #tripBookPreview .cover-page .cover-subtitle, #tripBookPreview .cover-page .cover-meta { color:#fff !important; }
+    #tripBookPreview.template-japanese .cover-content,
+    #tripBookPreview.template-minimal .cover-content { color:#242724; }
+    #tripBookPreview.template-japanese .cover-subtitle, #tripBookPreview.template-japanese .cover-meta,
+    #tripBookPreview.template-minimal .cover-subtitle, #tripBookPreview.template-minimal .cover-meta { color:#272b28 !important; }
+    #tripBookPreview.template-japanese .cover-meta { background:rgba(255,255,255,.90); padding:8px 12px; }
+    #tripBookPreview.template-japanese .cover-number { background:rgba(255,255,255,.90); }
+    #tripBookPreview .cover-page::after { display:none; }
+    @media screen {
+        html,body { max-width:100%; }
+        .app-shell { width:100%; min-width:0; }
+        #studio:not([hidden]) { display:grid !important; grid-template-columns:310px minmax(0,1fr); gap:22px; width:100%; min-width:0; }
+        #studio[hidden] { display:none !important; }
+        #studio .control-panel { display:block !important; visibility:visible !important; opacity:1 !important; min-width:0; width:100%; top:92px; max-height:calc(100vh - 112px); max-height:calc(100dvh - 112px); overflow-y:auto; overflow-x:hidden; align-self:start; }
+        #studio .preview-zone { min-width:0; width:100%; max-width:100%; overflow-x:auto; }
+        #tripBookPreview.book { width:min(100%,820px); max-width:100%; min-width:0; }
+        #studio .template-button { grid-template-columns:47px minmax(0,1fr) auto; }
+        #studio .template-name { min-width:0; overflow-wrap:anywhere; }
+        #studio .template-name small, #studio .control-label span, #studio .field label,
+        #studio .preview-toolbar span, #studio .save-status { color:#414943 !important; }
+        #studio .control-top small, #studio .control-top p, .topbar .brand small { color:#fff !important; }
+        #studio .field input::placeholder, #studio .field textarea::placeholder { color:#555e58; opacity:1; }
+        #tripBookPreview .book-page { overflow-wrap:anywhere; }
+        #tripBookPreview .cover-number { flex-shrink:0; }
+        #tripBookPreview .food-grid, #tripBookPreview .facts-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+        #tripBookPreview .facts-grid { grid-template-columns:repeat(3,minmax(0,1fr)); }
+        #tripBookPreview .timeline-item { grid-template-columns:49px minmax(0,1fr); }
+        @media (max-width:1100px) {
+            #studio:not([hidden]) { grid-template-columns:270px minmax(0,1fr); gap:16px; }
+            #studio .preview-zone { padding:18px; }
+            #tripBookPreview .book-page:not(.cover-page) { padding:40px 32px 76px; }
+            #tripBookPreview .cover-content { padding:40px 32px; }
+        }
+        @media (max-width:820px) {
+            #studio:not([hidden]) { grid-template-columns:minmax(0,1fr); }
+            #studio .control-panel { position:relative; top:auto; max-height:none; overflow:visible; }
+            #studio .preview-zone { padding:12px; }
+            #tripBookPreview .book-page:not(.cover-page) { padding:28px 20px 68px; min-height:0; }
+            #tripBookPreview .cover-page, #tripBookPreview .cover-content { min-height:680px; }
+            #tripBookPreview .cover-content { padding:28px 20px 36px; }
+            #tripBookPreview .cover-bottom { grid-template-columns:minmax(0,1fr); gap:12px; }
+            #tripBookPreview .cover-meta { text-align:left; }
+            #tripBookPreview .footer-sign { left:20px; }
+            #tripBookPreview .book-page::after { right:20px; }
+        }
+        @media (max-width:520px) {
+            #tripBookPreview .food-grid, #tripBookPreview .facts-grid, #tripBookPreview .checklist { grid-template-columns:minmax(0,1fr); }
+            #tripBookPreview .cover-wordmark { font-size:13px; }
+            #tripBookPreview .cover-title { font-size:clamp(27px,8vw,42px) !important; }
+            #tripBookPreview .timeline-item { grid-template-columns:38px minmax(0,1fr); gap:12px; }
+            #tripBookPreview .timeline-number { width:38px;height:38px; }
+            #tripBookPreview .timeline::before { left:19px; }
+            #tripBookPreview .stay-card { padding:22px; }
+        }
+    }
+    @page { size:A4 portrait; margin:0; }
+    @media print {
+        html,body { margin:0 !important; padding:0 !important; width:auto !important; min-width:0 !important; height:auto !important; overflow:visible !important; background:#fff; }
+        html,body,#tripBookPreview,#tripBookPreview *,#tripBookPreview *::before,#tripBookPreview *::after { -webkit-print-color-adjust:exact !important; print-color-adjust:exact !important; }
+        .topbar,.hero,.control-panel,.preview-toolbar,.library-section,.empty-start { display:none !important; }
+        .app-shell,#studio,.preview-zone,#tripBookPreview.book { display:block !important; position:static !important; width:auto !important; max-width:none !important; min-width:0 !important; height:auto !important; min-height:0 !important; max-height:none !important; margin:0 !important; padding:0 !important; border:0 !important; border-radius:0 !important; box-shadow:none !important; overflow:visible !important; transform:none !important; }
+        #studio[hidden] { display:none !important; }
+        #tripBookPreview .book-page { box-sizing:border-box !important; width:210mm !important; max-width:100% !important; height:auto !important; min-height:296mm !important; max-height:none !important; margin:0 !important; padding:14mm 15mm 19mm !important; overflow:visible !important; box-shadow:none !important; border:0 !important; break-before:auto; page-break-before:auto; break-after:auto !important; page-break-after:auto !important; break-inside:auto; }
+        #tripBookPreview .book-page + .book-page { break-before:page !important; page-break-before:always !important; }
+        #tripBookPreview .cover-page { padding:0 !important; height:296mm !important; overflow:hidden !important; break-inside:avoid; }
+        #tripBookPreview .cover-content { box-sizing:border-box; min-height:296mm !important; height:296mm !important; padding:18mm 16mm !important; }
+        #tripBookPreview .cover-title { font-size:56px !important; line-height:1.1; overflow-wrap:anywhere; }
+        #tripBookPreview .cover-bottom { grid-template-columns:minmax(0,1fr) minmax(0,1fr); }
+        #tripBookPreview .cover-meta { overflow-wrap:anywhere; }
+        #tripBookPreview .footer-sign { left:15mm; bottom:7mm; }
+        #tripBookPreview .book-page::after { right:15mm; bottom:7mm; }
+        #tripBookPreview .timeline-item, #tripBookPreview .food-card, #tripBookPreview .stay-card, #tripBookPreview .fact, #tripBookPreview .check-item { break-inside:avoid; page-break-inside:avoid; }
+        #tripBookPreview .food-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+        #tripBookPreview .facts-grid { grid-template-columns:repeat(3,minmax(0,1fr)); }
+        #tripBookPreview .timeline-item { grid-template-columns:49px minmax(0,1fr); }
+        #tripBookPreview .spot-block, #tripBookPreview .food-card, #tripBookPreview .fact { min-width:0; overflow-wrap:anywhere; }
+        #tripBookPreview .page-title { font-size:36px; }
+        #tripBookPreview .tb-food.tb-roomy .food-card { min-height:190px; }
+        #tripBookPreview .tb-day.tb-roomy .timeline-item { padding-bottom:24px; }
+        #tripBookPreview .tb-day.tb-roomy .timeline-item:last-child { padding-bottom:0; }
+    }
+    </style>
+
+
+<style id="TRIP_BOOK_DAILY_STAY_V1">
+#tripBookPreview .tb-daily-stay { margin-top:24px; padding:18px 22px; border:1px solid #a9b5ae; border-left:4px solid var(--accent); background:#f3f6f4; color:#24382e; break-inside:avoid; page-break-inside:avoid; overflow-wrap:anywhere; }
+#tripBookPreview .tb-daily-stay-label { font-size:13px; font-weight:700; color:#304d3f; }
+#tripBookPreview .tb-daily-stay h3 { font-size:21px; line-height:1.45; margin:7px 0; color:#24382e; }
+#tripBookPreview .tb-daily-stay p { font-size:13px; line-height:1.6; margin:4px 0; color:#34443b; }
+@media print { #tripBookPreview .tb-daily-stay { margin-top:16px; padding:12px 16px; -webkit-print-color-adjust:exact; print-color-adjust:exact; } }
+</style>
 </head>
+
+
 
 <body>
 
+
+
 <header class="topbar">
+
     <a href="/" class="brand">
+
         <span class="brand-mark">S</span>
+
         <span>
+
             SAITAMA SOUTHWEST
+
             <small>TRAVEL PLANNER</small>
+
         </span>
+
     </a>
 
+
+
     <nav class="topnav">
+
         <a href="/favorites">♡ お気に入り</a>
+
         <a href="/history">▣ 旅行プラン履歴</a>
+
         <a href="/trip-book" class="active">▤ TRIP BOOK</a>
+
         <a href="/">← 旅行プランに戻る</a>
+
     </nav>
+
 </header>
 
+
+
 <section class="hero">
+
     <div>
+
         <div class="eyebrow">CREATE YOUR OWN TRAVEL BOOK</div>
+
         <h1>TRIP <span>BOOK.</span></h1>
+
         <p>
+
             作った旅行プランを、あなたらしい一冊のしおりへ。
+
             テンプレート・色・タイトル・表紙を自由に整えて、旅行前から気分が上がるTRIP BOOKを作れます。
+
         </p>
+
     </div>
 
+
+
     <div class="hero-badge">
+
         <small>SAVED BOOKS</small>
+
         <strong id="savedBookCount">0 BOOKS</strong>
+
     </div>
+
 </section>
+
+
 
 <main class="app-shell">
 
+
+
     <section id="bookLibrary" class="library-section">
+
         <div class="section-head">
+
             <div>
+
                 <small>YOUR COLLECTION</small>
+
                 <h2>保存したTRIP BOOK</h2>
+
                 <p>作ったしおりは、ここから何度でも編集・保存できます。</p>
+
             </div>
+
         </div>
+
         <div id="bookLibraryGrid" class="book-library-grid"></div>
+
     </section>
 
+
+
     <section id="sourcePicker" class="empty-start" style="margin-top:22px;">
+
         <div class="section-head">
+
             <div>
+
                 <small>START A NEW BOOK</small>
+
                 <h2>旅行プランからしおりを作る</h2>
+
                 <p>旅行プラン履歴から、しおりにしたいプランを選んでください。</p>
+
             </div>
+
         </div>
+
         <div id="historyPickGrid" class="history-pick-grid"></div>
+
     </section>
+
+
 
     <section id="studio" class="studio" hidden>
 
+
+
         <aside class="control-panel">
 
+
+
             <div class="control-top">
+
                 <small>TRIP BOOK STUDIO</small>
+
                 <h2>Design your trip.</h2>
+
                 <p>左の設定を変えると、右のしおりへリアルタイムで反映されます。</p>
+
             </div>
 
+
+
             <div class="control-group">
+
                 <div class="control-label">
+
                     TEMPLATE
+
                     <span>デザイン</span>
+
                 </div>
+
+
 
                 <div class="template-list">
+
                     <button type="button" class="template-button active" data-template="editorial">
+
                         <span class="template-thumb thumb-editorial"></span>
+
                         <span class="template-name"><strong>EDITORIAL</strong><small>旅行雑誌のような上質感</small></span>
+
                         <span class="template-check">●</span>
+
                     </button>
+
+
 
                     <button type="button" class="template-button" data-template="natural">
+
                         <span class="template-thumb thumb-natural"></span>
-                        <span class="template-name"><strong>NATURAL</strong><small>秩父の自然になじむ柔らかさ</small></span>
+
+                        <span class="template-name"><strong>NATURAL</strong><small>旅先の自然になじむ柔らかさ</small></span>
+
                         <span class="template-check">●</span>
+
                     </button>
+
+
 
                     <button type="button" class="template-button" data-template="japanese">
+
                         <span class="template-thumb thumb-japanese"></span>
+
                         <span class="template-name"><strong>JAPANESE</strong><small>和モダンで落ち着いた一冊</small></span>
+
                         <span class="template-check">●</span>
+
                     </button>
+
+
 
                     <button type="button" class="template-button" data-template="retro">
+
                         <span class="template-thumb thumb-retro"></span>
+
                         <span class="template-name"><strong>RETRO</strong><small>旅ポスターのような遊び心</small></span>
+
                         <span class="template-check">●</span>
+
                     </button>
+
+
 
                     <button type="button" class="template-button" data-template="minimal">
+
                         <span class="template-thumb thumb-minimal"></span>
+
                         <span class="template-name"><strong>MINIMAL</strong><small>余白を生かした洗練デザイン</small></span>
+
                         <span class="template-check">●</span>
+
                     </button>
+
                 </div>
+
             </div>
 
+
+
             <div class="control-group">
+
                 <div class="control-label">
+
                     ACCENT COLOR
+
                     <span>テーマカラー</span>
+
                 </div>
+
                 <div class="swatches">
+
                     <button type="button" class="swatch active" data-palette="forest" aria-label="フォレスト"></button>
+
                     <button type="button" class="swatch" data-palette="gold" aria-label="ゴールド"></button>
+
                     <button type="button" class="swatch" data-palette="wine" aria-label="ワイン"></button>
+
                     <button type="button" class="swatch" data-palette="navy" aria-label="ネイビー"></button>
+
                     <button type="button" class="swatch" data-palette="sand" aria-label="サンド"></button>
+
                 </div>
+
             </div>
 
+
+
             <div class="control-group">
+
                 <div class="control-label">
+
                     COVER
+
                     <span>表紙</span>
+
                 </div>
 
+
+
                 <div class="field">
+
                     <label for="bookTitleInput">タイトル</label>
-                    <input id="bookTitleInput" maxlength="40" value="CHICHIBU TRIP">
+
+                    <input id="bookTitleInput" maxlength="40" value="">
+
                 </div>
 
+
+
                 <div class="field">
+
                     <label for="bookSubtitleInput">サブタイトル</label>
+
                     <input id="bookSubtitleInput" maxlength="70" value="A little journey to remember.">
+
                 </div>
 
-                <div class="field">
-                    <label for="coverImageInput">表紙画像URL（空欄なら旅行データの画像を使用）</label>
-                    <input id="coverImageInput" type="url" placeholder="https://...">
-                </div>
+
+
+                <!-- TRIP_BOOK_SIMPLE_CONTROLS_V1 -->
+
             </div>
 
+
+
             <div class="control-group">
+
                 <div class="control-label">
+
                     CONTENT
+
                     <span>表示内容</span>
+
                 </div>
 
+
+
                 <div class="toggle-row">
+
                     <span>旅行概要を表示</span>
+
                     <label class="switch">
+
                         <input type="checkbox" id="toggleSummary" checked>
+
                         <span></span>
+
                     </label>
+
                 </div>
 
+
+
                 <div class="toggle-row">
+
                     <span>グルメ候補を表示</span>
+
                     <label class="switch">
+
                         <input type="checkbox" id="toggleFood" checked>
+
                         <span></span>
+
                     </label>
+
                 </div>
 
+
+
                 <div class="toggle-row">
+
                     <span>宿泊施設を表示</span>
+
                     <label class="switch">
+
                         <input type="checkbox" id="toggleHotel" checked>
+
                         <span></span>
+
                     </label>
+
                 </div>
 
+
+
                 <div class="toggle-row">
+
                     <span>持ち物チェックを表示</span>
+
                     <label class="switch">
+
                         <input type="checkbox" id="toggleChecklist" checked>
+
                         <span></span>
+
                     </label>
+
                 </div>
 
+
+
                 <div class="toggle-row">
+
                     <span>メモページを表示</span>
+
                     <label class="switch">
+
                         <input type="checkbox" id="toggleMemo" checked>
+
                         <span></span>
+
                     </label>
+
                 </div>
+
             </div>
+
+
 
             <div class="control-group">
+
                 <div class="control-label">
+
                     PERSONAL NOTE
+
                     <span>自由メモ</span>
+
                 </div>
 
+
+
                 <div class="field">
+
                     <textarea id="memoInput" placeholder="待ち合わせ場所、買いたいもの、旅行中にしたいことなど"></textarea>
+
                 </div>
+
             </div>
+
+
 
             <div class="control-actions">
+
                 <button type="button" class="main-action" id="saveBookButton">このTRIP BOOKを保存</button>
 
+
+
                 <div class="action-row">
-                    <button type="button" class="sub-action" id="downloadPngButton">PNG保存</button>
+
+                    <button type="button" class="sub-action" id="downloadPngButton">全ページPNG保存（ZIP）</button>
+
                     <button type="button" class="sub-action" id="printPdfButton">PDF / 印刷</button>
+
                 </div>
 
+
+
                 <button type="button" class="sub-action" id="backLibraryButton">← TRIP BOOK一覧へ</button>
+
                 <p class="save-status" id="saveStatus" aria-live="polite"></p>
+
             </div>
+
         </aside>
 
+
+
         <section class="preview-zone">
+
             <div class="preview-toolbar">
+
                 <strong>LIVE PREVIEW</strong>
+
                 <span>デザイン変更はすぐ反映されます</span>
+
             </div>
 
+
+
             <div id="tripBookPreview" class="book template-editorial"></div>
+
         </section>
 
+
+
     </section>
+
 </main>
+
+
 
 <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
 
+
+
 <script>
+
 document.addEventListener("DOMContentLoaded", function () {
 
+
+
     const HISTORY_KEY = "chichibuTravelPlanHistoryV1";
+
     const BOOKS_KEY = "chichibuTripBooksV1";
+
     const DRAFT_KEY = "chichibuTripBookDraftV1";
 
+
+
     const PALETTES = {
+
         forest: { accent:"#274d3f", soft:"#d9e0da" },
+
         gold:   { accent:"#9b8353", soft:"#eee4cf" },
+
         wine:   { accent:"#8b3f3b", soft:"#eddad8" },
+
         navy:   { accent:"#31485d", soft:"#dce3e8" },
+
         sand:   { accent:"#a67c57", soft:"#eadfd3" }
+
     };
+
+
 
     const DEFAULT_CHECKLIST = [
+
         "財布・現金",
+
         "スマートフォン",
+
         "モバイルバッテリー",
+
         "ICカード・乗車券",
+
         "身分証",
+
         "飲み物",
+
         "雨具",
+
         "着替え",
+
         "常備品",
+
         "カメラ"
+
     ];
 
+
+
     const refs = {
+
         library: document.getElementById("bookLibrary"),
+
         libraryGrid: document.getElementById("bookLibraryGrid"),
+
         sourcePicker: document.getElementById("sourcePicker"),
+
         historyPickGrid: document.getElementById("historyPickGrid"),
+
         studio: document.getElementById("studio"),
+
         preview: document.getElementById("tripBookPreview"),
+
         count: document.getElementById("savedBookCount"),
+
         title: document.getElementById("bookTitleInput"),
+
         subtitle: document.getElementById("bookSubtitleInput"),
-        cover: document.getElementById("coverImageInput"),
+
+
         summary: document.getElementById("toggleSummary"),
+
         food: document.getElementById("toggleFood"),
+
         hotel: document.getElementById("toggleHotel"),
+
         checklist: document.getElementById("toggleChecklist"),
+
         memoToggle: document.getElementById("toggleMemo"),
+
         memo: document.getElementById("memoInput"),
+
         save: document.getElementById("saveBookButton"),
+
         png: document.getElementById("downloadPngButton"),
+
         print: document.getElementById("printPdfButton"),
+
         back: document.getElementById("backLibraryButton"),
+
         status: document.getElementById("saveStatus")
+
     };
 
+
+
     let currentPlan = null;
+
     let currentBookId = null;
+
+
 
     let settings = defaultSettings();
 
-    function defaultSettings() {
-        return {
-            template: "editorial",
-            palette: "forest",
-            title: "CHICHIBU TRIP",
-            subtitle: "A little journey to remember.",
-            coverImage: "",
-            showSummary: true,
-            showFood: true,
-            showHotel: true,
-            showChecklist: true,
-            showMemo: true,
-            memo: ""
-        };
+
+
+    // TRIP_BOOK_REGION_V2
+    function bookRegions(plan) {
+        plan = plan || {};
+        const codes = ["chichibu", "kawagoe", "hanno"];
+        const names = {chichibu:"秩父", kawagoe:"川越", hanno:"飯能"};
+        function parse(value) {
+            const v = Array.isArray(value) ? value.join(" ") : String(value || "");
+            return codes.filter(c => v.toLowerCase().includes(c) || v.includes(names[c]));
+        }
+        for (const value of [plan.target_region_codes, plan.selected_regions, plan.target_regions, plan.target_region_labels]) {
+            const selected = parse(value);
+            if (selected.length) return selected;
+        }
+        if (codes.includes(plan.region_code)) return [plan.region_code];
+        const named = parse(plan.region_name);
+        if (named.length) return named;
+        if (plan.region_code === "cross" || /南西部|全域/.test(plan.region_name || "")) return codes;
+        // Old/manual records without selected regions: use known facility regions.
+        const items = [].concat(plan.day1 || [], plan.day2 || [], plan.day3 || [], plan.recommended_restaurants || [], plan.hotel || []);
+        const found = parse(items.map(x => x && (x.facility_region || x.region_code || x.region_name || x.region || "")));
+        return found.length ? found : [];
     }
+    function bookTitle(plan) {
+        const codes = bookRegions(plan);
+        return codes.length === 1 ? codes[0].toUpperCase() + " TRIP" : "SAITAMA TRIP";
+    }
+    function bookWordmark(plan) {
+        const codes = bookRegions(plan);
+        return codes.length === 1 ? codes[0].toUpperCase() + " / SAITAMA" : (codes.length ? codes.map(c => c.toUpperCase()).join(" / ") : "SAITAMA / JAPAN");
+    }
+    function bookDisplayTitle(plan, value) {
+        const title = String(value || "").trim();
+        // Migrate the old hard-coded default; keep other saved custom titles.
+        return !title || title === "CHICHIBU TRIP" ? bookTitle(plan) : title;
+    }
+
+    function defaultSettings() {
+
+        return {
+
+            template: "editorial",
+
+            palette: "forest",
+
+            title: "",
+
+            subtitle: "A little journey to remember.",
+
+            coverImage: "",
+
+            showSummary: true,
+
+            showFood: true,
+
+            showHotel: true,
+
+            showChecklist: true,
+
+            showMemo: true,
+
+            memo: ""
+
+        };
+
+    }
+
+
 
     function safeParse(raw, fallback) {
+
         try {
+
             const value = JSON.parse(raw);
+
             return value == null ? fallback : value;
+
         } catch (error) {
+
             return fallback;
+
         }
+
     }
+
+
 
     function readHistory() {
+
         const value = safeParse(localStorage.getItem(HISTORY_KEY), []);
+
         return Array.isArray(value) ? value : [];
+
     }
+
+
 
     function readBooks() {
+
         const value = safeParse(localStorage.getItem(BOOKS_KEY), []);
+
         return Array.isArray(value) ? value : [];
+
     }
+
+
 
     function writeBooks(books) {
+
         try {
+
             localStorage.setItem(BOOKS_KEY, JSON.stringify(books));
+
             return true;
+
         } catch (error) {
+
             console.error("TRIP BOOK保存エラー:", error);
+
             return false;
+
         }
+
     }
+
+
 
     function deepClone(value) {
+
         return JSON.parse(JSON.stringify(value || {}));
+
     }
+
+
 
     function esc(value) {
+
         return String(value == null ? "" : value)
+
             .replace(/&/g, "&amp;")
+
             .replace(/</g, "&lt;")
+
             .replace(/>/g, "&gt;")
+
             .replace(/"/g, "&quot;")
+
             .replace(/'/g, "&#039;");
+
     }
+
+
 
     function formatDate(dateText) {
+
         if (!dateText) return "DATE NOT SET";
+
         const d = new Date(dateText + "T00:00:00");
+
         if (Number.isNaN(d.getTime())) return dateText;
+
         return new Intl.DateTimeFormat("ja-JP", {
+
             year:"numeric", month:"long", day:"numeric"
+
         }).format(d);
+
     }
+
+
 
     function shortDate(dateText) {
+
         if (!dateText) return "DATE NOT SET";
+
         const d = new Date(dateText + "T00:00:00");
+
         if (Number.isNaN(d.getTime())) return dateText;
+
         return new Intl.DateTimeFormat("en-US", {
+
             month:"short", day:"2-digit", year:"numeric"
+
         }).format(d).toUpperCase();
+
     }
+
+
 
     function formatSavedAt(value) {
+
         const d = new Date(value || "");
+
         if (Number.isNaN(d.getTime())) return "";
+
         return new Intl.DateTimeFormat("ja-JP", {
+
             year:"numeric", month:"2-digit", day:"2-digit"
+
         }).format(d);
+
     }
+
+
 
     function firstImage(plan) {
+
         const items = []
+
             .concat(plan.day1 || [])
+
             .concat(plan.day2 || [])
+
             .concat(plan.day3 || [])
+
             .concat(plan.recommended_restaurants || [])
+
             .concat(plan.hotel ? [plan.hotel] : []);
 
+
+
         for (const item of items) {
+
             if (!item) continue;
+
             const url =
+
                 item.image ||
+
                 item.image_url ||
+
                 item.photo ||
+
                 item.photo_url ||
+
                 item.thumbnail ||
+
                 item.thumbnail_url;
+
             if (url) return url;
+
         }
+
         return "";
+
     }
 
+
+
     function itemMapUrl(item) {
+
         if (!item) return "";
+
+
 
         if (item.map_url) return item.map_url;
 
+
+
         const lat = item.latitude ?? item.lat ?? item.master_latitude;
+
         const lng = item.longitude ?? item.lng ?? item.master_longitude;
 
+
+
         if (lat !== undefined && lat !== null && lng !== undefined && lng !== null) {
+
             return "https://www.google.com/maps/search/?api=1&query=" +
+
                 encodeURIComponent(String(lat) + "," + String(lng));
+
         }
+
+
 
         if (item.address) {
+
             return "https://www.google.com/maps/search/?api=1&query=" +
+
                 encodeURIComponent(item.address);
+
         }
+
+
 
         if (item.name) {
+
             return "https://www.google.com/maps/search/?api=1&query=" +
+
                 encodeURIComponent(item.name + " 秩父 埼玉県 日本");
+
         }
 
+
+
         return "";
+
     }
 
+
+
     function dayRouteUrl(items, car) {
+
         const points = (items || []).map(function (item) {
+
             if (!item) return "";
 
+
+
             const lat = item.latitude ?? item.lat ?? item.master_latitude;
+
             const lng = item.longitude ?? item.lng ?? item.master_longitude;
 
+
+
             if (lat !== undefined && lat !== null && lng !== undefined && lng !== null) {
+
                 return String(lat) + "," + String(lng);
+
             }
 
+
+
             if (item.address) return item.address;
+
             if (item.name) return item.name + " 秩父 埼玉県 日本";
+
             return "";
+
         }).filter(Boolean);
+
+
 
         if (!points.length) return "";
 
+
+
         if (points.length === 1) {
+
             return "https://www.google.com/maps/search/?api=1&query=" +
+
                 encodeURIComponent(points[0]);
+
         }
+
+
 
         const origin = points[0];
+
         const destination = points[points.length - 1];
+
         const waypoints = points.slice(1, -1);
+
         const travelMode = String(car || "").includes("あり") ? "driving" : "transit";
 
+
+
         let url =
+
             "https://www.google.com/maps/dir/?api=1" +
+
             "&origin=" + encodeURIComponent(origin) +
+
             "&destination=" + encodeURIComponent(destination) +
+
             "&travelmode=" + encodeURIComponent(travelMode);
 
+
+
         if (waypoints.length) {
+
             url += "&waypoints=" + encodeURIComponent(waypoints.join("|"));
+
         }
+
+
 
         return url;
+
     }
+
+
 
     function showLibrary() {
+
         refs.studio.hidden = true;
+
         refs.library.hidden = false;
+
         refs.sourcePicker.hidden = false;
+
         window.scrollTo({top:0, behavior:"smooth"});
+
         renderLibrary();
+
         renderHistoryPicker();
+
     }
 
+
+
     function openStudio(plan, book) {
+
         currentPlan = deepClone(plan);
+
         currentBookId = book ? book.id : null;
+
         settings = Object.assign(defaultSettings(), book && book.settings ? book.settings : {});
+        settings.title = bookDisplayTitle(currentPlan, settings.title);
+
+
 
         if (!settings.coverImage) {
+
             settings.coverImage = firstImage(currentPlan);
+
         }
+
+
 
         syncControls();
 
+
+
         refs.library.hidden = true;
+
         refs.sourcePicker.hidden = true;
+
         refs.studio.hidden = false;
+
+
 
         renderPreview();
 
+
+
         window.scrollTo({
+
             top: document.querySelector(".hero").offsetTop + 40,
+
             behavior:"smooth"
+
         });
+
     }
+
+
 
     function syncControls() {
+
         refs.title.value = settings.title || "";
+
         refs.subtitle.value = settings.subtitle || "";
-        refs.cover.value = settings.coverImage || "";
+
+
         refs.summary.checked = settings.showSummary !== false;
+
         refs.food.checked = settings.showFood !== false;
+
         refs.hotel.checked = settings.showHotel !== false;
+
         refs.checklist.checked = settings.showChecklist !== false;
+
         refs.memoToggle.checked = settings.showMemo !== false;
+
         refs.memo.value = settings.memo || "";
 
+
+
         document.querySelectorAll(".template-button").forEach(function (button) {
+
             button.classList.toggle("active", button.dataset.template === settings.template);
+
         });
+
+
 
         document.querySelectorAll(".swatch").forEach(function (button) {
+
             button.classList.toggle("active", button.dataset.palette === settings.palette);
+
         });
+
     }
+
+
 
     function pullControls() {
-        settings.title = refs.title.value.trim() || "CHICHIBU TRIP";
+
+        settings.title = refs.title.value.trim() || bookTitle(currentPlan);
+
         settings.subtitle = refs.subtitle.value.trim();
-        settings.coverImage = refs.cover.value.trim();
+
+
         settings.showSummary = refs.summary.checked;
+
         settings.showFood = refs.food.checked;
+
         settings.showHotel = refs.hotel.checked;
+
         settings.showChecklist = refs.checklist.checked;
+
         settings.showMemo = refs.memoToggle.checked;
+
         settings.memo = refs.memo.value;
+
     }
+
+
 
     function metaText(plan) {
+
         return [
+
             plan.days || "",
+
             plan.people ? plan.people + "人" : "",
+
             plan.member || "",
+
             plan.car ? "車" + plan.car : ""
+
         ].filter(Boolean).join(" · ");
+
     }
+
+
 
     function purposeText(plan) {
+
         return Array.isArray(plan.purpose) && plan.purpose.length
+
             ? plan.purpose.join("・")
-            : "${planRegionName(plan)}旅行";
+
+            : planRegionName(plan) + "旅行";
+
     }
+
+
 
     function renderLibrary() {
+
         const books = readBooks().sort(function (a,b) {
+
             return new Date(b.updatedAt || 0) - new Date(a.updatedAt || 0);
+
         });
+
+
 
         refs.count.textContent = books.length + (books.length === 1 ? " BOOK" : " BOOKS");
+
         refs.libraryGrid.innerHTML = "";
 
+
+
         if (!books.length) {
+
             refs.libraryGrid.innerHTML = `
+
                 <div class="empty-message">
+
                     まだTRIP BOOKはありません。<br>
+
                     下の旅行プラン履歴から、最初の一冊を作ってみてください。
+
                 </div>
+
             `;
+
             return;
+
         }
+
+
 
         books.forEach(function (book) {
+
             const plan = book.sourcePlan || {};
+
             const card = document.createElement("article");
+
             card.className = "book-card";
 
+
+
             card.innerHTML = `
+
                 <div class="card-kicker">${esc((book.settings && book.settings.template || "EDITORIAL").toUpperCase())}</div>
-                <h3>${esc(book.settings && book.settings.title || "CHICHIBU TRIP")}</h3>
+
+                <h3>${esc(bookDisplayTitle(plan, book.settings && book.settings.title))}</h3>
+
                 <div class="card-meta">
+
                     ${esc(formatDate(plan.travel_date))}<br>
+
                     ${esc(metaText(plan))}<br>
+
                     最終編集：${esc(formatSavedAt(book.updatedAt))}
+
                 </div>
+
                 <div class="card-actions">
+
                     <button type="button" class="small-btn primary" data-open-book="${esc(book.id)}">編集する</button>
+
                     <button type="button" class="small-btn danger" data-delete-book="${esc(book.id)}">削除</button>
+
                 </div>
+
             `;
 
+
+
             refs.libraryGrid.appendChild(card);
+
         });
+
+
 
         refs.libraryGrid.querySelectorAll("[data-open-book]").forEach(function (button) {
+
             button.addEventListener("click", function () {
+
                 const book = readBooks().find(function (item) {
+
                     return item.id === button.dataset.openBook;
+
                 });
+
                 if (book) openStudio(book.sourcePlan || {}, book);
+
             });
+
         });
+
+
 
         refs.libraryGrid.querySelectorAll("[data-delete-book]").forEach(function (button) {
+
             button.addEventListener("click", function () {
+
                 if (!window.confirm("このTRIP BOOKを削除しますか？")) return;
 
+
+
                 const updated = readBooks().filter(function (item) {
+
                     return item.id !== button.dataset.deleteBook;
+
                 });
 
+
+
                 if (writeBooks(updated)) {
+
                     renderLibrary();
+
                 }
+
             });
+
         });
+
     }
+
+
 
     function planRegionName(plan) {
-        if (
-            plan &&
-            typeof plan.region_name === "string" &&
-            plan.region_name.trim()
-        ) {
-            return plan.region_name.trim();
-        }
-
-        if (
-            plan &&
-            plan.region_code === "kawagoe"
-        ) {
-            return "川越";
-        }
-
-        if (
-            plan &&
-            plan.region_code === "hanno"
-        ) {
-            return "飯能";
-        }
-
-        // 旧保存データは秩父として扱う。
-        return "秩父";
+        const names = {chichibu:"秩父", kawagoe:"川越", hanno:"飯能"};
+        const codes = bookRegions(plan);
+        return codes.length === 3 ? "埼玉県南西部" : (codes.length ? codes.map(c => names[c]).join("・") : "埼玉県南西部");
     }
 
-
     function renderHistoryPicker() {
+
         const history = readHistory().sort(function (a,b) {
+
             return new Date(b.savedAt || 0) - new Date(a.savedAt || 0);
+
         });
+
+
 
         refs.historyPickGrid.innerHTML = "";
 
+
+
         if (!history.length) {
+
             refs.historyPickGrid.innerHTML = `
+
                 <div class="empty-message">
+
                     旅行プラン履歴がまだありません。<br>
+
                     まず旅行プランを作成し、「この旅行プランを保存」を押してください。
+
                 </div>
+
             `;
+
             return;
+
         }
 
+
+
         history.forEach(function (plan) {
+
             const card = document.createElement("article");
+
             card.className = "source-card";
 
+
+
             card.innerHTML = `
+
                 <div class="card-kicker">SAVED TRIP PLAN</div>
+
                 <h3>${esc(plan.travel_date ? formatDate(plan.travel_date) + " の" + planRegionName(plan) + "旅行" : planRegionName(plan) + "旅行プラン")}</h3>
+
                 <div class="card-meta">
+
                     ${esc(metaText(plan))}<br>
+
                     ${esc(purposeText(plan))}
+
                     ${plan.season ? " · " + esc(plan.season) : ""}
+
                 </div>
+
                 <div class="card-actions">
+
                     <button type="button" class="small-btn primary">このプランで作る</button>
+
                 </div>
+
             `;
 
+
+
             card.querySelector("button").addEventListener("click", function () {
+
                 openStudio(plan, null);
+
             });
 
+
+
             refs.historyPickGrid.appendChild(card);
+
         });
+
     }
 
+
+
     function renderSummaryPage(plan) {
+
         if (!settings.showSummary) return "";
 
+
+
         return `
+
             <section class="book-page" data-page="02">
+
                 <div class="page-label">TRIP OVERVIEW</div>
+
                 <h2 class="page-title">旅のはじまり。</h2>
+
                 <p class="page-lead">
+
                     旅の条件と、今回の${esc(planRegionName(plan))}旅行のテーマを一冊の最初にまとめました。
+
                 </p>
+
+
 
                 <div class="rule"></div>
 
+
+
                 <div class="facts-grid">
+
                     ${fact("DATE", formatDate(plan.travel_date))}
+
                     ${fact("DAYS", plan.days || "—")}
+
                     ${fact("MEMBER", plan.member || "—")}
+
                     ${fact("PEOPLE", plan.people ? plan.people + "人" : "—")}
+
                     ${fact("SEASON", plan.season || "—")}
+
                     ${fact("STYLE", plan.trip_style || purposeText(plan))}
+
                 </div>
+
+
 
                 <div class="summary-highlight">
+
                     <p>${esc(plan.trip_summary || "保存された旅行プランをもとに作成したTRIP BOOKです。")}</p>
+
                 </div>
 
-                <div class="footer-sign">CHICHIBU TRIP BOOK</div>
+
+
+                <div class="footer-sign">${esc(bookTitle(currentPlan))} BOOK</div>
+
             </section>
+
         `;
+
     }
+
+
 
     function fact(label, value) {
+
         return `
+
             <div class="fact">
+
                 <small>${esc(label)}</small>
+
                 <strong>${esc(value || "—")}</strong>
+
             </div>
+
         `;
+
     }
 
-    function renderDayPage(items, dayNumber, plan, pageNumber) {
-        if (!items || !items.length) return "";
+
+
+
+    // TRIP_BOOK_DAILY_STAY_V1
+    function dailyStayHotel(plan, dayNumber, items) {
+        if (!settings.showHotel || !plan || plan.planType === "manual") return null;
+        const hotel = plan.hotel;
+        if (!hotel || typeof hotel !== "object" || !hotel.name) return null;
+        const nights = plan.days === "2泊3日" ? 2 : plan.days === "1泊2日" ? 1 : 0;
+        if (dayNumber < 1 || dayNumber > nights) return null;
+        if ((items || []).some(item => item && item.name === hotel.name)) return null;
+        return hotel;
+    }
+    function renderDailyStay(plan, dayNumber, items) {
+        const hotel = dailyStayHotel(plan, dayNumber, items);
+        if (!hotel) return "";
+        return `<div class="tb-daily-stay">
+            <div class="tb-daily-stay-label">${esc(dayNumber)}泊目の宿泊施設</div>
+            <h3>${esc(hotel.name)}</h3>
+            ${hotel.area ? `<p>${esc(hotel.area)}</p>` : ""}
+            ${hotel.address ? `<p>${esc(hotel.address)}</p>` : ""}
+            <p class="tb-daily-stay-note">この日の観光終了後、宿泊予定の施設です。</p>
+        </div>`;
+    }
+
+    function renderDayPage(items, dayNumber, plan, pageNumber, pagePart = {offset:0, last:true}) {
+
+        items = items || [];
+        if (!items.length && !dailyStayHotel(plan, dayNumber, items)) return "";
+
+
 
         const routeUrl = dayRouteUrl(items, plan.car);
 
+
+
         return `
-            <section class="book-page" data-page="${String(pageNumber).padStart(2,"0")}">
+
+            <section class="book-page tb-day ${items.length <= 3 ? 'tb-roomy' : ''}" data-page="${String(pageNumber).padStart(2,"0")}">
+
                 <div class="page-label">DAY ${String(dayNumber).padStart(2,"0")} · ITINERARY</div>
-                <h2 class="page-title">Day ${dayNumber}</h2>
+
+                <h2 class="page-title">Day ${dayNumber}${pagePart.offset ? "（続き）" : ""}</h2>
+
                 <p class="page-lead">
-                    ${esc(dayNumber === 1 ? "秩父で過ごす一日のスタート。選ばれたスポットを、自分たちのペースで巡る日。" : "旅の続きを楽しむ一日。前日とはまた違う秩父の魅力に出会うプラン。")}
+
+                    ${esc(dayNumber === 1 ? "旅先で過ごす一日のスタート。選ばれたスポットを、自分たちのペースで巡る日。" : "旅の続きを楽しむ一日。前日とはまた違う地域の魅力に出会うプラン。")}
+
                 </p>
 
-                ${routeUrl ? `
-                    <a class="map-link" href="${esc(routeUrl)}" target="_blank" rel="noopener noreferrer">
-                        GOOGLE MAPSでこの日のルートを見る ↗
-                    </a>
-                ` : ""}
+
+
+                
+
+
 
                 <div class="timeline">
+
                     ${items.map(function (item,index) {
+
                         const mapUrl = itemMapUrl(item);
+
                         return `
+
                             <div class="timeline-item">
-                                <div class="timeline-number">${String(index + 1).padStart(2,"0")}</div>
+
+                                <div class="timeline-number">${String(pagePart.offset + index + 1).padStart(2,"0")}</div>
+
                                 <div class="spot-block">
+
                                     <div class="spot-type">${esc((item.type || item.area || "SPOT").toString().toUpperCase())}</div>
+
                                     <h3 class="spot-title">${esc(item.name || "名称未設定")}</h3>
+
                                     <p class="spot-description">
+
                                         ${esc(item.description || item.recommendation_reason || "")}
+
                                     </p>
+
                                     <div class="spot-meta">
+
                                         ${item.area ? `<span>${esc(item.area)}</span>` : ""}
+
                                         ${item.time ? `<span>滞在目安 ${esc(item.time)}時間</span>` : ""}
+
                                         ${item.address ? `<span>${esc(item.address)}</span>` : ""}
+
                                     </div>
-                                    ${mapUrl ? `
-                                        <a class="map-link" href="${esc(mapUrl)}" target="_blank" rel="noopener noreferrer">
-                                            MAP ↗
-                                        </a>
-                                    ` : ""}
+
+                                    
+
                                 </div>
+
                             </div>
+
                         `;
+
                     }).join("")}
+
                 </div>
 
-                <div class="footer-sign">CHICHIBU TRIP BOOK</div>
+
+
+                ${pagePart.last ? renderDailyStay(plan, dayNumber, items) : ""}
+
+                <div class="footer-sign">${esc(bookTitle(currentPlan))} BOOK</div>
+
             </section>
+
         `;
+
     }
+
+
 
     function renderFoodPage(plan, pageNumber) {
+
         const restaurants = plan.recommended_restaurants || [];
+
         if (!settings.showFood || !restaurants.length) return "";
 
+
+
         return `
-            <section class="book-page" data-page="${String(pageNumber).padStart(2,"0")}">
+
+            <section class="book-page tb-food ${restaurants.length <= 4 ? 'tb-roomy' : ''}" data-page="${String(pageNumber).padStart(2,"0")}">
+
                 <div class="page-label">FOOD GUIDE</div>
-                <h2 class="page-title">Taste Chichibu.</h2>
+
+                <h2 class="page-title">Taste ${esc(bookRegions(currentPlan).length === 1 ? bookRegions(currentPlan)[0].replace(/^./, c => c.toUpperCase()) : "Saitama")}.</h2>
+
                 <p class="page-lead">
+
                     今回の旅行条件から選ばれたグルメ候補。旅程の流れや営業時間を確認しながら、立ち寄るお店を選べます。
+
                 </p>
 
+
+
                 <div class="food-grid">
+
                     ${restaurants.map(function (item,index) {
+
                         const genre = Array.isArray(item.genre)
+
                             ? item.genre.join("・")
+
                             : (item.genre || item.type || "GOURMET");
+
+
 
                         const mapUrl = itemMapUrl(item);
 
+
+
                         return `
+
                             <article class="food-card">
+
                                 <small>GOURMET ${String(index + 1).padStart(2,"0")}</small>
+
                                 <h3>${esc(item.name || "店舗名未設定")}</h3>
+
                                 <p>${esc(genre)}</p>
+
                                 ${item.area ? `<p style="margin-top:6px;">${esc(item.area)}</p>` : ""}
-                                ${mapUrl ? `<a class="map-link" href="${esc(mapUrl)}" target="_blank" rel="noopener noreferrer">MAP ↗</a>` : ""}
+                                ${item.description ? `<p class="tb-food-desc">${esc(item.description)}</p>` : ""}
+
+                                
+
                             </article>
+
                         `;
+
                     }).join("")}
+
                 </div>
 
-                <div class="footer-sign">CHICHIBU TRIP BOOK</div>
+
+
+                <div class="footer-sign">${esc(bookTitle(currentPlan))} BOOK</div>
+
             </section>
+
         `;
+
     }
 
+
+
     function renderHotelPage(plan, pageNumber) {
+
         const hotel = plan.hotel;
+
         if (!settings.showHotel || !hotel) return "";
+
+
 
         const mapUrl = itemMapUrl(hotel);
 
+
+
         return `
-            <section class="book-page" data-page="${String(pageNumber).padStart(2,"0")}">
+
+            <section class="book-page tb-stay" data-page="${String(pageNumber).padStart(2,"0")}">
+
                 <div class="page-label">STAY</div>
+
                 <h2 class="page-title">A place to rest.</h2>
+
                 <p class="page-lead">
+
                     旅の一日を締めくくる宿泊施設。保存された旅行プランの宿泊情報を、そのまましおりにまとめています。
+
                 </p>
+
+
 
                 <div class="stay-card">
+
                     <small>SELECTED HOTEL</small>
+
                     <h3>${esc(hotel.name || "宿泊施設")}</h3>
+
                     <p>${esc(hotel.description || hotel.recommendation_reason || "")}</p>
 
+
+
+                    ${hotel.area ? `<p class="tb-hotel-area">${esc(hotel.area)}</p>` : ""}
                     ${hotel.address ? `<p style="margin-top:15px;">${esc(hotel.address)}</p>` : ""}
 
-                    ${mapUrl ? `
-                        <a class="map-link" style="color:#fff;" href="${esc(mapUrl)}" target="_blank" rel="noopener noreferrer">
-                            GOOGLE MAPS ↗
-                        </a>
-                    ` : ""}
+
+
+                    
+
                 </div>
+
+
 
                 <div class="facts-grid">
+
                     ${fact("TRIP BUDGET", plan.total_budget ? Number(plan.total_budget).toLocaleString("ja-JP") + "円" : "—")}
+
                     ${fact("HOTEL", plan.total_price ? Number(plan.total_price).toLocaleString("ja-JP") + "円" : "—")}
+
                     ${fact("HOTEL RATIO", plan.budget_ratio !== undefined ? plan.budget_ratio + "%" : "—")}
+
                 </div>
 
-                <div class="footer-sign">CHICHIBU TRIP BOOK</div>
+
+
+                <div class="tb-stay-memo"><h3>宿泊メモ</h3><p>チェックイン予定・予約番号・翌日の出発時間など</p><div class="tb-memo-lines" aria-hidden="true"><div></div><div></div><div></div></div></div>
+
+                <div class="footer-sign">${esc(bookTitle(currentPlan))} BOOK</div>
+
             </section>
+
         `;
+
     }
+
+
 
     function renderChecklistPage(pageNumber) {
+
         if (!settings.showChecklist && !settings.showMemo) return "";
 
+
+
         return `
+
             <section class="book-page" data-page="${String(pageNumber).padStart(2,"0")}">
+
                 <div class="page-label">BEFORE THE TRIP</div>
+
                 <h2 class="page-title">Ready to go.</h2>
+
                 <p class="page-lead">
+
                     出発前の最終確認と、自分たちだけの旅行メモ。
+
                 </p>
 
+
+
                 ${settings.showChecklist ? `
+
                     <div class="rule"></div>
+
                     <div class="page-label">PACKING CHECKLIST</div>
+
                     <div class="checklist">
+
                         ${DEFAULT_CHECKLIST.map(function (item) {
+
                             return `
+
                                 <div class="check-item">
+
                                     <span class="check-box"></span>
+
                                     <span>${esc(item)}</span>
+
                                 </div>
+
                             `;
+
                         }).join("")}
+
                     </div>
+
                 ` : ""}
+
+
 
                 ${settings.showMemo ? `
+
                     <div style="margin-top:42px;" class="page-label">MY TRIP MEMO</div>
+
                     <div class="memo-paper">${esc(settings.memo || "ここに旅行のメモを書いておけます。")}</div>
+
                 ` : ""}
 
-                <div class="footer-sign">CHICHIBU TRIP BOOK</div>
+
+
+                <div class="footer-sign">${esc(bookTitle(currentPlan))} BOOK</div>
+
             </section>
+
         `;
+
     }
 
+
+
     function renderPreview() {
+
         if (!currentPlan) return;
 
+
+
         pullControls();
+
+
 
         const palette = PALETTES[settings.palette] || PALETTES.forest;
 
+
+
         refs.preview.className =
+
             "book template-" + settings.template;
 
+
+
         refs.preview.style.setProperty("--accent", palette.accent);
+
         refs.preview.style.setProperty("--accent-soft", palette.soft);
 
+
+
         const cover = settings.coverImage || firstImage(currentPlan);
+
         const coverStyle = cover
+
             ? `style="background-image:linear-gradient(180deg,rgba(15,34,28,.08),rgba(15,34,28,.74)),url('${esc(cover)}');"`
+
             : "";
 
+
+
         let pageNumber = 2;
+
         let pages = "";
 
+
+
         if (settings.showSummary) {
+
             pages += renderSummaryPage(currentPlan);
+
             pageNumber++;
+
         }
+
+
 
         const dayGroups = [
+
             currentPlan.day1 || [],
+
             currentPlan.day2 || [],
+
             currentPlan.day3 || []
+
         ];
 
+
+
         dayGroups.forEach(function (items,index) {
-            if (!items.length) return;
-            pages += renderDayPage(items,index + 1,currentPlan,pageNumber);
-            pageNumber++;
+
+            if (!items.length && !dailyStayHotel(currentPlan, index + 1, items)) return;
+
+            // TRIP_BOOK_ALL_SPOTS_V1
+            const allItems = Array.isArray(items) ? items : [];
+            // Keep at most two sightseeing cards on each physical page.
+            // A continuation is still part of the same travel day.
+            const pageSize = 2;
+            for (let offset = 0; offset < Math.max(1, allItems.length); offset += pageSize) {
+                const chunk = allItems.slice(offset, offset + pageSize);
+                const last = offset + pageSize >= allItems.length;
+                const html = renderDayPage(chunk, index + 1, currentPlan, pageNumber, {offset, last});
+                if (html) { pages += html; pageNumber++; }
+            }
+
         });
 
+
+
         if (settings.showFood && (currentPlan.recommended_restaurants || []).length) {
+
             pages += renderFoodPage(currentPlan,pageNumber);
+
             pageNumber++;
+
         }
+
+
 
         if (settings.showHotel && currentPlan.hotel) {
+
             pages += renderHotelPage(currentPlan,pageNumber);
+
             pageNumber++;
+
         }
+
+
 
         if (settings.showChecklist || settings.showMemo) {
+
             pages += renderChecklistPage(pageNumber);
+
         }
 
+
+
         refs.preview.innerHTML = `
+
             <section class="book-page cover-page" data-page="01">
+
                 <div class="cover-image" ${coverStyle}></div>
+
                 <div class="cover-grid"></div>
 
+
+
                 <div class="cover-content">
+
                     <div class="cover-top">
-                        <div class="cover-wordmark">CHICHIBU / SAITAMA</div>
+
+                        <div class="cover-wordmark">${esc(bookWordmark(currentPlan))}</div>
+
                         <div class="cover-number">01</div>
+
                     </div>
+
+
 
                     <div class="cover-main">
+
                         <div class="cover-kicker">MY PERSONAL TRAVEL BOOK</div>
+
                         <h1 class="cover-title">${esc(settings.title)}</h1>
+
                         <p class="cover-subtitle">${esc(settings.subtitle)}</p>
+
                     </div>
+
+
 
                     <div class="cover-bottom">
+
                         <div>
+
                             <div class="cover-date">${esc(shortDate(currentPlan.travel_date))}</div>
+
                         </div>
+
+
 
                         <div class="cover-meta">
+
                             ${esc(currentPlan.days || "")}<br>
+
                             ${esc(metaText(currentPlan))}<br>
+
                             ${esc(purposeText(currentPlan))}
+
                         </div>
+
                     </div>
+
                 </div>
+
             </section>
 
+
+
             ${pages}
+
         `;
+
     }
 
+
+
     function saveCurrentBook() {
+
         if (!currentPlan) return;
+
+
 
         pullControls();
 
+
+
         const books = readBooks();
+
         const now = new Date().toISOString();
 
+
+
         let book = currentBookId
+
             ? books.find(function (item) { return item.id === currentBookId; })
+
             : null;
 
+
+
         if (book) {
+
             book.sourcePlan = deepClone(currentPlan);
+
             book.settings = deepClone(settings);
+
             book.updatedAt = now;
+
         } else {
+
             currentBookId = "trip-book-" + Date.now() + "-" + Math.random().toString(36).slice(2,8);
 
+
+
             book = {
+
                 id: currentBookId,
+
                 createdAt: now,
+
                 updatedAt: now,
+
                 sourcePlan: deepClone(currentPlan),
+
                 settings: deepClone(settings)
+
             };
 
+
+
             books.unshift(book);
+
         }
+
+
 
         if (!writeBooks(books)) {
+
             refs.status.textContent = "保存できませんでした。ブラウザの保存容量を確認してください。";
+
             return;
+
         }
+
+
 
         refs.status.textContent = "✓ TRIP BOOKを保存しました。";
+
         renderLibrary();
 
+
+
         window.setTimeout(function () {
+
             refs.status.textContent = "";
+
         }, 2600);
+
     }
+
+
 
     async function downloadPng() {
-        if (!currentPlan) return;
-
-        refs.status.textContent = "PNGを作成しています…";
-
+        // TRIP_BOOK_PNG_ZIP_V2: normalize modern CSS colors in export clone.
+        if (!currentPlan || refs.png.disabled) return;
         const pages = Array.from(refs.preview.querySelectorAll(".book-page"));
-
-        try {
-            for (let i = 0; i < pages.length; i++) {
-                const canvas = await html2canvas(pages[i], {
-                    scale: 2,
-                    useCORS: true,
-                    backgroundColor: "#ffffff",
-                    logging: false
+        if (!pages.length) { refs.status.textContent = "保存するページがありません。"; return; }
+        refs.png.disabled = true;
+        const files = [];
+        const encoder = new TextEncoder();
+        const table = Uint32Array.from({length:256}, (_, i) => {
+            for (let j=0; j<8; j++) i = (i >>> 1) ^ ((i & 1) ? 0xedb88320 : 0);
+            return i >>> 0;
+        });
+        function crc32(bytes) {
+            let c = 0xffffffff;
+            for (const b of bytes) c = (c >>> 8) ^ table[(c ^ b) & 255];
+            return (c ^ 0xffffffff) >>> 0;
+        }
+        function zipStored(entries) {
+            const parts = [], central = [];
+            let offset = 0, centralSize = 0;
+            for (const entry of entries) {
+                const name = encoder.encode(entry.name), data = entry.data;
+                const crc = crc32(data);
+                const local = new Uint8Array(30), l = new DataView(local.buffer);
+                l.setUint32(0,0x04034b50,true); l.setUint16(4,20,true);
+                l.setUint16(6,0x800,true); l.setUint16(12,0x21,true);
+                l.setUint32(14,crc,true); l.setUint32(18,data.length,true);
+                l.setUint32(22,data.length,true); l.setUint16(26,name.length,true);
+                const header = new Uint8Array(46), h = new DataView(header.buffer);
+                h.setUint32(0,0x02014b50,true); h.setUint16(4,20,true); h.setUint16(6,20,true);
+                h.setUint16(8,0x800,true); h.setUint16(14,0x21,true);
+                h.setUint32(16,crc,true); h.setUint32(20,data.length,true);
+                h.setUint32(24,data.length,true); h.setUint16(28,name.length,true);
+                h.setUint32(42,offset,true);
+                parts.push(local,name,data); central.push(header,name);
+                offset += local.length + name.length + data.length;
+                centralSize += header.length + name.length;
+            }
+            const end = new Uint8Array(22), e = new DataView(end.buffer);
+            e.setUint32(0,0x06054b50,true); e.setUint16(8,entries.length,true);
+            e.setUint16(10,entries.length,true); e.setUint32(12,centralSize,true);
+            e.setUint32(16,offset,true);
+            return new Blob([...parts,...central,end], {type:"application/zip"});
+        }
+        // html2canvas 1.4.1 does not parse CSS color(srgb ...) generated by color-mix().
+        // Work on the cloned document only; do not alter preview, theme or print CSS.
+        function normalizeExportColors(doc) {
+            const book = doc.getElementById("tripBookPreview");
+            if (!book) throw new Error("Export preview not found");
+            const win = doc.defaultView;
+            const accent = win.getComputedStyle(book).getPropertyValue("--accent").trim() || "#274d3f";
+            function rgbHex(input) {
+                let v = input.trim().toLowerCase();
+                if (v === "white") v = "#ffffff";
+                if (v === "black") v = "#000000";
+                if (/^#[0-9a-f]{3}$/.test(v)) v = "#" + [...v.slice(1)].map(x=>x+x).join("");
+                if (!/^#[0-9a-f]{6}$/.test(v)) throw new Error("Unsupported theme color: " + input);
+                return [1,3,5].map(i=>parseInt(v.slice(i,i+2),16));
+            }
+            const a = rgbHex(accent);
+            for (const style of doc.querySelectorAll("style")) {
+                const old = style.textContent;
+                const next = old.replace(/color-mix\(\s*in\s+srgb\s*,\s*var\(--accent\)\s+([\d.]+)%\s*,\s*(#[0-9a-f]{3,6}|white|black)\s*\)/gi, (_,pct,base)=>{
+                    const b = rgbHex(base), w = Number(pct)/100;
+                    return "rgb(" + a.map((x,i)=>Math.round(x*w+b[i]*(1-w))).join(", ") + ")";
                 });
-
-                const link = document.createElement("a");
-                link.download =
-                    "chichibu-trip-book-" +
-                    String(i + 1).padStart(2,"0") +
-                    ".png";
-                link.href = canvas.toDataURL("image/png");
-                document.body.appendChild(link);
-                link.click();
-                link.remove();
-
-                await new Promise(function (resolve) {
-                    setTimeout(resolve, 180);
+                if (next !== old) style.textContent = next;
+            }
+            // Inline computed modern colors, including those produced by external styles
+            // and by pseudo-elements materialized by html2canvas's document cloner.
+            const ctx = doc.createElement("canvas").getContext("2d");
+            ctx.canvas.width = ctx.canvas.height = 1;
+            const modern = /\b(?:color|oklch|oklab|lch|lab)\([^()]*\)/gi;
+            function legacy(value) {
+                return value.replace(modern, token=>{
+                    if (!win.CSS.supports("color",token)) return token;
+                    ctx.clearRect(0,0,1,1);
+                    ctx.fillStyle = "#000000";
+                    ctx.fillStyle = token;
+                    ctx.fillRect(0,0,1,1);
+                    const [r,g,b,a] = ctx.getImageData(0,0,1,1).data;
+                    return "rgba("+[r,g,b,(a/255).toFixed(4)].join(", ")+")";
                 });
             }
-
-            refs.status.textContent = "✓ TRIP BOOKをPNGで保存しました。";
-        } catch (error) {
-            console.error("PNG保存エラー:", error);
-            refs.status.textContent = "PNG保存に失敗しました。表紙画像URLなどを確認してください。";
+            const props = ["color","background-color","background-image","border-top-color","border-right-color","border-bottom-color","border-left-color","outline-color","text-decoration-color","box-shadow","text-shadow","fill","stroke"];
+            for (const el of [book,...book.querySelectorAll("*")]) {
+                const cs = win.getComputedStyle(el);
+                for (const prop of props) {
+                    const before = cs.getPropertyValue(prop);
+                    const after = legacy(before);
+                    if (after !== before) el.style.setProperty(prop,after,"important");
+                }
+            }
         }
+        let pageNumber = 0;
+        try {
+            if (typeof window.html2canvas !== "function") throw new Error("html2canvas が読み込まれていません。通信状況を確認してください。");
+            if (document.fonts) await document.fonts.ready;
+            for (let i=0; i<pages.length; i++) {
+                pageNumber = i+1;
+                refs.status.textContent = `PNG作成中 ${i+1} / ${pages.length} ページ`;
+                const canvas = await html2canvas(pages[i], {
+                    scale:2, useCORS:true, allowTaint:false, backgroundColor:"#ffffff", logging:false,
+                    onclone:normalizeExportColors
+                });
+                const blob = await new Promise((resolve,reject) => canvas.toBlob(
+                    b => b ? resolve(b) : reject(new Error("PNG encoding failed")), "image/png"));
+                files.push({name:"trip-book-"+String(i+1).padStart(2,"0")+".png", data:new Uint8Array(await blob.arrayBuffer())});
+                canvas.width = canvas.height = 0;
+            }
+            const url = URL.createObjectURL(zipStored(files));
+            const link = document.createElement("a");
+            link.download = "trip-book-png.zip";
+            link.href = url;
+            document.body.appendChild(link); link.click(); link.remove();
+            setTimeout(() => URL.revokeObjectURL(url), 60000);
+            refs.status.textContent = `全${files.length}ページのPNGをZIPにまとめました。ダウンロードを確認してください。`;
+        } catch (error) {
+            console.error("PNG保存エラー:",error);
+            refs.status.textContent = `PNG保存に失敗しました（${pageNumber ? pageNumber+"ページ目" : "準備中"}）：${error && error.message ? error.message : String(error)}`;
+        } finally { refs.png.disabled = false; }
     }
 
+
+
     document.querySelectorAll(".template-button").forEach(function (button) {
+
         button.addEventListener("click", function () {
+
             settings.template = button.dataset.template || "editorial";
+
             syncControls();
+
             renderPreview();
+
         });
+
     });
+
+
 
     document.querySelectorAll(".swatch").forEach(function (button) {
+
         button.addEventListener("click", function () {
+
             settings.palette = button.dataset.palette || "forest";
+
             syncControls();
+
             renderPreview();
+
         });
+
     });
+
+
 
     [
+
         refs.title,
+
         refs.subtitle,
-        refs.cover,
+
+
         refs.summary,
+
         refs.food,
+
         refs.hotel,
+
         refs.checklist,
+
         refs.memoToggle,
+
         refs.memo
+
     ].forEach(function (element) {
+
         element.addEventListener("input", renderPreview);
+
         element.addEventListener("change", renderPreview);
+
     });
+
+
 
     refs.save.addEventListener("click", saveCurrentBook);
+
     refs.png.addEventListener("click", downloadPng);
+
     refs.print.addEventListener("click", function () {
+
         window.print();
+
     });
+
     refs.back.addEventListener("click", showLibrary);
 
+
+
     window.addEventListener("storage", function (event) {
+
         if (event.key === BOOKS_KEY) renderLibrary();
+
         if (event.key === HISTORY_KEY) renderHistoryPicker();
+
     });
 
+
+
+    // TRIP_BOOK_FRESH_HANDOFF_V2
+    const freshToken = new URLSearchParams(window.location.search).get("fresh");
+    if (freshToken) {
+        try {
+            const fresh = safeParse(sessionStorage.getItem("tripBookFreshV2:" + freshToken), null);
+            if (!fresh || !fresh.sourcePlan || !Array.isArray(fresh.names)) throw new Error("新しい旅程データが見つかりません。結果画面から作り直してください。");
+            openStudio(fresh.sourcePlan, null);
+            const rendered = Array.from(refs.preview.querySelectorAll(".timeline-item .spot-title"), el => el.textContent.trim());
+            if (JSON.stringify(rendered) !== JSON.stringify(fresh.names)) {
+                throw new Error("結果画面 " + fresh.names.length + "件 / しおり " + rendered.length + "件。旅程が一致しません。");
+            }
+            const notice = document.createElement("p");
+            notice.textContent = "観光施設の反映：" + rendered.length + " / " + fresh.names.length + "件";
+            notice.style.cssText = "font-size:13px;font-weight:700;color:inherit;margin:8px 0;";
+            refs.preview.parentNode.insertBefore(notice, refs.preview);
+        } catch (error) {
+            showLibrary();
+            alert("しおりの確認エラー: " + error.message);
+        }
+        return;
+    }
     const draft = safeParse(localStorage.getItem(DRAFT_KEY), null);
 
+
+
     if (draft && draft.sourcePlan) {
+
         localStorage.removeItem(DRAFT_KEY);
+
+
 
         let draftBook = null;
 
+
+
         if (draft.bookId) {
+
             draftBook = readBooks().find(function (item) {
+
                 return item.id === draft.bookId;
+
             }) || null;
+
         }
 
+
+
         openStudio(draft.sourcePlan, draftBook);
+
     } else {
+
         showLibrary();
+
     }
+
 });
+
 </script>
 
+
+
 </body>
+
 </html>
+

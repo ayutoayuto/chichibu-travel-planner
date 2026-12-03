@@ -1,0 +1,156 @@
+
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport"
+      content="width=device-width, initial-scale=1">
+<title>{{ region.name }}の観光・歴史・文化</title>
+<link rel="stylesheet"
+      href="{{ url_for('static', filename='design_unified.css') }}">
+<link rel="stylesheet"
+      href="{{ url_for('static', filename='region_detail.css') }}">
+</head>
+
+<body class="region-detail-page">
+
+<header class="rd-header">
+    <a class="rd-brand" href="{{ home_url }}">
+        埼玉県南西部 宿泊観光プランナー
+    </a>
+    <a class="rd-back" href="{{ home_url }}">
+        地域選択に戻る
+    </a>
+</header>
+
+<main class="rd-container">
+
+<nav class="rd-breadcrumb">
+    <a href="{{ home_url }}">ホーム</a>
+    / {{ region.name }}の地域紹介
+</nav>
+
+<section class="rd-hero">
+    <div class="rd-region-label">
+        埼玉県・{{ region.city }}
+    </div>
+    <h1>{{ region.name }}の観光・歴史・文化</h1>
+    <h2>{{ region.subtitle }}</h2>
+    <p>{{ region.overview }}</p>
+    <a class="rd-primary" href="{{ plan_url }}">
+        {{ region.name }}の旅行プランを作成する
+    </a>
+</section>
+
+<nav class="rd-section-nav">
+    <a href="#history">歴史</a>
+    <a href="#culture">文化・祭り</a>
+    <a href="#spots">観光地</a>
+    <a href="#food">食文化</a>
+    <a href="#seasons">季節</a>
+    <a href="#access">アクセス</a>
+</nav>
+
+{% for section_id, heading, items in [
+    ('history', '地域の歴史', region.history),
+    ('culture', '伝統文化・祭り', region.culture),
+    ('food', '名物・食文化', region.food)
+] %}
+<section class="rd-section" id="{{ section_id }}">
+    <h2>{{ heading }}</h2>
+    {% for item in items %}
+    <article class="rd-article">
+        <h3>{{ item.title }}</h3>
+        <p>{{ item.text }}</p>
+    </article>
+    {% endfor %}
+</section>
+{% endfor %}
+
+<section class="rd-section" id="spots">
+    <h2>代表的な観光スポット</h2>
+    <div class="rd-spot-grid">
+        {% for spot in region.spots %}
+        <article class="rd-spot">
+            <span class="rd-category">
+                {{ spot.category }}
+            </span>
+            <h3>{{ spot.name }}</h3>
+            <p>{{ spot.text }}</p>
+        </article>
+        {% endfor %}
+    </div>
+</section>
+
+<section class="rd-section" id="seasons">
+    <h2>季節ごとの楽しみ方</h2>
+    <div class="rd-season-grid">
+        {% for season in region.seasons %}
+        <div class="rd-season">
+            <h3>{{ season.name }}</h3>
+            <p>{{ season.text }}</p>
+        </div>
+        {% endfor %}
+    </div>
+</section>
+
+<section class="rd-section" id="access">
+    <h2>交通アクセス</h2>
+    <ul class="rd-access-list">
+        {% for item in region.access %}
+        <li>{{ item }}</li>
+        {% endfor %}
+    </ul>
+    <p class="rd-notice">
+        営業時間やイベントの開催日は公式情報をご確認ください。
+    </p>
+</section>
+
+<section class="rd-section rd-sources">
+    <h2>公式観光情報・参考資料</h2>
+    <ul>
+        {% for item in region.sources %}
+        <li>
+            <a href="{{ item.url }}"
+               target="_blank"
+               rel="noopener noreferrer">
+                {{ item.name }}
+            </a>
+        </li>
+        {% endfor %}
+    </ul>
+</section>
+
+<section class="rd-bottom">
+    <h2>旅行プランを作成する</h2>
+    <p>希望する旅行条件を入力して、
+       自分に合った旅行プランを作成できます。</p>
+    <a class="rd-primary" href="{{ plan_url }}">
+        {{ region.name }}の旅行プランを作成
+    </a>
+    <a class="rd-secondary" href="{{ home_url }}">
+        地域選択に戻る
+    </a>
+</section>
+
+<section class="rd-other">
+    <h2>ほかの地域を見る</h2>
+    <div class="rd-other-grid">
+        {% for key, item in other_regions.items() %}
+        <a href="{{ url_for('region_detail', region_key=key) }}">
+            <strong>{{ item.name }}</strong>
+            <span>{{ item.subtitle }}</span>
+        </a>
+        {% endfor %}
+    </div>
+</section>
+
+</main>
+
+<footer class="rd-footer">
+    埼玉県南西部地域を対象とした
+    宿泊観光プラン作成支援システム
+</footer>
+
+</body>
+</html>

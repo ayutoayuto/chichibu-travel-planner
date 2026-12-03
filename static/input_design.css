@@ -1,0 +1,250 @@
+
+/* ==========================================
+   TRAVEL INPUT DESIGN V2
+   Single and multiple region support
+   ========================================== */
+
+@media screen {
+
+    body {
+        background: #f5f6f7 !important;
+        color: #333333;
+    }
+
+    /* All regional hero styles */
+
+    html body .hero,
+    html body.region-chichibu .hero,
+    html body.region-kawagoe .hero,
+    html body.region-hanno .hero,
+    html body.region-cross .hero,
+    html body[class*="region-"] .hero {
+
+        background: #e8f0eb !important;
+        background-image: none !important;
+
+        color: #263b32 !important;
+
+        min-height: 440px !important;
+        height: auto !important;
+
+        border-bottom: 1px solid #cddbd2 !important;
+
+        text-shadow: none !important;
+
+    }
+
+    /* Remove decorative background effects */
+
+    html body .hero::before,
+    html body .hero::after,
+    html body[class*="region-"] .hero::before,
+    html body[class*="region-"] .hero::after {
+
+        background: none !important;
+        box-shadow: none !important;
+        filter: none !important;
+
+    }
+
+    /* Main headings */
+
+    html body .hero h1,
+    html body .hero h1 span,
+    html body[class*="region-"] .hero h1,
+    html body[class*="region-"] .hero h1 span {
+
+        color: #263b32 !important;
+
+        font-size: clamp(32px, 4vw, 46px) !important;
+
+        font-weight: 600 !important;
+
+        line-height: 1.45 !important;
+
+        letter-spacing: normal !important;
+
+        text-shadow: none !important;
+
+        -webkit-text-fill-color: #263b32 !important;
+
+    }
+
+    /* Hero descriptions */
+
+    html body .hero p,
+    html body[class*="region-"] .hero p {
+
+        color: #40554a !important;
+
+        font-size: 17px !important;
+
+        line-height: 1.85 !important;
+
+        opacity: 1 !important;
+
+        text-shadow: none !important;
+
+    }
+
+    /* Small decorative headings */
+
+    html body .hero .eyebrow,
+    html body .hero [class*="eyebrow"],
+    html body .hero [class*="kicker"],
+    html body .hero [class*="subtitle"],
+    html body .hero [class*="label"],
+    html body .hero [class*="badge"] {
+
+        color: #315747 !important;
+
+        font-size: 15px !important;
+
+        font-weight: 600 !important;
+
+        letter-spacing: .025em !important;
+
+        opacity: 1 !important;
+
+        text-shadow: none !important;
+
+    }
+
+    /* Navigation buttons */
+
+    html body .hero .hero-nav-link,
+    html body[class*="region-"] .hero .hero-nav-link {
+
+        background: #ffffff !important;
+
+        color: #315747 !important;
+
+        border: 1px solid #b8ccc0 !important;
+
+        border-radius: 6px !important;
+
+        font-size: 15px !important;
+
+        min-height: 44px !important;
+
+        font-weight: 600 !important;
+
+        box-shadow: none !important;
+
+        backdrop-filter: none !important;
+
+        text-shadow: none !important;
+
+    }
+
+    html body .hero .hero-nav-link:hover {
+
+        background: #d5e5da !important;
+
+        border-color: #2e7059 !important;
+
+        color: #245b48 !important;
+
+        transform: none !important;
+
+    }
+
+    html body .hero .hero-nav-count {
+
+        background: #2e7059 !important;
+
+        color: #ffffff !important;
+
+    }
+
+    /* Introduction panels */
+
+    html body .intro,
+    html body .intro-card,
+    html body .intro-panel,
+    html body .intro-section {
+
+        background: #ffffff !important;
+
+        border-color: #d9dfe0 !important;
+
+        box-shadow: 0 2px 8px
+            rgba(0,0,0,.05) !important;
+
+    }
+
+    html body .intro h2,
+    html body .intro-card h2,
+    html body .intro-panel h2 {
+
+        color: #263b32 !important;
+
+        font-size: 26px !important;
+
+    }
+
+    html body .intro p,
+    html body .intro-card p,
+    html body .intro-panel p {
+
+        color: #444444 !important;
+
+        font-size: 16px !important;
+
+        line-height: 1.9 !important;
+
+    }
+
+    /* Input controls */
+
+    form label {
+
+        font-size: 16px;
+
+    }
+
+    form select,
+    form textarea,
+    form input[type="text"],
+    form input[type="number"],
+    form input[type="date"] {
+
+        font-size: 16px !important;
+
+    }
+
+    /* Mobile */
+
+    @media (max-width: 700px) {
+
+        html body .hero,
+        html body[class*="region-"] .hero {
+
+            min-height: 360px !important;
+
+        }
+
+        html body .hero h1,
+        html body .hero h1 span,
+        html body[class*="region-"] .hero h1,
+        html body[class*="region-"] .hero h1 span {
+
+            font-size: 30px !important;
+
+        }
+
+        html body .hero p {
+
+            font-size: 16px !important;
+
+        }
+
+        html body .hero .hero-nav-link {
+
+            font-size: 13px !important;
+
+        }
+
+    }
+
+}

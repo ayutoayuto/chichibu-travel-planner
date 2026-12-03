@@ -215,6 +215,55 @@ document.addEventListener(
         let currentFilter =
             "all";
 
+        /* MANUAL_REGION_FILTER_V1 */
+
+        let currentRegionFilter = "all";
+
+        const manualRegionNames = {
+            chichibu: "秩父",
+            kawagoe: "川越",
+            hanno: "飯能"
+        };
+
+        function getFacilityRegion(item) {
+
+            const code = String(
+                item.facility_region || ""
+            ).trim().toLowerCase();
+
+            return Object.prototype.hasOwnProperty.call(
+                manualRegionNames, code
+            ) ? code : "";
+        }
+
+        function getFacilityRegionName(item) {
+
+            return manualRegionNames[
+                getFacilityRegion(item)
+            ] || "";
+        }
+
+        function getFacilityAreaLabel(item) {
+
+            const region = getFacilityRegionName(item);
+
+            const area = String(
+                item.area || ""
+            ).trim();
+
+            if (!region) return area;
+
+            if (!area) return region;
+
+            if (area.startsWith(region)) {
+                return area;
+            }
+
+            return region + "エリア ／ " + area;
+        }
+
+
+
 
         let editingId =
             null;
@@ -967,6 +1016,17 @@ document.addEventListener(
                     ) {
 
                         if (
+                            currentRegionFilter !== "all"
+                            &&
+                            getFacilityRegion(item)
+                            !== currentRegionFilter
+                        ) {
+                            return false;
+                        }
+
+
+
+                        if (
                             currentFilter
                             ===
                             "favorite"
@@ -1014,6 +1074,7 @@ document.addEventListener(
                         const searchable =
                             [
 
+                                getFacilityRegionName(item),
                                 item.name,
 
                                 item.area,
@@ -1149,11 +1210,7 @@ document.addEventListener(
 
                         '<div class="facility-area">'
                         +
-                        escapeHtml(
-                            item.area
-                            ||
-                            ""
-                        )
+                        escapeHtml(getFacilityAreaLabel(item))
                         +
                         '</div>'
 
@@ -2799,7 +2856,7 @@ document.addEventListener(
                     title:
                         state.title
                         ||
-                        "自分で作った秩父旅行",
+                        "自分で作った埼玉県南西部の旅",
 
                     savedAt:
                         createdAt
@@ -3295,6 +3352,82 @@ document.addEventListener(
         /* =====================================================
            EVENTS
         ====================================================== */
+
+        
+
+        const manualRegionTabs =
+            document.getElementById("manualRegionTabs");
+
+        if (manualRegionTabs) {
+
+            const regionCounts = {
+                all: allFacilities.length,
+                chichibu: 0,
+                kawagoe: 0,
+                hanno: 0
+            };
+
+            allFacilities.forEach(item => {
+
+                const code = getFacilityRegion(item);
+
+                if (code) {
+                    regionCounts[code] += 1;
+                }
+            });
+
+            manualRegionTabs.querySelectorAll(
+                "[data-region-count]"
+            ).forEach(element => {
+
+                const code = element.dataset.regionCount;
+
+                element.textContent =
+                    String(regionCounts[code] || 0);
+
+            });
+
+            manualRegionTabs.addEventListener(
+                "click",
+                event => {
+
+                    const button = event.target.closest(
+                        "button[data-region-filter]"
+                    );
+
+                    if (!button) return;
+
+                    currentRegionFilter =
+                        button.dataset.regionFilter;
+
+                    manualRegionTabs.querySelectorAll(
+                        "button"
+                    ).forEach(item => {
+
+                        const active = item === button;
+
+                        item.classList.toggle(
+                            "active", active
+                        );
+
+                        item.setAttribute(
+                            "aria-pressed",
+                            String(active)
+                        );
+
+                    });
+
+                    renderFacilities();
+
+                    refs.grid.scrollTop = 0;
+
+                    if (refs.grid.parentElement) {
+                        refs.grid.parentElement.scrollTop = 0;
+                    }
+                }
+            );
+        }
+
 
         refs.filterTabs.addEventListener(
             "click",

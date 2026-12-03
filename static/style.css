@@ -108,16 +108,14 @@ header h1 {
     margin: 0 0 20px;
 
     font-family:
-        Georgia,
-        "Times New Roman",
-        serif;
+        "Noto Sans JP", Meiryo, "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
 
     font-size:
         clamp(42px, 7vw, 82px);
 
     font-weight: 400;
 
-    letter-spacing: 5px;
+    letter-spacing:0.03em;
 
     line-height: 1.15;
 
@@ -139,11 +137,11 @@ header h1::before {
         "Yu Gothic",
         sans-serif;
 
-    font-size: 10px;
+    font-size:14px;
 
     font-weight: bold;
 
-    letter-spacing: 5px;
+    letter-spacing:0.03em;
 }
 
 
@@ -186,7 +184,7 @@ main {
 section {
     position: relative;
 
-    background: #fffdf8;
+    background: #ffffff;
 
     padding: 45px 50px;
 
@@ -232,9 +230,7 @@ h2 {
     border-bottom: 1px solid #ddd8ca;
 
     font-family:
-        Georgia,
-        "Times New Roman",
-        serif;
+        "Noto Sans JP", Meiryo, "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
 
     font-size: 28px;
 
@@ -261,9 +257,7 @@ h2::after {
 
 h3 {
     font-family:
-        Georgia,
-        "Times New Roman",
-        serif;
+        "Noto Sans JP", Meiryo, "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
 
     font-weight: 400;
 
@@ -282,7 +276,7 @@ label {
 
     color: #30483e;
 
-    font-size: 13px;
+    font-size:14px;
 
     font-weight: bold;
 
@@ -382,9 +376,7 @@ select:focus {
     color: #344a40;
 
     font-family:
-        Georgia,
-        "Yu Gothic",
-        serif;
+        "Noto Sans JP", Meiryo, "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
 
     font-size: 17px;
 
@@ -407,10 +399,9 @@ select:focus {
     color: #ad955e;
 
     font-family:
-        Georgia,
-        serif;
+        "Noto Sans JP", Meiryo, "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
 
-    font-size: 11px;
+    font-size:14px;
 }
 
 
@@ -491,7 +482,7 @@ select:focus {
 
     font-family: Arial, sans-serif;
 
-    font-size: 12px;
+    font-size:14px;
 }
 
 
@@ -648,7 +639,7 @@ button:hover::after {
 
     color: #68746e;
 
-    font-size: 13px;
+    font-size:14px;
 
     line-height: 1.9;
 }
@@ -670,15 +661,13 @@ button:hover::after {
     text-align: center;
 
     font-family:
-        Georgia,
-        "Times New Roman",
-        serif;
+        "Noto Sans JP", Meiryo, "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
 
     font-size: 42px;
 
     font-weight: 400;
 
-    letter-spacing: 2px;
+    letter-spacing:0.03em;
 
     box-shadow:
         0 15px 35px rgba(29,60,48,.16);
@@ -698,9 +687,9 @@ button:hover::after {
         "Yu Gothic",
         sans-serif;
 
-    font-size: 9px;
+    font-size:14px;
 
-    letter-spacing: 4px;
+    letter-spacing:0.03em;
 }
 
 
@@ -733,7 +722,7 @@ button:hover::after {
 
     text-decoration: none;
 
-    font-size: 13px;
+    font-size:14px;
 
     font-weight: bold;
 
@@ -825,7 +814,7 @@ section > p strong {
     header h1 {
         font-size: 48px;
 
-        letter-spacing: 2px;
+        letter-spacing:0.03em;
     }
 
 
@@ -869,14 +858,14 @@ section > p strong {
 
 
     header h1::before {
-        font-size: 8px;
+        font-size:14px;
 
-        letter-spacing: 3px;
+        letter-spacing:0.03em;
     }
 
 
     header p {
-        font-size: 12px;
+        font-size:14px;
     }
 
 
@@ -935,15 +924,13 @@ footer {
 
 footer strong {
     font-family:
-        Georgia,
-        "Times New Roman",
-        serif;
+        "Noto Sans JP", Meiryo, "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
 
     font-size: 30px;
 
     font-weight: 400;
 
-    letter-spacing: 8px;
+    letter-spacing:0.03em;
 }
 
 
@@ -952,16 +939,16 @@ footer p {
 
     color: #cdbb86;
 
-    font-size: 8px;
+    font-size:14px;
 
-    letter-spacing: 4px;
+    letter-spacing:0.03em;
 }
 
 
 footer small {
     color: rgba(255,255,255,.32);
 
-    font-size: 9px;
+    font-size:14px;
 }
 
 
@@ -1107,7 +1094,7 @@ iframe {
         Meiryo,
         sans-serif !important;
 
-    font-size: 12px !important;
+    font-size:14px !important;
     font-weight: 700 !important;
     line-height: 1 !important;
     letter-spacing: 0 !important;
@@ -1149,7 +1136,7 @@ iframe {
 
         flex-basis: 38px !important;
 
-        font-size: 11px !important;
+        font-size:14px !important;
     }
 }
 
@@ -1192,8 +1179,8 @@ iframe {
 }
 
 .route-segment-place small {
-    font-size: 12px !important;
-    letter-spacing: .08em !important;
+    font-size:14px !important;
+    letter-spacing:0.03em !important;
     margin-bottom: 7px !important;
 }
 
@@ -1221,7 +1208,7 @@ iframe {
 
 .route-segment-link {
     margin-top: 8px !important;
-    font-size: 13px !important;
+    font-size:14px !important;
     line-height: 1.5 !important;
 }
 
@@ -1236,7 +1223,7 @@ iframe {
 
 .condition-card small,
 .route-summary-item small {
-    font-size: 13px !important;
+    font-size:14px !important;
 }
 
 .condition-card strong,
@@ -1246,7 +1233,7 @@ iframe {
 
 .day-spot-number,
 .hotel-info-label {
-    font-size: 13px !important;
+    font-size:14px !important;
 }
 
 .day-spot-info h3,
@@ -1267,7 +1254,7 @@ iframe {
 }
 
 .detail-item strong {
-    font-size: 13px !important;
+    font-size:14px !important;
 }
 
 .detail-item span {
@@ -1277,7 +1264,7 @@ iframe {
 
 .day-spot-recommendation-label,
 .hotel-long-reason-label {
-    font-size: 13px !important;
+    font-size:14px !important;
 }
 
 .day-spot-recommendation p,
@@ -1287,7 +1274,7 @@ iframe {
 }
 
 .recommend-score-label small {
-    font-size: 12px !important;
+    font-size:14px !important;
 }
 
 .recommend-score-label strong {
@@ -1447,7 +1434,7 @@ section.section > h2.section-title {
 .field-help {
     margin: 10px 0 0;
     color: #68746e;
-    font-size: 13px;
+    font-size:14px;
     line-height: 1.7;
 }
 
@@ -1457,7 +1444,7 @@ section.section > h2.section-title {
     padding: 18px 20px;
     border: 1px solid #d8d3c8;
     border-left: 4px solid #8e7749;
-    background: #fffdf8;
+    background: #ffffff;
     color: #344a40;
 }
 
@@ -1474,7 +1461,7 @@ section.section > h2.section-title {
 
 .home-route-notice li {
     margin: 4px 0;
-    font-size: 13px;
+    font-size:14px;
     line-height: 1.7;
 }
 
@@ -1483,7 +1470,7 @@ section.section > h2.section-title {
     padding: 16px 18px;
     border: 1px solid #ddd8ca;
     border-left: 4px solid #8e7749;
-    background: #fffdf8;
+    background: #ffffff;
     color: #344a40;
 }
 
