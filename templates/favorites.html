@@ -472,6 +472,20 @@
     .facility-review-dialog{box-sizing:border-box;width:min(560px,calc(100% - 24px));max-height:88vh;overflow:auto;border:1px solid #d9dfe0;border-radius:12px;padding:22px;color:#2e7059;background:#ffffff;box-shadow:0 10px 45px #0003;position:fixed;margin:auto;inset:0;font-family:inherit}.facility-review-dialog::backdrop{background:#182c25a0}.facility-review-dialog h2{font-size:22px;margin:8px 32px 8px 0;overflow-wrap:anywhere}.facility-review-dialog p{margin:8px 0;line-height:1.65}.facility-review-close{float:right;border:1px solid #d9dfe0;border-radius:6px;padding:5px 10px;background:white;color:#2e7059;cursor:pointer}.facility-review-list{list-style:none;padding:0;margin:12px 0;max-height:230px;overflow:auto}.facility-review-list li{border-top:1px solid #e5e0d6;padding:10px 0;overflow-wrap:anywhere;white-space:pre-wrap}.facility-review-stars{color:#8a6d36;font-size:19px;letter-spacing:1px}.facility-review-dialog label{display:block;margin-top:10px;font-size:14px;font-weight:600}.facility-review-dialog input:not([type=radio]),.facility-review-dialog textarea{box-sizing:border-box;width:100%;padding:9px;border:1px solid #b7c5b9;border-radius:5px;background:white;color:#2e7059;font:inherit}.facility-review-dialog fieldset{border:0;padding:0;margin:10px 0}.facility-review-rating{display:flex;gap:8px;flex-wrap:wrap}.facility-review-rating label{display:flex;align-items:center;gap:3px;margin:4px 0;cursor:pointer;font-size:16px}.facility-review-submit{background:#2e7059;color:white;border:0;border-radius:6px;padding:11px 18px;font:inherit;cursor:pointer;margin-top:10px}.facility-review-submit:disabled{opacity:.55;cursor:wait}.facility-review-status{font-size:14px;color:#6d5c36}.facility-review-status[data-error=true]{color:#9b2626}@media(max-width:600px){.facility-review-dialog{padding:16px}}@media print{.facility-review-dialog{display:none!important}}
 .facility-review-dialog .facility-review-submit{min-height:42px}.facility-review-dialog .facility-review-close:focus-visible,.facility-review-dialog .facility-review-submit:focus-visible{outline:2px solid #48795b;outline-offset:3px}.favorite-action.review{color:#6d5c36}.favorite-action.review:hover{color:#fff}.favorite-review-intro{font-size:14px;line-height:1.8;color:#65716b;margin:0 0 30px;}
 
+/* STEP3_REVIEW_LAYOUT */
+.facility-review-dialog{width:min(760px,calc(100% - 24px));max-height:88vh}
+.facility-review-dialog .facility-review-list{max-height:none;overflow:visible;margin:12px 0 0}
+.facility-review-dialog .facility-review-list li{padding:14px 4px}
+.facility-review-dialog .facility-review-list li p{font-size:15px;line-height:1.85;color:#35453d}
+.facility-review-dialog .facility-review-list small{color:#65716b;font-size:12px}
+.facility-review-dialog #facilityReviewSummary{font-size:15px}
+.facility-review-compose{border:1px solid #d9dfe0;border-radius:8px;padding:0 12px;margin:12px 0;background:#f8faf8}
+.facility-review-compose summary{cursor:pointer;padding:12px 0;font-weight:600;color:#2e7059}
+.facility-review-compose form{padding-bottom:12px}
+.favorite-review-entry{margin:8px 0 12px;align-self:flex-start}
+.favorite-review-entry.favorite-action.review{background:#edf3ef;border:1px solid #b7c5b9;color:#2e7059}
+.favorite-review-entry.favorite-action.review:hover{background:#2e7059;color:white}
+@media(max-width:600px){.facility-review-dialog .facility-review-list li p{font-size:14px}}
 </style>
 
 
@@ -574,7 +588,8 @@
   <button type="button" class="facility-review-close" id="facilityReviewClose" aria-label="閉じる">×</button>
   <h2 id="facilityReviewTitle">施設レビュー</h2>
   <p id="facilityReviewSummary" aria-live="polite">読み込み中…</p>
-  <ul id="facilityReviewList" class="facility-review-list"></ul>
+  <details id="facilityReviewCompose" class="facility-review-compose">
+    <summary>＋ 口コミを書く</summary>
   <form id="facilityReviewForm">
     <fieldset><legend>評価（5段階）</legend><div class="facility-review-rating">
       <label><input type="radio" name="rating" value="1" required>1★</label>
@@ -591,6 +606,8 @@
     <button class="facility-review-submit" type="submit">レビューを投稿</button>
     <p id="facilityReviewStatus" class="facility-review-status" role="status" aria-live="polite"></p>
   </form>
+  </details>
+  <ul id="facilityReviewList" class="facility-review-list"></ul>
 </dialog>
 
 <script id="favoriteCatalogData" type="application/json">{{ favorite_catalog | tojson }}</script>
@@ -643,9 +660,9 @@
        const banner=document.createElement('li');
        banner.style.cssText='background:#edf3ef;border:1px solid #c7d8cc;padding:12px;border-radius:8px;margin-top:12px;';
        const label=document.createElement('strong');
-       label.textContent=`ダミー口コミ（動作検証用） ${demo.count}件・サンプル平均 ${Number(demo.average_rating).toFixed(1)} / 5`;
+       label.textContent=`検証用レビュー ${demo.count}件・参考平均 ${Number(demo.average_rating).toFixed(1)} / 5`;
        const note=document.createElement('p');
-       note.textContent='以下は架空の評価・文章です。実際の利用者の口コミではなく、実際の施設評価には含まれません。';
+       note.textContent='以下は機能検証用のデータであり、実際の利用者の投稿・施設評価ではありません。';
        banner.append(label,note);list.append(banner);
        const more=document.createElement('button');more.type='button';more.className='favorite-action review';
        const moreRow=document.createElement('li');moreRow.append(more);let shown=0;
@@ -656,7 +673,7 @@
            head.className='facility-review-stars';head.textContent=stars(item.rating)+' '+item.nickname;
            p.textContent=item.comment;li.append(head,p);list.insertBefore(li,moreRow);
          }
-         more.textContent=`ダミー口コミをさらに表示（${shown}/${demo.count}件）`;
+         more.textContent=`口コミをさらに表示（${shown}/${demo.count}件）`;
          if(shown>=demo.reviews.length)moreRow.remove();
        }
        list.append(moreRow);more.addEventListener('click',showNextDemo);showNextDemo();
@@ -668,12 +685,12 @@
    if(posting)return;
    const target={facility_type:favorite.type,facility_name:favorite.name};
    if(!isSaved(target)){renderFavorites();return;}
-   trigger=button;current=target;const token=++version;form.reset();showStatus('');submit.disabled=false;
+   trigger=button;current=target;const token=++version;form.reset();showStatus('');submit.disabled=false;document.getElementById('facilityReviewCompose').open=false;dialog.scrollTop=0;
    document.getElementById('facilityReviewTitle').textContent=target.facility_name+' のレビュー';
-   if(!dialog.open)dialog.showModal();load(target,token);
+   if(!dialog.open)dialog.showModal();dialog.scrollTop=0;load(target,token);
  }
  function reviewButton(favorite){
-   const button=document.createElement('button');button.type='button';button.className='favorite-action review';button.textContent='☆ レビュー';
+   const button=document.createElement('button');button.type='button';button.className='favorite-action review favorite-review-entry';button.textContent='☆ 口コミを見る・書く';
    button.addEventListener('click',()=>openReview(favorite,button));return button;
  }
  function checkReviewFavorite(){if(current&&!isSaved(current)){submit.disabled=true;showStatus('お気に入りから解除されました。投稿するには再登録してください。',true);if(!posting&&dialog.open)dialog.close();}}
@@ -819,7 +836,9 @@
                 closeModal();
             });
             modalActions.appendChild(favoriteButton);
-            modalActions.appendChild(reviewButton(favorite));
+            const previousReviewEntry = modalTitle.parentElement.querySelector('.favorite-review-entry');
+            if(previousReviewEntry) previousReviewEntry.remove();
+            modalTitle.insertAdjacentElement('afterend', reviewButton(favorite));
 
             modal.classList.add("is-open");
             modal.setAttribute("aria-hidden", "false");
@@ -883,7 +902,6 @@
             });
 
             actions.appendChild(detailButton);
-            actions.appendChild(reviewButton(favorite));
             actions.appendChild(removeButton);
 
             if (item && item.map_url) {
@@ -898,6 +916,7 @@
 
             card.appendChild(type);
             card.appendChild(title);
+            card.appendChild(reviewButton(favorite));
             if (meta.textContent) {
                 card.appendChild(meta);
             }

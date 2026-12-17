@@ -12,7 +12,7 @@
     const information = {
 
         chichibu: {
-            name: "秩父",
+            name: "秩父地方",
             description: "自然・神社・伝統文化"
         },
 

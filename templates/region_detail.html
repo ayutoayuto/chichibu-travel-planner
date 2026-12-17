@@ -5,7 +5,7 @@
 <meta charset="UTF-8">
 <meta name="viewport"
       content="width=device-width, initial-scale=1">
-<title>{{ region.name }}の観光・歴史・文化</title>
+<title>{{ '秩父地方' if region_key == 'chichibu' else region.name }}の観光・歴史・文化</title>
 <link rel="stylesheet"
       href="{{ url_for('static', filename='design_unified.css') }}">
 <link rel="stylesheet"
@@ -27,18 +27,18 @@
 
 <nav class="rd-breadcrumb">
     <a href="{{ home_url }}">ホーム</a>
-    / {{ region.name }}の地域紹介
+    / {{ '秩父地方' if region_key == 'chichibu' else region.name }}の地域紹介
 </nav>
 
 <section class="rd-hero">
     <div class="rd-region-label">
-        埼玉県・{{ region.city }}
+        埼玉県・{{ '秩父市・横瀬町・皆野町・長瀞町・小鹿野町' if region_key == 'chichibu' else region.city }}
     </div>
-    <h1>{{ region.name }}の観光・歴史・文化</h1>
+    <h1>{{ '秩父地方' if region_key == 'chichibu' else region.name }}の観光・歴史・文化</h1>
     <h2>{{ region.subtitle }}</h2>
     <p>{{ region.overview }}</p>
     <a class="rd-primary" href="{{ plan_url }}">
-        {{ region.name }}の旅行プランを作成する
+        {{ '秩父地方' if region_key == 'chichibu' else region.name }}の旅行プランを作成する
     </a>
 </section>
 
@@ -126,7 +126,7 @@
     <p>希望する旅行条件を入力して、
        自分に合った旅行プランを作成できます。</p>
     <a class="rd-primary" href="{{ plan_url }}">
-        {{ region.name }}の旅行プランを作成
+        {{ '秩父地方' if region_key == 'chichibu' else region.name }}の旅行プランを作成
     </a>
     <a class="rd-secondary" href="{{ home_url }}">
         地域選択に戻る

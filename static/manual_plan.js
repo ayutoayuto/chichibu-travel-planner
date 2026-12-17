@@ -220,7 +220,7 @@ document.addEventListener(
         let currentRegionFilter = "all";
 
         const manualRegionNames = {
-            chichibu: "秩父",
+            chichibu: "秩父地方",
             kawagoe: "川越",
             hanno: "飯能"
         };

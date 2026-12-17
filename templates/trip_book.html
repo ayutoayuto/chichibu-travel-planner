@@ -3869,7 +3869,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
 
     function planRegionName(plan) {
-        const names = {chichibu:"秩父", kawagoe:"川越", hanno:"飯能"};
+        const names = {chichibu:"秩父地方", kawagoe:"川越", hanno:"飯能"};
         const codes = bookRegions(plan);
         return codes.length === 3 ? "埼玉県南西部" : (codes.length ? codes.map(c => names[c]).join("・") : "埼玉県南西部");
     }

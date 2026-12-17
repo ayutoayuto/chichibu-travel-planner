@@ -70,7 +70,7 @@
     );
 
     const names = {
-        chichibu: "秩父",
+        chichibu: "秩父地方",
         hanno: "飯能",
         kawagoe: "川越"
     };

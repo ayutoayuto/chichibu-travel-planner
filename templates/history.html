@@ -316,7 +316,7 @@
                 typeof plan.region_name === "string" &&
                 plan.region_name.trim()
             ) {
-                return plan.region_name.trim();
+                return plan.region_name.trim().split("・").map(n => n === "秩父" ? "秩父地方" : n).join("・");
             }
 
             if (
@@ -334,7 +334,7 @@
             }
 
             // 旧保存データは秩父版しか存在しなかったため秩父として扱う。
-            return "秩父";
+            return "秩父地方";
         }
 
 

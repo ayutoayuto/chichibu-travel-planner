@@ -6,7 +6,7 @@
         name="viewport"
         content="width=device-width, initial-scale=1.0"
     >
-    <title>{{ region_name }}旅行プランナー</title>
+    <title>{{ '秩父地方' if region_name == '秩父' else region_name }}旅行プランナー</title>
     <link
         rel="stylesheet"
         href="{{ url_for('static', filename='style.css') }}"
@@ -1545,7 +1545,7 @@
             </div>
 
             <h1>
-                {{ region_name }}を、<br>
+                {{ '秩父地方' if region_name == '秩父' else region_name }}を、<br>
                 <span>
                     もっと自分らしく。
                 </span>
@@ -1553,7 +1553,7 @@
 
             <p>
                 あなたの年齢や人数、予算、目的、移動の希望から<br>
-                あなただけの{{ region_name }}旅行プランを提案します。
+                あなただけの{{ '秩父地方' if region_name == '秩父' else region_name }}旅行プランを提案します。
             </p>
 
         </div>
@@ -1581,7 +1581,7 @@
             </h2>
 
             <p>
-                {{ region_name }}の観光地・宿泊施設・グルメ情報をもとに、
+                {{ '秩父地方' if region_name == '秩父' else region_name }}の観光地・宿泊施設・グルメ情報をもとに、
                 あなたの条件に合った旅行プランを作成します。
                 いくつかの条件を選択するだけで、
                 あなたの旅行スタイルに合ったプランを作成できます。
@@ -1604,7 +1604,7 @@
                     TRIP SETTINGS
                 </small>
 
-                <h2>
+                <h2 style="color: #FFFFFF !important;">
                     旅行条件を入力してください
                 </h2>
 
@@ -1618,7 +1618,7 @@
 <section class="cross-settings" aria-labelledby="cross-title">
  <h3 id="cross-title">選択した旅行地域</h3>
  {% if region_code == 'cross' %}<input type="hidden" name="area_mode" value="cross">{% for code in selected_regions %}<input type="hidden" name="target_regions" value="{{ code }}">{% endfor %}{% endif %}
- <p><strong>{{ selected_region_labels|join('・') }}</strong>（{{ selected_region_labels|length }}地域）</p>
+ <p><strong>{{ selected_region_labels|map('replace', '秩父', '秩父地方')|join('・') }}</strong>（{{ selected_region_labels|length }}地域）</p>
  <p>選択した地域から条件に合う施設を推薦します。<a href="{{ url_for('area_select', target_regions=selected_regions) }}">地域を選び直す →</a></p>
 </section>
 
@@ -1899,7 +1899,7 @@
                                 CAR ENTRY
                             </span>
 
-                            {{ region_name }}方面への入口
+                            {{ '秩父地方' if region_name == '秩父' else region_name }}方面への入口
 
                         </label>
 
@@ -1907,7 +1907,7 @@
                             name="arrival_detail"
                             id="carArrivalSelect"
                             required
-                            aria-label="{{ region_name }}方面への入口"
+                            aria-label="{{ '秩父地方' if region_name == '秩父' else region_name }}方面への入口"
                         >
 
                             {% for option in arrival_options %}
@@ -2038,7 +2038,7 @@
                             </small>
 
                             <h3 id="weatherForecastTitle">
-                                {{ region_name }}の7日間天気予報
+                                {{ '秩父地方' if region_name == '秩父' else region_name }}の7日間天気予報
                             </h3>
 
                         </div>
@@ -2285,7 +2285,7 @@
                         </small>
 
                         <p>
-                            {{ region_name }}旅行をはじめよう。
+                            {{ '秩父地方' if region_name == '秩父' else region_name }}旅行をはじめよう。
                         </p>
 
                     </div>
