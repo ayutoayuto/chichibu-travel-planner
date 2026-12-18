@@ -4,7 +4,7 @@ from pathlib import Path
 from functools import lru_cache
 import json
 
-@lru_cache(maxsize=1)
+
 def _load_demo_reviews():
     path = Path(__file__).resolve().parent / 'data' / 'demo_reviews.json'
     if not path.is_file():

@@ -1293,6 +1293,38 @@ document.addEventListener(
                     );
 
 
+
+                    // Shared review and official site actions.
+                    const extraActions = document.createElement("div");
+                    extraActions.className = "shared-facility-actions";
+                    const review = document.createElement("button");
+                    review.type = "button";
+                    review.className = "shared-facility-action";
+                    review.textContent = "口コミを見る";
+                    review.dataset.sharedReviewName = item.name;
+                    review.dataset.sharedReviewType = item.type;
+                    extraActions.appendChild(review);
+                    let official = null;
+                    try {
+                        const u = new URL(String(item.url || item.official_url || ""));
+                        if (u.protocol === "https:" || u.protocol === "http:") official = u.href;
+                    } catch (_) {}
+                    const website = document.createElement(official ? "a" : "button");
+                    website.className = "shared-facility-action";
+                    website.textContent = "公式サイト";
+                    if (official) {
+                        website.href = official;
+                        website.target = "_blank";
+                        website.rel = "noopener noreferrer";
+                    } else {
+                        website.type = "button";
+                        website.disabled = true;
+                        website.title = "公式サイトのURLは未登録です";
+                        website.setAttribute("aria-label", "公式サイト（URL未登録）");
+                    }
+                    extraActions.appendChild(website);
+                    card.appendChild(extraActions);
+
                     refs.grid.appendChild(
                         card
                     );

@@ -1001,5 +1001,320 @@
     });
 </script>
 
+
+<style id="unified-square-ui-v1">
+
+/* Navigation buttons */
+a.ui-square-nav,
+button.ui-square-nav {
+    background: #ffffff !important;
+    color: #23483b !important;
+    border: 1px solid #b9c6be !important;
+    border-radius: 4px !important;
+    box-shadow: none !important;
+    text-shadow: none !important;
+    opacity: 1 !important;
+    background-image: none !important;
+    transition: background-color .15s ease,
+                border-color .15s ease;
+}
+
+a.ui-square-nav:hover,
+button.ui-square-nav:hover {
+    background: #edf2ee !important;
+    color: #23483b !important;
+    border-color: #426f5d !important;
+}
+
+.ui-square-nav:focus-visible {
+    outline: 2px solid #426f5d !important;
+    outline-offset: 2px;
+}
+
+.ui-square-nav[aria-current="page"],
+.ui-square-nav.active {
+    background: #ffffff !important;
+    border-color: #23483b !important;
+}
+
+/* Cards and information panels */
+.ui-square-panel {
+    border-radius: 4px !important;
+}
+
+/* Small labels */
+.ui-square-label {
+    border-radius: 4px !important;
+}
+
+/* Existing form controls */
+input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="hidden"]):not([type="color"]),
+select,
+textarea {
+    border-radius: 4px !important;
+}
+
+/* Preserve button colors */
+button:not(.ui-square-nav),
+input[type="submit"],
+input[type="button"] {
+    border-radius: 4px !important;
+}
+
+</style>
+
+<script id="unified-square-ui-script-v1">
+(function () {
+
+    const navLabels = [
+        "\u304a\u6c17\u306b\u5165\u308a",
+        "\u65c5\u884c\u30d7\u30e9\u30f3\u5c65\u6b74",
+        "\u4f5c\u6210\u5c65\u6b74",
+        "\u65c5\u884c\u30d7\u30e9\u30f3\u306b\u623b\u308b",
+        "\u30d7\u30e9\u30f3\u4f5c\u6210\u65b9\u6cd5\u3092\u9078\u3076",
+        "TRIP BOOK",
+        "\u30db\u30fc\u30e0\u306b\u623b\u308b"
+    ];
+
+    function applyUnifiedStyle() {
+
+        document.querySelectorAll("a, button").forEach(function (el) {
+
+            const label = el.textContent
+                .replace(/\s+/g, " ")
+                .trim()
+                .toUpperCase();
+
+            const matched = navLabels.some(function (name) {
+                return label.startsWith(name.toUpperCase()) ||
+                       label.replace(/^[^A-Z\u3040-\u9fff]+/, "")
+                            .startsWith(name.toUpperCase());
+            });
+
+            if (matched && label.length < 55) {
+                el.classList.add("ui-square-nav");
+            }
+        });
+
+        const panelSelectors = [
+            ".card",
+            ".info-card",
+            ".favorite-card",
+            ".history-card",
+            ".empty-state",
+            ".empty-card",
+            ".form-card",
+            ".section-card",
+            ".facility-card",
+            ".plan-card",
+            ".trip-card",
+            ".manual-card"
+        ];
+
+        document.querySelectorAll(
+            panelSelectors.join(",")
+        ).forEach(function (el) {
+            el.classList.add("ui-square-panel");
+        });
+
+        document.querySelectorAll(
+            ".badge, .save-badge, .autosave-badge"
+        ).forEach(function (el) {
+            el.classList.add("ui-square-label");
+        });
+    }
+
+    function start() {
+        applyUnifiedStyle();
+
+        const observer = new MutationObserver(function (records) {
+            if (records.some(function (record) {
+                return record.addedNodes.length > 0;
+            })) {
+                applyUnifiedStyle();
+            }
+        });
+
+        observer.observe(document.body, {
+            childList: true,
+            subtree: true
+        });
+    }
+
+    if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", start);
+    } else {
+        start();
+    }
+
+})();
+</script>
+
+
+<style id="unified-horizontal-nav-v1">
+
+.ui-horizontal-nav {
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: wrap !important;
+    align-items: center !important;
+    justify-content: flex-end !important;
+    gap: 10px !important;
+    width: auto !important;
+    max-width: calc(100vw - 32px) !important;
+    height: auto !important;
+}
+
+.ui-horizontal-nav > .ui-square-nav {
+    position: static !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    flex: 0 0 auto !important;
+    width: auto !important;
+    min-height: 42px !important;
+    padding: 10px 16px !important;
+    margin: 0 !important;
+    white-space: nowrap !important;
+    border-radius: 4px !important;
+    background: #ffffff !important;
+    color: #23483b !important;
+    border: 1px solid #b9c6be !important;
+    box-shadow: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+}
+
+.ui-horizontal-nav > .ui-square-nav:hover {
+    background: #edf2ee !important;
+    border-color: #426f5d !important;
+}
+
+@media (max-width: 768px) {
+    .ui-horizontal-nav {
+        gap: 6px !important;
+        max-width: calc(100vw - 24px) !important;
+    }
+
+    .ui-horizontal-nav > .ui-square-nav {
+        font-size: 12px !important;
+        padding: 8px 10px !important;
+        min-height: 36px !important;
+    }
+}
+
+</style>
+
+<script id="unified-horizontal-nav-script-v1">
+(function () {
+
+    function applyHorizontalNav() {
+
+        const groups = new Set();
+
+        document.querySelectorAll(".ui-square-nav")
+            .forEach(function (button) {
+
+                const parent = button.parentElement;
+
+                if (!parent ||
+                    parent === document.body ||
+                    parent === document.documentElement) {
+                    return;
+                }
+
+                const children = Array.from(parent.children);
+
+                const buttons = children.filter(function (el) {
+                    return el.matches(".ui-square-nav");
+                });
+
+                if (buttons.length < 2) {
+                    return;
+                }
+
+                const safeGroup = children.every(function (el) {
+                    return el.matches(
+                        ".ui-square-nav, script, style"
+                    );
+                });
+
+                if (safeGroup) {
+                    groups.add(parent);
+                }
+
+            });
+
+        groups.forEach(function (group) {
+
+            group.classList.add("ui-horizontal-nav");
+
+            const position = getComputedStyle(group).position;
+
+            if (position === "fixed" ||
+                position === "absolute") {
+
+                group.style.setProperty(
+                    "top", "12px", "important"
+                );
+
+                group.style.setProperty(
+                    "right", "16px", "important"
+                );
+
+                group.style.setProperty(
+                    "left", "auto", "important"
+                );
+
+                group.style.setProperty(
+                    "bottom", "auto", "important"
+                );
+
+                group.style.setProperty(
+                    "transform", "none", "important"
+                );
+            }
+
+        });
+
+    }
+
+    function start() {
+
+        applyHorizontalNav();
+
+        let scheduled = false;
+
+        const observer = new MutationObserver(function () {
+
+            if (scheduled) return;
+
+            scheduled = true;
+
+            requestAnimationFrame(function () {
+                scheduled = false;
+                applyHorizontalNav();
+            });
+
+        });
+
+        observer.observe(document.body, {
+            childList: true,
+            subtree: true,
+            attributes: true,
+            attributeFilter: ["class"]
+        });
+
+    }
+
+    if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", start);
+    } else {
+        start();
+    }
+
+})();
+</script>
+
 </body>
 </html>

@@ -314,3 +314,104 @@
         margin-right: 0;
     }
 }
+
+/* Region guide: scoped exclusively to the 3 detail pages. */
+.region-detail-page {
+    --rd-ink: #333333;
+    --rd-green: #2e7059;
+    --rd-rule: #d9dfe0;
+    --rd-light: #f5f7f6;
+}
+.region-detail-page .rd-container {width:min(1160px,calc(100% - 56px));}
+.region-detail-page .rd-hero {padding:42px 44px;border-radius:4px;}
+.region-detail-page .rd-hero h1 {margin:12px 0 8px;font-size:clamp(28px,4vw,40px)!important;}
+.region-detail-page .rd-hero h2 {margin:6px 0 26px;}
+.region-detail-page .rd-lead {max-width:900px;}
+.region-detail-page .rd-lead p {margin:0 0 15px;}
+.region-detail-page .rd-hero-actions {display:flex;flex-wrap:wrap;gap:12px;margin-top:18px;}
+.region-detail-page .rd-hero-actions a {margin:0;border-radius:4px;}
+.region-detail-page .rd-section-nav {display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:8px;padding:12px;border-radius:4px;}
+.region-detail-page .rd-section-nav a {font-size:14px;min-width:0;padding:10px 4px;border:1px solid #d9dfe0;background:white;border-radius:4px;display:flex;align-items:center;justify-content:center;}
+.region-detail-page .rd-section-nav a:hover {background:#e8f2ed;}
+.region-detail-page .rd-section {border-radius:4px;padding:34px 36px;margin-bottom:22px;}
+.region-detail-page .rd-section > h2 {display:flex;gap:12px;align-items:baseline;flex-wrap:wrap;margin-bottom:20px;}
+.region-detail-page .rd-count {font-size:14px;font-weight:500;color:#59635e;}
+.region-detail-page .rd-section-intro {margin:0 0 22px;color:#59635e;}
+.region-detail-page .rd-area-list {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 26px;}
+.region-detail-page .rd-area-list article {border-bottom:1px solid #e4e7e5;padding:13px 0;}
+.region-detail-page .rd-area-list h3 {font-size:18px!important;margin-bottom:5px;color:#2e7059;}
+.region-detail-page .rd-area-list p {margin:0;font-size:15px;}
+.region-detail-page .rd-tour-grid {gap:16px;align-items:stretch;}
+.region-detail-page .rd-facility {min-width:0;display:flex;flex-direction:column;padding:22px;background:white;border:1px solid #d9dfe0;border-radius:4px;}
+.region-detail-page .rd-facility-meta {display:flex;align-items:center;flex-wrap:wrap;gap:6px 10px;min-height:27px;margin-bottom:8px;}
+.region-detail-page .rd-category {margin:0;font-size:12px;line-height:1.5;}
+.region-detail-page .rd-facility-area {font-size:13px;color:#59635e;}
+.region-detail-page .rd-facility h3 {font-size:19px!important;overflow-wrap:anywhere;margin-bottom:10px;}
+.region-detail-page .rd-facility p {font-size:15px;line-height:1.85;margin:0 0 14px;overflow-wrap:anywhere;}
+.region-detail-page .rd-card-actions {grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:auto;padding-top:10px;}
+.region-detail-page .rd-card-actions .shared-facility-action {font-size:14px;font-weight:500;white-space:normal;min-height:42px;width:100%;border-radius:4px;}
+.region-detail-page .rd-facility-info {margin:0 0 8px;border-top:1px solid #e4e7e5;font-size:14px;}
+.region-detail-page .rd-facility-info summary {cursor:pointer;color:#2e7059;padding:8px 0;font-weight:500;}
+.region-detail-page .rd-facility-info dl {margin:4px 0 8px;}
+.region-detail-page .rd-facility-info dt {font-weight:600;}
+.region-detail-page .rd-facility-info dd {margin:0 0 8px;overflow-wrap:anywhere;}
+.region-detail-page .rd-history-list {border-left:2px solid #cddfd4;margin:0 0 0 7px;padding-left:25px;}
+.region-detail-page .rd-history-list .rd-article {position:relative;padding-bottom:22px;margin-bottom:22px;}
+.region-detail-page .rd-history-list .rd-article::before {position:absolute;content:"";width:10px;height:10px;background:#2e7059;left:-31px;top:9px;}
+.region-detail-page .rd-history-list .rd-article:last-child {margin-bottom:0;padding-bottom:0;}
+.region-detail-page .rd-topic-list {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 30px;}
+.region-detail-page .rd-topic-list .rd-article {border-bottom:1px solid #e4e7e5;padding:0 0 18px;margin:0;}
+.region-detail-page .rd-topic-list h3,.region-detail-page .rd-history-list h3,.region-detail-page .rd-access-grid h3 {color:#2e7059;font-size:19px!important;}
+.region-detail-page .rd-season-grid {grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;}
+.region-detail-page .rd-season {border-radius:4px;padding:22px;}
+.region-detail-page .rd-season h3 {color:#2e7059;}
+.region-detail-page .rd-access-grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 28px;}
+.region-detail-page .rd-access-grid .rd-article {margin:0;padding:0 0 18px;border-bottom:1px solid #e4e7e5;}
+.region-detail-page .rd-facility-jump {display:block;border:1px solid #d9dfe0;padding:12px 16px;text-decoration:none;border-radius:4px;}
+.region-detail-page .rd-facility-jump:hover {background:#e8f2ed;}
+.region-detail-page .shared-region-group {border-bottom:1px solid #e4e7e5;padding:0 0 8px;}
+.region-detail-page .rd-registered-grid {grid-template-columns:repeat(2,minmax(0,1fr));}
+.region-detail-page .rd-registered-grid .rd-facility {padding:18px;}
+.region-detail-page .rd-sources ul {columns:2;column-gap:36px;}
+.region-detail-page .rd-sources li {break-inside:avoid;overflow-wrap:anywhere;font-size:14px;}
+.region-detail-page .rd-bottom,.region-detail-page .rd-other-grid a {border-radius:4px;}
+@media (max-width:900px) {
+    .region-detail-page .rd-section-nav {grid-template-columns:repeat(4,minmax(0,1fr));}
+}
+@media (max-width:700px) {
+    .region-detail-page .rd-container {width:calc(100% - 28px);padding-top:18px;}
+    .region-detail-page .rd-header {padding:14px 18px;gap:8px;}
+    .region-detail-page .rd-brand {font-size:15px;}
+    .region-detail-page .rd-hero,.region-detail-page .rd-section {padding:22px 18px;}
+    .region-detail-page .rd-section-nav {gap:6px;padding:8px;margin:16px 0;}
+    .region-detail-page .rd-section-nav a {font-size:12px;padding:9px 2px;}
+    .region-detail-page .rd-area-list,.region-detail-page .rd-tour-grid,.region-detail-page .rd-topic-list,.region-detail-page .rd-season-grid,.region-detail-page .rd-access-grid,.region-detail-page .rd-registered-grid {grid-template-columns:1fr;}
+    .region-detail-page .rd-facility {padding:17px;}
+    .region-detail-page .rd-history-list {padding-left:19px;}
+    .region-detail-page .rd-history-list .rd-article::before {left:-25px;}
+    .region-detail-page .rd-sources ul {columns:1;}
+}
+
+/* 地域選択に戻るボタンの統一 */
+.region-detail-page .rd-header .rd-back {
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+    background: #ffffff !important;
+    color: #23483b !important;
+    border: 1px solid #b9c6be !important;
+    border-radius: 4px !important;
+    padding: 10px 16px !important;
+    min-height: 42px;
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 600;
+    text-decoration: none !important;
+    box-shadow: none !important;
+}
+
+.region-detail-page .rd-header .rd-back:hover {
+    background: #edf2ee !important;
+    border-color: #426f5d !important;
+}
+

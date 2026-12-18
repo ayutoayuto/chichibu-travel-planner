@@ -2632,6 +2632,139 @@
 #tripBookPreview .tb-daily-stay p { font-size:13px; line-height:1.6; margin:4px 0; color:#34443b; }
 @media print { #tripBookPreview .tb-daily-stay { margin-top:16px; padding:12px 16px; -webkit-print-color-adjust:exact; print-color-adjust:exact; } }
 </style>
+
+<style id="TRIP_BOOK_PACKING_EDITOR_V1">
+#tbPackEditor { font-size:13px; }
+#tbPackEditor label { display:block; font-weight:600; margin:10px 0 5px; color:#34483e; }
+#tbPackEditor #tbPackProgress { margin:0 0 6px; color:#34483e; font-size:12px; font-weight:700; }
+#tbPackEditor .tb-pack-meter { height:5px; background:#e1e5df; margin-bottom:12px; }
+#tbPackEditor .tb-pack-meter span { display:block; height:100%; background:#274d3f; width:0; transition:width .15s ease; }
+#tbPackEditor #tbPackRows { max-height:330px; overflow:auto; padding:0 2px 0 0; }
+#tbPackEditor .tb-pack-row { display:grid; grid-template-columns:18px minmax(0,1fr) 38px; gap:5px; align-items:center; padding:4px 0; border-bottom:1px solid #e7e1d7; }
+#tbPackEditor input[type=checkbox] { width:16px; height:16px; margin:0; accent-color:#274d3f; }
+#tbPackEditor input[type=text], #tbPackEditor select { box-sizing:border-box; border:1px solid #c9c6bb; border-radius:3px; background:#fff; color:#293a31; padding:7px 5px; font:inherit; width:100%; min-width:0; }
+#tbPackEditor button { font:inherit; color:#274d3f; background:#fff; border:1px solid #b7c3ba; border-radius:3px; padding:7px 4px; cursor:pointer; min-height:34px; }
+#tbPackEditor button:hover { background:#edf2ee; }
+#tbPackEditor button:disabled { opacity:.5; cursor:default; }
+#tbPackEditor button:focus-visible, #tbPackEditor input:focus-visible, #tbPackEditor select:focus-visible { outline:2px solid #476f5a; outline-offset:2px; }
+#tbPackEditor #tbPackAddPreset, #tbPackEditor #tbPackReset { width:100%; margin-top:6px; }
+#tbPackEditor .tb-pack-add { display:grid; grid-template-columns:minmax(0,1fr) 48px; gap:5px; }
+#tbPackEditor .tb-pack-note, #tbPackEditor #tbPackMessage { font-size:11px; margin:8px 0 0; color:#515b54; line-height:1.5; }
+#tripBookPreview .tb-pack-count { font-size:13px; color:var(--book-ink); margin:6px 0 0; }
+#tripBookPreview .tb-pack-page .checklist { margin-top:20px; }
+#tripBookPreview .tb-pack-page .check-item { min-width:0; width:100%; text-align:left; font-family:inherit; font-size:14px; font-weight:400; line-height:1.45; background:transparent; color:inherit; border:0; border-bottom:1px solid #e7e1d7; border-radius:0; padding:0 0 9px; cursor:pointer; }
+#tripBookPreview .tb-pack-page .check-item:focus-visible { outline:2px solid var(--accent); outline-offset:2px; }
+#tripBookPreview .tb-pack-page .check-item span:last-child { min-width:0; overflow-wrap:anywhere; }
+#tripBookPreview .tb-pack-page .check-box { display:inline-flex; align-items:center; justify-content:center; color:var(--accent); font-size:15px; font-weight:700; line-height:1; background:transparent; }
+#tripBookPreview .tb-pack-page .tb-pack-empty { font-size:14px; color:var(--book-muted); }
+@media screen and (max-width:520px) {
+    #tbPackEditor #tbPackRows { max-height:360px; }
+    #tbPackEditor input[type=text], #tbPackEditor select { font-size:16px; }
+}
+@media print {
+    #tripBookPreview .tb-pack-page .check-item { break-inside:avoid; page-break-inside:avoid; }
+    #tripBookPreview .tb-pack-page .checklist { grid-template-columns:repeat(2,minmax(0,1fr)); }
+}
+</style>
+
+
+<style id="TRIP_BOOK_FULL_ROUTE_EDITOR_V1">
+#tbRouteEditor { font-size:13px; color:#34483e; }
+#tbRouteEditor summary { cursor:pointer; font-weight:700; margin-bottom:10px; }
+#tbRouteEditor label { display:block; font-size:12px; margin:7px 0 4px; }
+#tbRouteEditor input, #tbRouteEditor select, #tbRouteEditor textarea { box-sizing:border-box; font:inherit; width:100%; min-width:0; background:#fff; color:#293a31; border:1px solid #c9c6bb; border-radius:3px; padding:6px; }
+#tbRouteEditor textarea { min-height:50px; resize:vertical; }
+#tbRouteEditor button { font:inherit; background:#fff; color:#274d3f; border:1px solid #b7c3ba; border-radius:3px; padding:6px 4px; min-height:32px; cursor:pointer; }
+#tbRouteEditor button:hover { background:#edf2ee; }
+#tbRouteEditor button:disabled { opacity:.45; cursor:default; }
+#tbRouteEditor #tbRouteRows { max-height:430px; overflow:auto; padding-right:3px; }
+#tbRouteEditor .tb-route-row { border-top:1px solid #dedfd7; padding:9px 0; }
+#tbRouteEditor .tb-route-row-head { display:flex; align-items:center; justify-content:space-between; gap:3px; }
+#tbRouteEditor .tb-route-row-head strong { font-size:12px; min-width:0; overflow-wrap:anywhere; }
+#tbRouteEditor .tb-route-actions { display:flex; gap:3px; flex-shrink:0; }
+#tbRouteEditor .tb-route-actions button { min-width:30px; }
+#tbRouteEditor .tb-route-times { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:4px; }
+#tbRouteEditor .tb-route-add { display:grid; grid-template-columns:minmax(0,1fr) 44px; gap:5px; }
+#tbRouteEditor #tbRouteReset { margin-top:9px; width:100%; }
+#tbRouteEditor .tb-route-help,#tbRouteEditor #tbRouteMessage,#tbRouteEditor #tbRouteStatus { font-size:11px; line-height:1.5; margin:7px 0; color:#515b54; overflow-wrap:anywhere; }
+#tripBookPreview .tb-route-page .timeline { margin-top:28px; }
+#tripBookPreview .tb-route-page .timeline-item { padding-bottom:20px; }
+#tripBookPreview .tb-route-page .spot-title { overflow-wrap:anywhere; }
+#tripBookPreview .tb-route-page .tb-route-leg { font-size:13px; line-height:1.55; padding:8px 10px; margin:0 0 10px; border-left:2px solid var(--accent); color:var(--book-ink); background:var(--accent-soft); overflow-wrap:anywhere; }
+#tripBookPreview .tb-route-page .tb-route-leg-unknown { background:transparent; border-left:2px solid #b5ad9d; }
+#tripBookPreview .tb-route-page .tb-route-total { font-size:13px; line-height:1.6; display:flex; flex-wrap:wrap; column-gap:20px; row-gap:3px; margin-top:15px; color:var(--book-ink); }
+#tripBookPreview .tb-route-page .tb-route-note { font-size:13px; white-space:pre-wrap; overflow-wrap:anywhere; margin:9px 0 0; color:var(--book-ink); }
+#tripBookPreview .tb-route-page .tb-route-notice { font-size:12px; color:var(--book-muted); margin-top:8px; line-height:1.5; }
+@media screen and (max-width:520px) {
+    #tbRouteEditor input,#tbRouteEditor select,#tbRouteEditor textarea { font-size:16px; }
+    #tbRouteEditor .tb-route-times { grid-template-columns:minmax(0,1fr); }
+}
+@media print {
+    #tripBookPreview .tb-route-page .timeline-item { break-inside:avoid; page-break-inside:avoid; }
+}
+</style>
+
+
+<style id="TRIP_BOOK_ONE_DAY_ONE_PAGE_V1">
+
+#tripBookPreview .tb-route-page .timeline {
+    margin-top: 20px !important;
+}
+
+#tripBookPreview .tb-route-page .timeline-item {
+    padding-bottom: 12px !important;
+    gap: 12px !important;
+    grid-template-columns: 34px minmax(0,1fr) !important;
+}
+
+#tripBookPreview .tb-route-page .timeline::before {
+    left: 17px !important;
+}
+
+#tripBookPreview .tb-route-page .timeline-number {
+    width: 34px !important;
+    height: 34px !important;
+    font-size: 13px !important;
+}
+
+#tripBookPreview .tb-route-page .spot-title {
+    margin: 2px 0 4px !important;
+    font-size: 19px !important;
+    line-height: 1.35 !important;
+}
+
+#tripBookPreview .tb-route-page .spot-type {
+    font-size: 12px !important;
+}
+
+#tripBookPreview .tb-route-page .tb-route-leg {
+    margin: 0 0 5px !important;
+    padding: 4px 8px !important;
+    font-size: 12px !important;
+}
+
+#tripBookPreview .tb-route-page .spot-meta {
+    margin-top: 3px !important;
+    gap: 5px !important;
+}
+
+#tripBookPreview .tb-route-page .spot-meta span {
+    padding: 2px 6px !important;
+    font-size: 11px !important;
+}
+
+#tripBookPreview .tb-route-page .tb-route-note {
+    margin: 3px 0 0 !important;
+    font-size: 12px !important;
+    line-height: 1.5 !important;
+}
+
+#tripBookPreview .tb-route-page .timeline-item:last-child {
+    padding-bottom: 0 !important;
+}
+
+</style>
+
 </head>
 
 
@@ -3012,7 +3145,47 @@
 
 
 
-            <div class="control-group">
+            
+            
+            <div class="control-group" id="tbRouteEditor">
+                <div class="control-label">ITINERARY <span>日程編集</span></div>
+                <details open>
+                    <summary>訪問順・時刻・メモを編集</summary>
+                    <label for="tbRouteDay">編集する日</label>
+                    <select id="tbRouteDay"></select>
+                    <p id="tbRouteStatus" role="status"></p>
+                    <div id="tbRouteRows"></div>
+                    <label for="tbRouteNew">行き先を追加</label>
+                    <div class="tb-route-add">
+                        <input id="tbRouteNew" type="text" maxlength="120" placeholder="施設名・集合場所など">
+                        <button id="tbRouteAdd" type="button">追加</button>
+                    </div>
+                    <button id="tbRouteReset" type="button">この日の行程を元に戻す</button>
+                    <p class="tb-route-help">しおりだけを変更します。並べ替え・名前変更で新しく生じた区間は未計算になります。</p>
+                    <p id="tbRouteMessage" role="status"></p>
+                </details>
+            </div>
+
+            <div class="control-group" id="tbPackEditor">
+                <div class="control-label">PACKING LIST <span>持ち物編集</span></div>
+                <p id="tbPackProgress" aria-live="polite"></p>
+                <div class="tb-pack-meter" aria-hidden="true"><span id="tbPackMeter"></span></div>
+                <div id="tbPackRows"></div>
+                <label for="tbPackPreset">持ち物候補から追加</label>
+                <select id="tbPackPreset" aria-label="持ち物候補">
+                    <option value="">項目を選択</option>
+                </select>
+                <button type="button" id="tbPackAddPreset">選んだ持ち物を追加</button>
+                <label for="tbPackCustom">自由に追加</label>
+                <div class="tb-pack-add">
+                    <input type="text" id="tbPackCustom" maxlength="40" placeholder="持ち物の名前">
+                    <button type="button" id="tbPackAddCustom">追加</button>
+                </div>
+                <button type="button" id="tbPackReset">チェックをリセット</button>
+                <p class="tb-pack-note">名前は直接編集できます。保存ボタンでしおりと一緒に保存されます。</p>
+                <p id="tbPackMessage" role="status"></p>
+            </div>
+<div class="control-group">
 
                 <div class="control-label">
 
@@ -3144,6 +3317,419 @@ document.addEventListener("DOMContentLoaded", function () {
 
 
 
+
+
+    // Full route data is read-only; edits are saved in the book settings only.
+    let itineraryBase = [];
+    let routeEditDay = 0;
+    let routeUidCounter = 0;
+    const routeText = (value, limit=160) => Array.from(String(value == null ? "" : value)).slice(0,limit).join("");
+    const routeName = value => typeof value==="object" && value ? String(value.name || "").trim() : String(value || "").trim();
+    const validClock = value => /^([01]\d|2[0-3]):[0-5]\d$/.test(String(value || "")) ? String(value) : "";
+    function routeDayCount(plan) {
+        return Math.max(plan.days==="2泊3日"?3:plan.days==="1泊2日"?2:1,
+            [1,2,3].filter(i=>Array.isArray(plan["day"+i]) && plan["day"+i].length).reduce((a,b)=>Math.max(a,b),0),
+            Array.isArray(plan.route_days)?plan.route_days.length:0,
+            Array.isArray(plan.book_itinerary_days)?plan.book_itinerary_days.length:0);
+    }
+    function makeRouteBase(plan) {
+        const count=routeDayCount(plan), result=[];
+        for (let d=0;d<count;d++) {
+            const dayNumber=d+1;
+            const route=(plan.route_days||[]).find(x=>Number(x.day)===dayNumber) || (plan.route_days||[])[d];
+            const manual=(plan.book_itinerary_days||[]).find(x=>Number(x.day)===dayNumber);
+            const spots=Array.isArray(plan["day"+dayNumber]) ? plan["day"+dayNumber] : [];
+            const mealRows=(plan.meal_schedule||[]).filter(x=>Number(x.day)===dayNumber);
+            const hotel=plan.hotel && typeof plan.hotel==="object" ? plan.hotel : null;
+            const mealMap=new Map(mealRows.map(x=>[routeName(x.restaurant),x]));
+            const restaurants=Array.isArray(plan.recommended_restaurants)?plan.recommended_restaurants:[];
+            const base={rows:[],legs:new Map(),route:route||null,kind:"legacy"};
+            function add(name, role, item, seg) {
+                if(!name) return;
+                item=item||{};
+                const uid="d"+dayNumber+"-"+base.rows.length;
+                const inputClock=validClock(item.timeOfDay);
+                const stay=item.time && /^\d+(?:\.\d+)?$/.test(String(item.time)) ? item.time+"時間" : "";
+                const row={uid,name,role:routeText(role || item.category || item.type || "立ち寄り",60),
+                    arrival:inputClock,departure:"",stay:routeText(stay,32),note:routeText(item.memo||"",220),
+                    description:routeText(item.description||item.recommendation_reason||"",220),
+                    area:routeText(item.area||"",80)};
+                const prev=base.rows[base.rows.length-1];
+                if(seg && prev && routeName(seg.origin)===prev.name && routeName(seg.destination)===name) {
+                    base.legs.set(prev.uid+"|"+uid,seg);
+                }
+                base.rows.push(row);
+            }
+            function facility(name, index, final) {
+                const meal=mealMap.get(name);
+                const spot=spots.find(x=>routeName(x)===name);
+                const rest=restaurants.find(x=>routeName(x)===name);
+                if(index===0) return [hotel && routeName(hotel)===name ? "宿泊施設・出発" : "出発",hotel&&routeName(hotel)===name?hotel:null];
+                if(final) return [hotel && routeName(hotel)===name?"宿泊施設・帰着":"帰着",hotel&&routeName(hotel)===name?hotel:null];
+                if(meal) return [meal.meal_type||"食事",meal.restaurant];
+                if(hotel&&routeName(hotel)===name) return ["宿泊施設",hotel];
+                if(spot) return ["観光地",spot];
+                if(rest) return ["飲食店",rest];
+                return ["立ち寄り",null];
+            }
+            if(route && Array.isArray(route.segments) && route.segments.length) {
+                base.kind="route";
+                for(let j=0;j<route.segments.length;j++) {
+                    const seg=route.segments[j], a=routeName(seg.origin), b=routeName(seg.destination);
+                    if(!a||!b) continue;
+                    if(!base.rows.length || base.rows[base.rows.length-1].name!==a) {
+                        const [role,item]=facility(a,base.rows.length,false);
+                        add(a,role,item,null);
+                    }
+                    const [role,item]=facility(b,base.rows.length,j===route.segments.length-1);
+                    add(b,role,item,seg);
+                }
+            } else if(manual && Array.isArray(manual.items)) {
+                base.kind="manual";
+                manual.items.forEach(item=>add(routeName(item),item.role||item.category||"立ち寄り",item,null));
+            } else {
+                spots.forEach(item=>add(routeName(item),item.category||"観光地",item,null));
+            }
+            result.push(base);
+        }
+        return result;
+    }
+    function originalRouteRows(day) {
+        return deepClone(itineraryBase[day].rows);
+    }
+    function normalizeRouteEdits(value) {
+        const raw=Array.isArray(value)?value:[];
+        return itineraryBase.map((base,d)=>{
+            if(!Array.isArray(raw[d])) return originalRouteRows(d);
+            const used=new Set();
+            return raw[d].slice(0,100).flatMap(item=>{
+                if(!item || typeof item!=="object") return [];
+                const name=routeText(item.name,120).trim();
+                const uid=routeText(item.uid,100);
+                if(!name||!uid||used.has(uid)) return [];
+                used.add(uid);
+                const orig=base.rows.find(x=>x.uid===uid);
+                return [{uid,name,role:orig?orig.role:routeText(item.role||"自由項目",60),
+                    arrival:validClock(item.arrival),departure:validClock(item.departure),
+                    stay:routeText(item.stay,32),note:routeText(item.note,220),
+                    description:orig?orig.description:"",area:orig?orig.area:""}];
+            });
+        });
+    }
+    function routeLeg(day,previous,row) {
+        if(!previous) return null;
+        const base=itineraryBase[day], a=base.rows.find(x=>x.uid===previous.uid), b=base.rows.find(x=>x.uid===row.uid);
+        if(!a||!b||a.name!==previous.name||b.name!==row.name) return null;
+        return base.legs.get(previous.uid+"|"+row.uid)||null;
+    }
+    const hasNumber=value=>typeof value==="number"&&Number.isFinite(value)&&value>=0;
+    function routeTotals(d,rows) {
+        const base=itineraryBase[d];
+        const exact=rows.length===base.rows.length && rows.every((x,i)=>x.uid===base.rows[i].uid&&x.name===base.rows[i].name);
+        if(base.kind==="route" && exact && base.route && rows.length>1 && rows.slice(1).every((x,i)=>{const l=routeLeg(d,rows[i],x);return l&&l.available===true;})) {
+            return {time:base.route.total_duration_text||"未取得",distance:base.route.total_distance_text||"未取得",unknown:0};
+        }
+        if(rows.length<2) return {time:"—",distance:"—",unknown:0};
+        let time=0,distance=0,unknown=0,noTime=0,noDistance=0,estimatedTime=false;
+        rows.slice(1).forEach((row,i)=>{
+            const leg=routeLeg(d,rows[i],row);
+            if(!leg||leg.available!==true){unknown++;noTime++;noDistance++;return;}
+            if(hasNumber(leg.duration_seconds)) {time+=leg.duration_seconds;if(String(leg.duration_text||"").includes("未確認")) estimatedTime=true;} else noTime++;
+            if(hasNumber(leg.distance_meters)&&leg.distance_known!==false) distance+=leg.distance_meters; else noDistance++;
+        });
+        const minutes=Math.round(time/60);
+        const timeText=minutes>=60?"約"+Math.floor(minutes/60)+"時間"+minutes%60+"分":"約"+minutes+"分";
+        return {time:noTime?"未計算・未取得（"+noTime+"区間）":timeText+(estimatedTime?"（計画値含む）":""),
+            distance:noDistance?"未計算・未取得（"+noDistance+"区間）":distance>=1000?(distance/1000).toFixed(1)+"km":Math.round(distance)+"m",unknown};
+    }
+    function routeMessage(text){document.getElementById("tbRouteMessage").textContent=text||"";}
+    function routeStatus() {
+        const rows=settings.routeItinerary[routeEditDay], t=routeTotals(routeEditDay,rows);
+        document.getElementById("tbRouteStatus").textContent=rows.length+"件 ｜ 距離："+t.distance+" ｜ 時間："+t.time;
+    }
+    function setupRouteEditor() {
+        itineraryBase=makeRouteBase(currentPlan);
+        settings.routeItinerary=normalizeRouteEdits(settings.routeItinerary);
+        routeEditDay=0;
+        const select=document.getElementById("tbRouteDay");
+        select.replaceChildren(...itineraryBase.map((_,i)=>new Option((i+1)+"日目",String(i))));
+        select.value="0";
+        document.getElementById("tbRouteNew").value="";
+        routeMessage("");
+        renderRouteEditor();
+    }
+    function renderRouteEditor() {
+        const list=document.getElementById("tbRouteRows");
+        const rows=settings.routeItinerary[routeEditDay];
+        list.replaceChildren();
+        function field(row,parent,label,type,key,max) {
+            const wrapper=document.createElement("label");
+            wrapper.textContent=label;
+            const input=document.createElement(type==="textarea"?"textarea":"input");
+            if(type!=="textarea") input.type=type;
+            if(max) input.maxLength=max;
+            input.value=row[key]||"";
+            input.setAttribute("aria-label",label+"："+row.name);
+            input.addEventListener("change",()=>{
+                const value=type==="time"?validClock(input.value):routeText(input.value,max||120).trim();
+                if(key==="name"&&!value){input.value=row.name;routeMessage("施設名を空欄にできません。");return;}
+                row[key]=value;
+                input.value=value;
+                routeStatus();renderPreview();
+                if(key==="name")routeMessage("変更した名前に関わる移動区間は再確認してください。");
+            });
+            if(type==="text") input.addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();input.blur();}});
+            wrapper.appendChild(input);parent.appendChild(wrapper);
+        }
+        rows.forEach((row,index)=>{
+            const el=document.createElement("div");el.className="tb-route-row";
+            const head=document.createElement("div");head.className="tb-route-row-head";
+            const name=document.createElement("strong");name.textContent=String(index+1).padStart(2,"0")+" "+row.role;
+            const actions=document.createElement("div");actions.className="tb-route-actions";
+            function button(text,label,disabled,action){
+                const b=document.createElement("button");b.type="button";b.textContent=text;b.disabled=disabled;
+                b.setAttribute("aria-label",label+"："+row.name);
+                b.addEventListener("click",action);actions.appendChild(b);
+            }
+            function move(delta){
+                const j=index+delta;[rows[index],rows[j]]=[rows[j],rows[index]];
+                renderRouteEditor();renderPreview();routeMessage("順番を変更しました。");
+            }
+            button("↑","上へ",index===0,()=>move(-1));
+            button("↓","下へ",index===rows.length-1,()=>move(1));
+            button("削除","削除",false,()=>{rows.splice(index,1);renderRouteEditor();renderPreview();routeMessage("行程を削除しました。");});
+            head.append(name,actions);el.appendChild(head);
+            field(row,el,"施設名・場所","text","name",120);
+            const times=document.createElement("div");times.className="tb-route-times";
+            field(row,times,"到着","time","arrival");field(row,times,"出発","time","departure");
+            el.appendChild(times);
+            field(row,el,"滞在時間（自由入力）","text","stay",32);
+            field(row,el,"メモ","textarea","note",220);
+            list.appendChild(el);
+        });
+        routeStatus();
+    }
+    function bindRouteEditor() {
+        document.getElementById("tbRouteDay").addEventListener("change",e=>{
+            routeEditDay=Number(e.target.value);routeMessage("");renderRouteEditor();
+        });
+        const input=document.getElementById("tbRouteNew");
+        function add(){
+            const value=routeText(input.value,120).trim(), rows=settings.routeItinerary[routeEditDay];
+            if(!value){routeMessage("施設名を入力してください。");return;}
+            if(rows.length>=100){routeMessage("1日100件まで登録できます。");return;}
+            rows.push({uid:"custom-"+Date.now()+"-"+(++routeUidCounter),name:value,role:"自由項目",arrival:"",departure:"",stay:"",note:"",description:"",area:""});
+            input.value="";renderRouteEditor();renderPreview();
+            const list=document.getElementById("tbRouteRows");list.scrollTop=list.scrollHeight;
+            routeMessage("行程を追加しました。");
+        }
+        document.getElementById("tbRouteAdd").addEventListener("click",add);
+        input.addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();add();}});
+        document.getElementById("tbRouteReset").addEventListener("click",()=>{
+            if(!window.confirm("この日の行程と時刻・メモを元の旅行プランに戻しますか？"))return;
+            settings.routeItinerary[routeEditDay]=originalRouteRows(routeEditDay);
+            renderRouteEditor();renderPreview();routeMessage("元の行程に戻しました。");
+        });
+    }
+    function renderRouteDayPage(d,rows,offset,pageNumber) {
+        const all=settings.routeItinerary[d], totals=routeTotals(d,all), base=itineraryBase[d];
+        function entry(row,j) {
+            const i=offset+j, prev=all[i-1], leg=routeLeg(d,prev,row);
+            const original=base.rows.find(x=>x.uid===row.uid), same=original&&original.name===row.name;
+            let legText="";
+            if(i>0){
+                legText=leg&&leg.available===true?
+                    (leg.mode_label||"移動")+" ｜ "+(leg.duration_text||"時間未取得")+" ／ "+(leg.distance_text||"距離未取得")+(leg.route_warning?" ｜ "+leg.route_warning:""):
+                    "移動時間・距離：未計算";
+            }
+            const clocks=[row.arrival?"到着 "+row.arrival:"",row.departure?"出発 "+row.departure:""].filter(Boolean).join(" ／ ");
+            return `<div class="timeline-item" data-route-entry="${esc(row.uid)}" data-route-day="${d+1}">
+              <div class="timeline-number">${String(i+1).padStart(2,"0")}</div>
+              <div class="spot-block">
+                ${legText?`<div class="tb-route-leg ${leg&&leg.available===true?"":"tb-route-leg-unknown"}">${esc(legText)}</div>`:""}
+                <div class="spot-type">${esc(row.role)}</div>
+                <h3 class="spot-title">${esc(row.name)}</h3>
+                ${clocks?`<p class="tb-route-note">${esc(clocks)}</p>`:""}
+                <div class="spot-meta">${same&&row.area?`<span>${esc(row.area)}</span>`:""}${row.stay?`<span>滞在 ${esc(row.stay)}</span>`:""}</div>
+                ${row.note?`<p class="tb-route-note">${esc(row.note)}</p>`:""}
+              </div></div>`;
+        }
+        return `<section class="book-page tb-day tb-route-page" data-page="${String(pageNumber).padStart(2,"0")}">
+            <div class="page-label">DAY ${String(d+1).padStart(2,"0")} · ITINERARY</div>
+            <h2 class="page-title">Day ${d+1}${offset?"（続き）":""}</h2>
+            <div class="tb-route-total"><span>1日の移動距離：${esc(totals.distance)}</span><span>1日の移動時間（推定）：${esc(totals.time)}</span></div>
+            ${base.kind!=="route"?'<p class="tb-route-notice">保存された行程に移動区間データがないため、所要時間・距離は未計算です。</p>':""}
+            ${totals.unknown&&base.kind==="route"?'<p class="tb-route-notice">変更・未取得の区間があります。移動ルートを別途確認してください。</p>':""}
+            <div class="timeline">${rows.map(entry).join("")}</div>
+            ${rows.length?"":'<p class="page-lead">行程が登録されていません。</p>'}
+            <div class="footer-sign">${esc(bookTitle(currentPlan))} BOOK</div>
+          </section>`;
+    }
+
+    const PACK_CATALOG = {
+        "貴重品・予約": ["財布・現金","現金","クレジットカード","身分証","運転免許証","マイナ保険証・資格確認書","ICカード・乗車券","宿泊予約情報","ETCカード","家の鍵","車の鍵"],
+        "電子機器": ["スマートフォン","モバイルバッテリー","充電器","充電ケーブル","カメラ","予備バッテリー","SDカード","イヤホン","延長コード"],
+        "衣類・宿泊": ["着替え","下着","靴下","上着","パジャマ","歩きやすい靴","帽子","部屋着","洗濯物用の袋","温泉用タオル"],
+        "洗面・衛生": ["歯ブラシ","歯みがき粉","タオル","洗顔料","化粧品","スキンケア用品","コンタクトレンズ","眼鏡","ティッシュ","ウェットティッシュ","マスク","ハンカチ","ヘアブラシ","生理用品"],
+        "健康・季節": ["常備品","常備薬","酔い止め","絆創膏","日焼け止め","虫よけ","雨具","折りたたみ傘","カイロ","手袋","マフラー","サングラス","携帯扇風機","冷却タオル"],
+        "移動・その他": ["飲み物","お菓子","水筒","エコバッグ","ビニール袋","小さなリュック","旅行のしおり","筆記用具","レジャーシート","子ども用の着替え","おむつ","ミルク・哺乳瓶"]
+    };
+
+    const PACK_LIMIT = 100;
+    function newPacking() {
+        return DEFAULT_CHECKLIST.map(name => ({name, done:false}));
+    }
+    function packingName(value) {
+        return Array.from(String(value == null ? "" : value).trim()).slice(0,40).join("");
+    }
+    function normalizePacking(value) {
+        if (!Array.isArray(value)) return newPacking();
+        const list = [];
+        const seen = new Set();
+        for (const item of value) {
+            const name = packingName(typeof item === "string" ? item : item && item.name);
+            const key = name.normalize("NFKC").toLowerCase();
+            if (!name || seen.has(key) || list.length >= PACK_LIMIT) continue;
+            seen.add(key);
+            list.push({name, done: !!(item && item.done === true)});
+        }
+        return list;
+    }
+    function packingKey(name) {
+        return name.normalize("NFKC").toLowerCase();
+    }
+    function packingMessage(text) {
+        document.getElementById("tbPackMessage").textContent = text || "";
+    }
+    function updatePackingProgress() {
+        const list = settings.packingItems;
+        const done = list.filter(x => x.done).length;
+        document.getElementById("tbPackProgress").textContent = done + " / " + list.length + " 準備完了";
+        document.getElementById("tbPackMeter").style.width = (list.length ? done/list.length*100 : 0) + "%";
+        document.getElementById("tbPackReset").disabled = !done;
+    }
+    function refreshPackingOptions() {
+        const select = document.getElementById("tbPackPreset");
+        const previous = select.value;
+        select.replaceChildren(new Option("項目を選択",""));
+        const used = new Set(settings.packingItems.map(x => packingKey(x.name)));
+        for (const [category, entries] of Object.entries(PACK_CATALOG)) {
+            const group = document.createElement("optgroup");
+            group.label = category;
+            for (const name of entries) {
+                const option = new Option(name,name);
+                option.disabled = used.has(packingKey(name));
+                group.appendChild(option);
+            }
+            select.appendChild(group);
+        }
+        if (Array.from(select.options).some(x => x.value===previous && !x.disabled)) select.value=previous;
+        document.getElementById("tbPackAddPreset").disabled = !select.value || settings.packingItems.length >= PACK_LIMIT;
+    }
+    function renderPackingEditor() {
+        const rows = document.getElementById("tbPackRows");
+        rows.replaceChildren();
+        settings.packingItems.forEach((item,index) => {
+            const row = document.createElement("div");
+            row.className = "tb-pack-row";
+            const check = document.createElement("input");
+            check.type = "checkbox";
+            check.checked = item.done;
+            check.dataset.packCheck = String(index);
+            check.setAttribute("aria-label",item.name + "の準備完了");
+            check.addEventListener("change",() => {
+                item.done = check.checked;
+                updatePackingProgress();
+                renderPreview();
+            });
+            const name = document.createElement("input");
+            name.type = "text";
+            name.maxLength = 40;
+            name.value = item.name;
+            name.setAttribute("aria-label","持ち物 " + (index+1) + " の名称");
+            name.addEventListener("change",() => {
+                const next = packingName(name.value);
+                if (!next || settings.packingItems.some((x,i) => i!==index && packingKey(x.name)===packingKey(next))) {
+                    name.value = item.name;
+                    packingMessage("空欄または登録済みの名前は使用できません。");
+                    return;
+                }
+                item.name = next;
+                name.value = next;
+                check.setAttribute("aria-label",next + "の準備完了");
+                del.setAttribute("aria-label",next + "を削除");
+                refreshPackingOptions();
+                packingMessage("");
+                renderPreview();
+            });
+            name.addEventListener("keydown",e => { if(e.key==="Enter"){e.preventDefault(); name.blur();} });
+            const del = document.createElement("button");
+            del.type = "button";
+            del.textContent = "削除";
+            del.setAttribute("aria-label",item.name+"を削除");
+            del.addEventListener("click",() => {
+                settings.packingItems.splice(index,1);
+                renderPackingEditor();
+                packingMessage("持ち物を削除しました。");
+                renderPreview();
+            });
+            row.append(check,name,del);
+            rows.appendChild(row);
+        });
+        updatePackingProgress();
+        refreshPackingOptions();
+    }
+    function addPacking(value) {
+        const name = packingName(value);
+        if (!name) { packingMessage("持ち物の名前を入力してください。"); return false; }
+        if (settings.packingItems.some(x=>packingKey(x.name)===packingKey(name))) {
+            packingMessage("すでに追加されています。"); return false;
+        }
+        if (settings.packingItems.length>=PACK_LIMIT) { packingMessage("最大100項目まで登録できます。"); return false; }
+        settings.packingItems.push({name, done:false});
+        renderPackingEditor();
+        const list = document.getElementById("tbPackRows");
+        list.scrollTop = list.scrollHeight;
+        packingMessage("持ち物を追加しました。");
+        renderPreview();
+        return true;
+    }
+    document.getElementById("tbPackPreset").addEventListener("change",refreshPackingOptions);
+    document.getElementById("tbPackAddPreset").addEventListener("click",() => {
+        addPacking(document.getElementById("tbPackPreset").value);
+    });
+    function addCustomPacking() {
+        const input = document.getElementById("tbPackCustom");
+        if (addPacking(input.value)) input.value="";
+        input.focus();
+    }
+    document.getElementById("tbPackAddCustom").addEventListener("click",addCustomPacking);
+    document.getElementById("tbPackCustom").addEventListener("keydown",e=>{
+        if(e.key==="Enter"){e.preventDefault(); addCustomPacking();}
+    });
+    document.getElementById("tbPackReset").addEventListener("click",()=>{
+        settings.packingItems.forEach(x=>x.done=false);
+        renderPackingEditor();
+        renderPreview();
+        packingMessage("チェックをリセットしました。");
+    });
+    function bindPackingPreview() {
+        refs.preview.addEventListener("click",e=>{
+            const button = e.target.closest("[data-pack-preview]");
+            if (!button || !refs.preview.contains(button)) return;
+            const index = Number(button.dataset.packPreview);
+            const item = settings.packingItems[index];
+            if(!item) return;
+            item.done = !item.done;
+            const check = document.querySelector('#tbPackRows [data-pack-check="'+index+'"]');
+            if(check) check.checked = item.done;
+            updatePackingProgress();
+            renderPreview();
+            const next = refs.preview.querySelector('[data-pack-preview="'+index+'"]');
+            if(next) next.focus({preventScroll:true});
+        });
+    }
+
     const refs = {
 
         library: document.getElementById("bookLibrary"),
@@ -3258,6 +3844,8 @@ document.addEventListener("DOMContentLoaded", function () {
             showHotel: true,
 
             showChecklist: true,
+            packingItems: newPacking(),
+            routeItinerary: null,
 
             showMemo: true,
 
@@ -3609,6 +4197,11 @@ document.addEventListener("DOMContentLoaded", function () {
 
         settings = Object.assign(defaultSettings(), book && book.settings ? book.settings : {});
         settings.title = bookDisplayTitle(currentPlan, settings.title);
+        settings.packingItems = normalizePacking(settings.packingItems);
+        setupRouteEditor();
+        document.getElementById("tbPackCustom").value = "";
+        packingMessage("");
+        renderPackingEditor();
 
 
 
@@ -4300,76 +4893,51 @@ document.addEventListener("DOMContentLoaded", function () {
 
 
 
+
     function renderChecklistPage(pageNumber) {
-
         if (!settings.showChecklist && !settings.showMemo) return "";
-
-
-
-        return `
-
-            <section class="book-page" data-page="${String(pageNumber).padStart(2,"0")}">
-
+        const list = settings.packingItems;
+        const done = list.filter(x=>x.done).length;
+        const sections = [];
+        const combined = settings.showChecklist && settings.showMemo && list.length<=10;
+        function page(items, offset, memo, index, total, packing) {
+            const suffix = total > 1 ? " (" + index + "/" + total + ")" : "";
+            return `
+            <section class="book-page tb-pack-page" data-page="${String(pageNumber+sections.length).padStart(2,"0")}">
                 <div class="page-label">BEFORE THE TRIP</div>
-
-                <h2 class="page-title">Ready to go.</h2>
-
-                <p class="page-lead">
-
-                    出発前の最終確認と、自分たちだけの旅行メモ。
-
-                </p>
-
-
-
-                ${settings.showChecklist ? `
-
+                <h2 class="page-title">Ready to go.${esc(suffix)}</h2>
+                <p class="page-lead">${packing ? "出発前の持ち物を確認しましょう。" : "自分たちだけの旅行メモ。"}</p>
+                ${packing ? `
                     <div class="rule"></div>
-
                     <div class="page-label">PACKING CHECKLIST</div>
-
+                    <div class="tb-pack-count">${done} / ${list.length} 準備完了</div>
                     <div class="checklist">
-
-                        ${DEFAULT_CHECKLIST.map(function (item) {
-
-                            return `
-
-                                <div class="check-item">
-
-                                    <span class="check-box"></span>
-
-                                    <span>${esc(item)}</span>
-
-                                </div>
-
-                            `;
-
-                        }).join("")}
-
+                        ${items.map((item,i)=>`
+                            <button type="button" class="check-item" data-pack-preview="${offset+i}" aria-pressed="${item.done}" aria-label="${esc(item.name)}">
+                                <span class="check-box" aria-hidden="true">${item.done ? "✓" : ""}</span>
+                                <span>${esc(item.name)}</span>
+                            </button>
+                        `).join("")}
                     </div>
-
+                    ${!items.length ? '<p class="tb-pack-empty">持ち物は登録されていません。</p>' : ""}
                 ` : ""}
-
-
-
-                ${settings.showMemo ? `
-
+                ${memo ? `
                     <div style="margin-top:42px;" class="page-label">MY TRIP MEMO</div>
-
                     <div class="memo-paper">${esc(settings.memo || "ここに旅行のメモを書いておけます。")}</div>
-
                 ` : ""}
-
-
-
                 <div class="footer-sign">${esc(bookTitle(currentPlan))} BOOK</div>
-
-            </section>
-
-        `;
-
+            </section>`;
+        }
+        if (settings.showChecklist) {
+            const size = combined ? 10 : 12;
+            const total = Math.max(1,Math.ceil(list.length/size));
+            for (let i=0;i<total;i++) {
+                sections.push(page(list.slice(i*size,(i+1)*size),i*size,combined,i+1,total,true));
+            }
+        }
+        if (settings.showMemo && !combined) sections.push(page([],0,true,1,1,false));
+        return sections.join("");
     }
-
 
 
     function renderPreview() {
@@ -4424,36 +4992,13 @@ document.addEventListener("DOMContentLoaded", function () {
 
 
 
-        const dayGroups = [
-
-            currentPlan.day1 || [],
-
-            currentPlan.day2 || [],
-
-            currentPlan.day3 || []
-
-        ];
 
 
-
-        dayGroups.forEach(function (items,index) {
-
-            if (!items.length && !dailyStayHotel(currentPlan, index + 1, items)) return;
-
-            // TRIP_BOOK_ALL_SPOTS_V1
-            const allItems = Array.isArray(items) ? items : [];
-            // Keep at most two sightseeing cards on each physical page.
-            // A continuation is still part of the same travel day.
-            const pageSize = 2;
-            for (let offset = 0; offset < Math.max(1, allItems.length); offset += pageSize) {
-                const chunk = allItems.slice(offset, offset + pageSize);
-                const last = offset + pageSize >= allItems.length;
-                const html = renderDayPage(chunk, index + 1, currentPlan, pageNumber, {offset, last});
-                if (html) { pages += html; pageNumber++; }
-            }
-
+        settings.routeItinerary.forEach((rows,d)=>{
+            pages += renderRouteDayPage(
+                d, rows, 0, pageNumber++
+            );
         });
-
 
 
         if (settings.showFood && (currentPlan.recommended_restaurants || []).length) {
@@ -4826,6 +5371,8 @@ document.addEventListener("DOMContentLoaded", function () {
 
 
 
+    bindRouteEditor();
+    bindPackingPreview();
     refs.save.addEventListener("click", saveCurrentBook);
 
     refs.png.addEventListener("click", downloadPng);
@@ -4857,14 +5404,16 @@ document.addEventListener("DOMContentLoaded", function () {
             const fresh = safeParse(sessionStorage.getItem("tripBookFreshV2:" + freshToken), null);
             if (!fresh || !fresh.sourcePlan || !Array.isArray(fresh.names)) throw new Error("新しい旅程データが見つかりません。結果画面から作り直してください。");
             openStudio(fresh.sourcePlan, null);
-            const rendered = Array.from(refs.preview.querySelectorAll(".timeline-item .spot-title"), el => el.textContent.trim());
-            if (JSON.stringify(rendered) !== JSON.stringify(fresh.names)) {
-                throw new Error("結果画面 " + fresh.names.length + "件 / しおり " + rendered.length + "件。旅程が一致しません。");
-            }
-            const notice = document.createElement("p");
-            notice.textContent = "観光施設の反映：" + rendered.length + " / " + fresh.names.length + "件";
-            notice.style.cssText = "font-size:13px;font-weight:700;color:inherit;margin:8px 0;";
-            refs.preview.parentNode.insertBefore(notice, refs.preview);
+
+            const expected=itineraryBase.flatMap(day=>day.rows.map(row=>row.name));
+            const rendered=Array.from(refs.preview.querySelectorAll("[data-route-entry] .spot-title"),el=>el.textContent.trim());
+            if(JSON.stringify(expected)!==JSON.stringify(rendered)) throw new Error("行程の表示件数または順番が一致しません。");
+            // Compare the sightseeing entries to the original result as an extra guard.
+            const originalSpots=fresh.names;
+            const included=itineraryBase.flatMap(day=>day.rows.filter(row=>row.role==="観光地").map(row=>row.name));
+            // Result routes can contain repeated stops, so validate membership without imposing a false de-duplication.
+            if(originalSpots.some(name=>!expected.includes(name))) throw new Error("元の観光施設が日程に含まれていません。");
+            routeMessage("取り込み完了："+rendered.length+"件（出発・食事・宿泊・帰着を含む）");
         } catch (error) {
             showLibrary();
             alert("しおりの確認エラー: " + error.message);
@@ -4910,6 +5459,321 @@ document.addEventListener("DOMContentLoaded", function () {
 </script>
 
 
+
+
+<style id="unified-square-ui-v1">
+
+/* Navigation buttons */
+a.ui-square-nav,
+button.ui-square-nav {
+    background: #ffffff !important;
+    color: #23483b !important;
+    border: 1px solid #b9c6be !important;
+    border-radius: 4px !important;
+    box-shadow: none !important;
+    text-shadow: none !important;
+    opacity: 1 !important;
+    background-image: none !important;
+    transition: background-color .15s ease,
+                border-color .15s ease;
+}
+
+a.ui-square-nav:hover,
+button.ui-square-nav:hover {
+    background: #edf2ee !important;
+    color: #23483b !important;
+    border-color: #426f5d !important;
+}
+
+.ui-square-nav:focus-visible {
+    outline: 2px solid #426f5d !important;
+    outline-offset: 2px;
+}
+
+.ui-square-nav[aria-current="page"],
+.ui-square-nav.active {
+    background: #ffffff !important;
+    border-color: #23483b !important;
+}
+
+/* Cards and information panels */
+.ui-square-panel {
+    border-radius: 4px !important;
+}
+
+/* Small labels */
+.ui-square-label {
+    border-radius: 4px !important;
+}
+
+/* Existing form controls */
+input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="hidden"]):not([type="color"]),
+select,
+textarea {
+    border-radius: 4px !important;
+}
+
+/* Preserve button colors */
+button:not(.ui-square-nav),
+input[type="submit"],
+input[type="button"] {
+    border-radius: 4px !important;
+}
+
+</style>
+
+<script id="unified-square-ui-script-v1">
+(function () {
+
+    const navLabels = [
+        "\u304a\u6c17\u306b\u5165\u308a",
+        "\u65c5\u884c\u30d7\u30e9\u30f3\u5c65\u6b74",
+        "\u4f5c\u6210\u5c65\u6b74",
+        "\u65c5\u884c\u30d7\u30e9\u30f3\u306b\u623b\u308b",
+        "\u30d7\u30e9\u30f3\u4f5c\u6210\u65b9\u6cd5\u3092\u9078\u3076",
+        "TRIP BOOK",
+        "\u30db\u30fc\u30e0\u306b\u623b\u308b"
+    ];
+
+    function applyUnifiedStyle() {
+
+        document.querySelectorAll("a, button").forEach(function (el) {
+
+            const label = el.textContent
+                .replace(/\s+/g, " ")
+                .trim()
+                .toUpperCase();
+
+            const matched = navLabels.some(function (name) {
+                return label.startsWith(name.toUpperCase()) ||
+                       label.replace(/^[^A-Z\u3040-\u9fff]+/, "")
+                            .startsWith(name.toUpperCase());
+            });
+
+            if (matched && label.length < 55) {
+                el.classList.add("ui-square-nav");
+            }
+        });
+
+        const panelSelectors = [
+            ".card",
+            ".info-card",
+            ".favorite-card",
+            ".history-card",
+            ".empty-state",
+            ".empty-card",
+            ".form-card",
+            ".section-card",
+            ".facility-card",
+            ".plan-card",
+            ".trip-card",
+            ".manual-card"
+        ];
+
+        document.querySelectorAll(
+            panelSelectors.join(",")
+        ).forEach(function (el) {
+            el.classList.add("ui-square-panel");
+        });
+
+        document.querySelectorAll(
+            ".badge, .save-badge, .autosave-badge"
+        ).forEach(function (el) {
+            el.classList.add("ui-square-label");
+        });
+    }
+
+    function start() {
+        applyUnifiedStyle();
+
+        const observer = new MutationObserver(function (records) {
+            if (records.some(function (record) {
+                return record.addedNodes.length > 0;
+            })) {
+                applyUnifiedStyle();
+            }
+        });
+
+        observer.observe(document.body, {
+            childList: true,
+            subtree: true
+        });
+    }
+
+    if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", start);
+    } else {
+        start();
+    }
+
+})();
+</script>
+
+
+<style id="unified-horizontal-nav-v1">
+
+.ui-horizontal-nav {
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: wrap !important;
+    align-items: center !important;
+    justify-content: flex-end !important;
+    gap: 10px !important;
+    width: auto !important;
+    max-width: calc(100vw - 32px) !important;
+    height: auto !important;
+}
+
+.ui-horizontal-nav > .ui-square-nav {
+    position: static !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    flex: 0 0 auto !important;
+    width: auto !important;
+    min-height: 42px !important;
+    padding: 10px 16px !important;
+    margin: 0 !important;
+    white-space: nowrap !important;
+    border-radius: 4px !important;
+    background: #ffffff !important;
+    color: #23483b !important;
+    border: 1px solid #b9c6be !important;
+    box-shadow: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+}
+
+.ui-horizontal-nav > .ui-square-nav:hover {
+    background: #edf2ee !important;
+    border-color: #426f5d !important;
+}
+
+@media (max-width: 768px) {
+    .ui-horizontal-nav {
+        gap: 6px !important;
+        max-width: calc(100vw - 24px) !important;
+    }
+
+    .ui-horizontal-nav > .ui-square-nav {
+        font-size: 12px !important;
+        padding: 8px 10px !important;
+        min-height: 36px !important;
+    }
+}
+
+</style>
+
+<script id="unified-horizontal-nav-script-v1">
+(function () {
+
+    function applyHorizontalNav() {
+
+        const groups = new Set();
+
+        document.querySelectorAll(".ui-square-nav")
+            .forEach(function (button) {
+
+                const parent = button.parentElement;
+
+                if (!parent ||
+                    parent === document.body ||
+                    parent === document.documentElement) {
+                    return;
+                }
+
+                const children = Array.from(parent.children);
+
+                const buttons = children.filter(function (el) {
+                    return el.matches(".ui-square-nav");
+                });
+
+                if (buttons.length < 2) {
+                    return;
+                }
+
+                const safeGroup = children.every(function (el) {
+                    return el.matches(
+                        ".ui-square-nav, script, style"
+                    );
+                });
+
+                if (safeGroup) {
+                    groups.add(parent);
+                }
+
+            });
+
+        groups.forEach(function (group) {
+
+            group.classList.add("ui-horizontal-nav");
+
+            const position = getComputedStyle(group).position;
+
+            if (position === "fixed" ||
+                position === "absolute") {
+
+                group.style.setProperty(
+                    "top", "12px", "important"
+                );
+
+                group.style.setProperty(
+                    "right", "16px", "important"
+                );
+
+                group.style.setProperty(
+                    "left", "auto", "important"
+                );
+
+                group.style.setProperty(
+                    "bottom", "auto", "important"
+                );
+
+                group.style.setProperty(
+                    "transform", "none", "important"
+                );
+            }
+
+        });
+
+    }
+
+    function start() {
+
+        applyHorizontalNav();
+
+        let scheduled = false;
+
+        const observer = new MutationObserver(function () {
+
+            if (scheduled) return;
+
+            scheduled = true;
+
+            requestAnimationFrame(function () {
+                scheduled = false;
+                applyHorizontalNav();
+            });
+
+        });
+
+        observer.observe(document.body, {
+            childList: true,
+            subtree: true,
+            attributes: true,
+            attributeFilter: ["class"]
+        });
+
+    }
+
+    if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", start);
+    } else {
+        start();
+    }
+
+})();
+</script>
 
 </body>
 

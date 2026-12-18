@@ -9,7 +9,7 @@
 <link rel="stylesheet"
       href="{{ url_for('static', filename='design_unified.css') }}">
 <link rel="stylesheet"
-      href="{{ url_for('static', filename='region_detail.css') }}">
+      href="{{ url_for('static', filename='region_detail.css', v='guide20261218') }}">
 </head>
 
 <body class="region-detail-page">
@@ -30,26 +30,84 @@
     / {{ '秩父地方' if region_key == 'chichibu' else region.name }}の地域紹介
 </nav>
 
-<section class="rd-hero">
-    <div class="rd-region-label">
-        埼玉県・{{ '秩父市・横瀬町・皆野町・長瀞町・小鹿野町' if region_key == 'chichibu' else region.city }}
-    </div>
-    <h1>{{ '秩父地方' if region_key == 'chichibu' else region.name }}の観光・歴史・文化</h1>
+{% set display_name = '秩父地方' if region_key == 'chichibu' else region.name %}
+{% set totals = namespace(count=0) %}
+{% for category, facilities in region_facilities.items() %}{% set totals.count = totals.count + facilities|length %}{% endfor %}
+
+<section class="rd-hero" id="overview">
+    <div class="rd-region-label">埼玉県・{{ '秩父市・横瀬町・皆野町・長瀞町・小鹿野町' if region_key == 'chichibu' else region.city }}</div>
+    <h1>{{ display_name }}の観光・歴史・文化</h1>
     <h2>{{ region.subtitle }}</h2>
-    <p>{{ region.overview }}</p>
-    <a class="rd-primary" href="{{ plan_url }}">
-        {{ '秩父地方' if region_key == 'chichibu' else region.name }}の旅行プランを作成する
-    </a>
+    <div class="rd-lead">
+        {% for paragraph in region.overview_paragraphs %}<p>{{ paragraph }}</p>{% endfor %}
+    </div>
+    <div class="rd-hero-actions">
+        <a class="rd-primary" href="{{ plan_url }}">{{ display_name }}の旅行プランを作成する</a>
+        <a class="rd-secondary" href="#spots">観光地から探す</a>
+    </div>
 </section>
 
-<nav class="rd-section-nav">
+<nav class="rd-section-nav" aria-label="地域紹介の目次">
+    <a href="#areas">エリア紹介</a>
+    <a href="#spots">観光地</a>
     <a href="#history">歴史</a>
     <a href="#culture">文化・祭り</a>
-    <a href="#spots">観光地</a>
     <a href="#food">食文化</a>
-    <a href="#seasons">季節</a>
+    <a href="#seasons">四季</a>
     <a href="#access">アクセス</a>
+    <a href="#registered-facilities">施設・口コミ</a>
 </nav>
+
+<section class="rd-section" id="areas">
+    <h2>{{ display_name }}のエリア紹介</h2>
+    <div class="rd-area-list">
+        {% for item in region.areas %}
+        <article><h3>{{ item.title }}</h3><p>{{ item.text }}</p></article>
+        {% endfor %}
+    </div>
+</section>
+
+{% macro facility_card(facility, category, detail=none) %}
+    <article class="rd-facility">
+        <div class="rd-facility-meta">
+            {% if detail %}<span class="rd-category">{{ detail.category }}</span>{% elif facility.category_detail %}<span class="rd-category">{{ facility.category_detail }}</span>{% endif %}
+            {% if facility.area or (detail and detail.area) %}<span class="rd-facility-area">{{ facility.area or detail.area }}</span>{% endif %}
+        </div>
+        <h3>{{ facility.name }}</h3>
+        {% if detail %}<p>{{ detail.text }}</p>{% elif facility.description %}<p>{{ facility.description }}</p>{% endif %}
+        {% if facility.season or facility.address or (detail and (facility.description or detail.url)) %}
+        <details class="rd-facility-info">
+            <summary>施設情報</summary>
+            <dl>
+                {% if detail and facility.description and facility.description != detail.text %}<dt>登録情報</dt><dd>{{ facility.description }}</dd>{% endif %}
+                {% if facility.address %}<dt>所在地</dt><dd>{{ facility.address }}</dd>{% endif %}
+                {% if facility.season %}<dt>季節の目安</dt><dd>{{ facility.season if facility.season is string else facility.season|join('・') }}</dd>{% endif %}
+                {% if detail and detail.url %}<dt>紹介文の参考情報</dt><dd><a href="{{ detail.url }}" target="_blank" rel="noopener noreferrer">施設・観光情報の出典</a>{% if detail.source_checked_at %}（既存資料の確認日：{{ detail.source_checked_at }}）{% endif %}</dd>{% endif %}
+            </dl>
+        </details>
+        {% endif %}
+        {% set website = facility.url or (detail.url if detail else '') %}
+        <div class="shared-facility-actions rd-card-actions">
+            <button type="button" class="shared-facility-action" data-shared-review-type="{{ category }}" data-shared-review-name="{{ facility.name }}">口コミを見る</button>
+            {% if website and website is string and (website.startswith('https://') or website.startswith('http://')) %}
+            <a class="shared-facility-action" href="{{ website }}" target="_blank" rel="noopener noreferrer">公式サイト・観光情報</a>
+            {% else %}
+            <button type="button" class="shared-facility-action" disabled title="URL未登録">公式サイト未登録</button>
+            {% endif %}
+        </div>
+    </article>
+{% endmacro %}
+
+<section class="rd-section" id="spots">
+    <h2>観光地を探す <span class="rd-count">{{ region_facilities.get('観光地', [])|length }}件</span></h2>
+    <p class="rd-section-intro">見どころと旅の楽しみ方を紹介します。口コミや施設の公式情報も確認できます。</p>
+    <div class="rd-spot-grid rd-tour-grid">
+        {% for facility in region_facilities.get('観光地', []) %}
+            {{ facility_card(facility, '観光地', region.spot_details.get(facility.name)) }}
+        {% endfor %}
+    </div>
+    <p class="rd-notice">営業・公開状況、料金、交通規制、イベントの日程は訪問前に施設の公式情報で確認してください。</p>
+</section>
 
 {% for section_id, heading, items in [
     ('history', '地域の歴史', region.history),
@@ -58,65 +116,66 @@
 ] %}
 <section class="rd-section" id="{{ section_id }}">
     <h2>{{ heading }}</h2>
-    {% for item in items %}
-    <article class="rd-article">
-        <h3>{{ item.title }}</h3>
-        <p>{{ item.text }}</p>
-    </article>
-    {% endfor %}
-</section>
-{% endfor %}
-
-<section class="rd-section" id="spots">
-    <h2>代表的な観光スポット</h2>
-    <div class="rd-spot-grid">
-        {% for spot in region.spots %}
-        <article class="rd-spot">
-            <span class="rd-category">
-                {{ spot.category }}
-            </span>
-            <h3>{{ spot.name }}</h3>
-            <p>{{ spot.text }}</p>
+    {% if section_id == 'history' %}<p class="rd-section-intro">{{ region.history_intro }}</p>{% endif %}
+    <div class="{{ 'rd-history-list' if section_id == 'history' else 'rd-topic-list' }}">
+        {% for item in items %}
+        <article class="rd-article">
+            <h3>{{ item.title }}</h3>
+            <p>{{ item.text }}</p>
         </article>
         {% endfor %}
     </div>
 </section>
+{% endfor %}
 
 <section class="rd-section" id="seasons">
     <h2>季節ごとの楽しみ方</h2>
     <div class="rd-season-grid">
         {% for season in region.seasons %}
-        <div class="rd-season">
+        <article class="rd-season">
             <h3>{{ season.name }}</h3>
             <p>{{ season.text }}</p>
-        </div>
+        </article>
         {% endfor %}
     </div>
 </section>
 
 <section class="rd-section" id="access">
     <h2>交通アクセス</h2>
-    <ul class="rd-access-list">
+    <div class="rd-access-grid">
         {% for item in region.access %}
-        <li>{{ item }}</li>
+        <article class="rd-article">
+            {% set parts = item.split('：', 1) %}
+            <h3>{{ parts[0] }}</h3>
+            <p>{{ parts[1] if parts|length > 1 else '' }}</p>
+        </article>
         {% endfor %}
-    </ul>
-    <p class="rd-notice">
-        営業時間やイベントの開催日は公式情報をご確認ください。
-    </p>
+    </div>
+    <p class="rd-notice">旅行前に鉄道・バスの時刻、運休情報、道路状況などを公式案内でご確認ください。</p>
 </section>
 
-<section class="rd-section rd-sources">
+<section class="rd-section" id="registered-facilities">
+    <h2>登録施設・口コミ <span class="rd-count">全{{ totals.count }}件</span></h2>
+    <p>お気に入り登録なしで、登録施設の口コミを閲覧・投稿できます。</p>
+    <a class="rd-facility-jump" href="#spots">観光地（{{ region_facilities.get('観光地', [])|length }}件）の紹介・口コミへ</a>
+    {% for category, facilities in region_facilities.items() if category != '観光地' %}
+    <details class="shared-region-group">
+        <summary>{{ category }}（{{ facilities|length }}件）</summary>
+        <div class="shared-region-list rd-registered-grid">
+            {% for facility in facilities %}
+                {{ facility_card(facility, category) }}
+            {% endfor %}
+        </div>
+    </details>
+    {% endfor %}
+</section>
+
+<section class="rd-section rd-sources" id="sources">
     <h2>公式観光情報・参考資料</h2>
+    <p class="rd-notice">地域概要の調査：{{ region.checked_on }}。個別施設は既存マスターの出典も使用しています。営業や運行など変動する情報は各公式サイトをご確認ください。</p>
     <ul>
         {% for item in region.sources %}
-        <li>
-            <a href="{{ item.url }}"
-               target="_blank"
-               rel="noopener noreferrer">
-                {{ item.name }}
-            </a>
-        </li>
+        <li><a href="{{ item.url }}" target="_blank" rel="noopener noreferrer">{{ item.name }}</a></li>
         {% endfor %}
     </ul>
 </section>
@@ -138,7 +197,7 @@
     <div class="rd-other-grid">
         {% for key, item in other_regions.items() %}
         <a href="{{ url_for('region_detail', region_key=key) }}">
-            <strong>{{ item.name }}</strong>
+            <strong>{{ '秩父地方' if key == 'chichibu' else item.name }}</strong>
             <span>{{ item.subtitle }}</span>
         </a>
         {% endfor %}
@@ -152,5 +211,321 @@
     宿泊観光プラン作成支援システム
 </footer>
 
+
+<style id="unified-square-ui-v1">
+
+/* Navigation buttons */
+a.ui-square-nav,
+button.ui-square-nav {
+    background: #ffffff !important;
+    color: #23483b !important;
+    border: 1px solid #b9c6be !important;
+    border-radius: 4px !important;
+    box-shadow: none !important;
+    text-shadow: none !important;
+    opacity: 1 !important;
+    background-image: none !important;
+    transition: background-color .15s ease,
+                border-color .15s ease;
+}
+
+a.ui-square-nav:hover,
+button.ui-square-nav:hover {
+    background: #edf2ee !important;
+    color: #23483b !important;
+    border-color: #426f5d !important;
+}
+
+.ui-square-nav:focus-visible {
+    outline: 2px solid #426f5d !important;
+    outline-offset: 2px;
+}
+
+.ui-square-nav[aria-current="page"],
+.ui-square-nav.active {
+    background: #ffffff !important;
+    border-color: #23483b !important;
+}
+
+/* Cards and information panels */
+.ui-square-panel {
+    border-radius: 4px !important;
+}
+
+/* Small labels */
+.ui-square-label {
+    border-radius: 4px !important;
+}
+
+/* Existing form controls */
+input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="hidden"]):not([type="color"]),
+select,
+textarea {
+    border-radius: 4px !important;
+}
+
+/* Preserve button colors */
+button:not(.ui-square-nav),
+input[type="submit"],
+input[type="button"] {
+    border-radius: 4px !important;
+}
+
+</style>
+
+<script id="unified-square-ui-script-v1">
+(function () {
+
+    const navLabels = [
+        "\u304a\u6c17\u306b\u5165\u308a",
+        "\u65c5\u884c\u30d7\u30e9\u30f3\u5c65\u6b74",
+        "\u4f5c\u6210\u5c65\u6b74",
+        "\u65c5\u884c\u30d7\u30e9\u30f3\u306b\u623b\u308b",
+        "\u30d7\u30e9\u30f3\u4f5c\u6210\u65b9\u6cd5\u3092\u9078\u3076",
+        "TRIP BOOK",
+        "\u30db\u30fc\u30e0\u306b\u623b\u308b"
+    ];
+
+    function applyUnifiedStyle() {
+
+        document.querySelectorAll("a, button").forEach(function (el) {
+
+            const label = el.textContent
+                .replace(/\s+/g, " ")
+                .trim()
+                .toUpperCase();
+
+            const matched = navLabels.some(function (name) {
+                return label.startsWith(name.toUpperCase()) ||
+                       label.replace(/^[^A-Z\u3040-\u9fff]+/, "")
+                            .startsWith(name.toUpperCase());
+            });
+
+            if (matched && label.length < 55) {
+                el.classList.add("ui-square-nav");
+            }
+        });
+
+        const panelSelectors = [
+            ".card",
+            ".info-card",
+            ".favorite-card",
+            ".history-card",
+            ".empty-state",
+            ".empty-card",
+            ".form-card",
+            ".section-card",
+            ".facility-card",
+            ".plan-card",
+            ".trip-card",
+            ".manual-card"
+        ];
+
+        document.querySelectorAll(
+            panelSelectors.join(",")
+        ).forEach(function (el) {
+            el.classList.add("ui-square-panel");
+        });
+
+        document.querySelectorAll(
+            ".badge, .save-badge, .autosave-badge"
+        ).forEach(function (el) {
+            el.classList.add("ui-square-label");
+        });
+    }
+
+    function start() {
+        applyUnifiedStyle();
+
+        const observer = new MutationObserver(function (records) {
+            if (records.some(function (record) {
+                return record.addedNodes.length > 0;
+            })) {
+                applyUnifiedStyle();
+            }
+        });
+
+        observer.observe(document.body, {
+            childList: true,
+            subtree: true
+        });
+    }
+
+    if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", start);
+    } else {
+        start();
+    }
+
+})();
+</script>
+
+
+<style id="unified-horizontal-nav-v1">
+
+.ui-horizontal-nav {
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: wrap !important;
+    align-items: center !important;
+    justify-content: flex-end !important;
+    gap: 10px !important;
+    width: auto !important;
+    max-width: calc(100vw - 32px) !important;
+    height: auto !important;
+}
+
+.ui-horizontal-nav > .ui-square-nav {
+    position: static !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    flex: 0 0 auto !important;
+    width: auto !important;
+    min-height: 42px !important;
+    padding: 10px 16px !important;
+    margin: 0 !important;
+    white-space: nowrap !important;
+    border-radius: 4px !important;
+    background: #ffffff !important;
+    color: #23483b !important;
+    border: 1px solid #b9c6be !important;
+    box-shadow: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+}
+
+.ui-horizontal-nav > .ui-square-nav:hover {
+    background: #edf2ee !important;
+    border-color: #426f5d !important;
+}
+
+@media (max-width: 768px) {
+    .ui-horizontal-nav {
+        gap: 6px !important;
+        max-width: calc(100vw - 24px) !important;
+    }
+
+    .ui-horizontal-nav > .ui-square-nav {
+        font-size: 12px !important;
+        padding: 8px 10px !important;
+        min-height: 36px !important;
+    }
+}
+
+</style>
+
+<script id="unified-horizontal-nav-script-v1">
+(function () {
+
+    function applyHorizontalNav() {
+
+        const groups = new Set();
+
+        document.querySelectorAll(".ui-square-nav")
+            .forEach(function (button) {
+
+                const parent = button.parentElement;
+
+                if (!parent ||
+                    parent === document.body ||
+                    parent === document.documentElement) {
+                    return;
+                }
+
+                const children = Array.from(parent.children);
+
+                const buttons = children.filter(function (el) {
+                    return el.matches(".ui-square-nav");
+                });
+
+                if (buttons.length < 2) {
+                    return;
+                }
+
+                const safeGroup = children.every(function (el) {
+                    return el.matches(
+                        ".ui-square-nav, script, style"
+                    );
+                });
+
+                if (safeGroup) {
+                    groups.add(parent);
+                }
+
+            });
+
+        groups.forEach(function (group) {
+
+            group.classList.add("ui-horizontal-nav");
+
+            const position = getComputedStyle(group).position;
+
+            if (position === "fixed" ||
+                position === "absolute") {
+
+                group.style.setProperty(
+                    "top", "12px", "important"
+                );
+
+                group.style.setProperty(
+                    "right", "16px", "important"
+                );
+
+                group.style.setProperty(
+                    "left", "auto", "important"
+                );
+
+                group.style.setProperty(
+                    "bottom", "auto", "important"
+                );
+
+                group.style.setProperty(
+                    "transform", "none", "important"
+                );
+            }
+
+        });
+
+    }
+
+    function start() {
+
+        applyHorizontalNav();
+
+        let scheduled = false;
+
+        const observer = new MutationObserver(function () {
+
+            if (scheduled) return;
+
+            scheduled = true;
+
+            requestAnimationFrame(function () {
+                scheduled = false;
+                applyHorizontalNav();
+            });
+
+        });
+
+        observer.observe(document.body, {
+            childList: true,
+            subtree: true,
+            attributes: true,
+            attributeFilter: ["class"]
+        });
+
+    }
+
+    if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", start);
+    } else {
+        start();
+    }
+
+})();
+</script>
+
+{% include 'shared_facility_reviews.html' %}
 </body>
 </html>

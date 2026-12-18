@@ -16688,7 +16688,8 @@ def region_detail(region_key):
     return render_template(
         "region_detail.html",
         region=regions[region_key],
-        region_key=region_key,
+        region_key=region_key,
+        region_facilities={category: [item for item in items if item.get('facility_region') == region_key] for category, items in build_all_region_favorite_catalog().items()},
         home_url=url_for("region_detail_home"),
         plan_url=url_for(
             "cross",

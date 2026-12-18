@@ -921,6 +921,8 @@ document.addEventListener(
         function convertToTripBookPlan() {
 
             const sourcePlan = {
+                planType: "manual",
+                book_itinerary_days: [],
 
                 schemaVersion:
                     1,
@@ -1007,6 +1009,7 @@ document.addEventListener(
 
 
 
+                sourcePlan.book_itinerary_days.push({day:day, items:JSON.parse(JSON.stringify(items))});
                 items.forEach(
                     function (
                         item
